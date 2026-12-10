@@ -1,0 +1,410 @@
+{
+  "CC0001": {
+    "code": "CC0001",
+    "prereqs": "",
+    "exclusive": "AB0601, HW0105, HW0106, HW0111, HW0128, HW0188, HW0209",
+    "description": "Researchers agree that writing is a tool for thinking (Menary, 2007; Klein & Boscolo, 2016; Miller and Jurecic, 2016; Reis, n.d.). As Reis explains, 'The bodily act of writing externalizes our thoughts, and the imposed structure (the written word) provides a vehicle by which those thoughts may be reorganized into new thinking, a new way of seeing the thoughts or a new way of organizing thoughts.' Miller and Jurecic similarly argue that 'writers discover what they think not before they write but in the act of writing' (2016, p. 60). One of the main aims of this course is to allow you to experience writing as a tool for thinking and to practice expressing ideas in formal writing and oral communication.\n\nWhile you will have the opportunity to understand and practice the genre conventions that are specific to your discipline later in your studies, this first common communication course is designed to help you form habits of mind that will serve you across the university and even in the world outside of the university. Taken by all first-year undergraduates, this foundational course will develop your written and oral communication skills, as well as your ability to read and analyze texts. It will help you to understand revision as integral to the process of composition, to convey your interpretations and ideas with confidence and clarity, and to consider audience and purpose when you communicate."
+  },
+  "CC0002": {
+    "code": "CC0002",
+    "prereqs": "",
+    "exclusive": "AB1401",
+    "description": "With digitalization now becoming the new normal in our daily life, this course seeks to equip students from different disciplines with problem-solving techniques with the aid of digital technology and to enable students to acquire some essential digital skills that are crucial in today's workforce. In this course, students will learn how to apply the concept of computational thinking and quantitative reasoning to solve problems and analyse data.\nStudents will also learn how to identify online threats and understand the principles of ethics and intellectual property rights in the digital world. Students will be exposed to current issues in the digital world, which they can better understand through the logic of computational thinking and quantitative reasoning, such as cybersecurity and the rise of fake news. In addition, students will learn how to use some of the latest online tools for effective presentation, communication, and collaboration in teams during the course."
+  },
+  "CC0003": {
+    "code": "CC0003",
+    "prereqs": "",
+    "exclusive": "NH0003",
+    "description": "This course aims to equip you with the necessary philosophical foundations to understand theories of ethics and subsequently apply those theories to real-life scenarios and issues. It also aims to enable you to understand and critically assess the civic institutions that structure their local and global communities. To these ends, the course will examine the nature of ethics, its understanding across different cultures, and how it is manifested in concepts, social structures, and governance institutions. Topics to be explored include human rights, democracy, freedom of speech and inequality. The rights and duties of citizenship shall be a unifying theme. You will think through assumptions they hold on all of these matters. They will be provided with the tools to understand various and even contradictory perspectives on these important issues. There will be a substantial amount of time devoted toward understanding Singapore's own institutions and ideologies, which are of course products specific to the country's own unique historical and geo-political circumstances. We expect that you will have better appreciation of the country's institutions after reading the module."
+  },
+  "CC0005": {
+    "code": "CC0005",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This course is one of the NTU 2025 Education - Interdisciplinary Collaborative Core (ICC) courses. It aims to provide multi-disciplinary competence in a cross-disciplinary, collaborative learning environment, with student interaction and collaboration across schools as a key learning foundation. As the title connotes, the main objective of this compulsory undergraduate course is to examine what constitutes living a good, healthy, and flourishing life.\nAccording to research, individuals around the world pursue this 'flourishing life' in different ways,\nbe it through improving one's physical fitness, seeking authentic relationships with others, or\nmaking a positive change in the environment. Thus, knowing and understanding how the different components of a 'good life' contribute to one's overall functioning is critical to one's healthy wellbeing. The latter, in turn, affords many benefits such as better health (physical, mental, and emotional health) and stronger relationships. By the end of this course, students would have developed an awareness of what constitutes living a healthy and flourishing life, both of which indirectly contribute to a successful undergraduate education."
+  },
+  "CC0006": {
+    "code": "CC0006",
+    "prereqs": "",
+    "exclusive": "AL2001",
+    "description": "The course aims to inspire a long-lasting mindset of awareness, critical thinking, curiosity, and collaboration across disciplines through the lens of current sustainability challenges. You will learn to analyze sustainability issues from different perspectives (social, economic, and environmental) and on different scales (individual, organizational, Singaporean, and global). You will then use these skills to discuss and propose solutions for sustainability challenges facing Singapore and the world. By the end of the course, you would have developed an awareness for, and a system thinking approach to, sustainability, which you can continue to develop no matter which discipline or career path you choose to embark on."
+  },
+  "CC0007": {
+    "code": "CC0007",
+    "prereqs": "",
+    "exclusive": "NH0007, SP0061",
+    "description": "CC0007: Science and Technology for Humanity invites students to navigate the two global challenges of our time - Ageing Societies and Artificial Intelligence - by bridging the gap between scientific innovation and human-centric application. Rather than training students to be a computer scientist or a gerontologist specifically, this course empowers students to become an informed citizen and ethical innovator capable of addressing complex global challenges through various disciplinary lenses. Students will learn about a process of agentic inquiry where students leverage advanced AI tools as thinking partners to synthesize research, resolve contradictions, and prototype solutions for real-world stakeholders. Ultimately, this course is designed to foster the critical thinking and moral discernment necessary to ensure that technological progress remains firmly anchored in human values."
+  },
+  "CC0015": {
+    "code": "CC0015",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This course is one of the NTU 2025 Education - Interdisciplinary Collaborative Core (ICC) courses. It aims to provide multi-disciplinary competence in a cross-disciplinary, collaborative learning environment, with student interaction and collaboration across schools as a key learning foundation.  As the title connotes, the main objective of this compulsory undergraduate course is to examine what constitutes living a good, healthy, and flourishing life.\n\nAccording to research, individuals around the world pursue this 'flourishing life' in different ways, be it through improving one's physical fitness, seeking authentic relationships with others, or making a positive change in the environment.  Thus, knowing and understanding how the different components of a 'good life' contribute to one's overall functioning is critical to one's healthy wellbeing.  The latter, in turn, affords many benefits such as better health (physical, mental, and emotional health) and stronger relationships. \n\nBy the end of this course, students would have developed an awareness of what constitutes living a healthy and flourishing life, both of which indirectly contribute to a successful undergraduate education."
+  },
+  "CL0103": {
+    "code": "CL0103",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This year-long course integrates academic study with sustained community engagement in diverse community settings. Students apply interdisciplinary knowledge in authentic contexts, translating classroom learning into purposeful action.\nEach student completes a minimum of 40 hours of structured service in partnership with community organisations. Working in interdisciplinary teams, students identify community needs, design and implement a Service-Learning project, and contribute meaningfully through appropriate community-based activities.\nThrough guided reflection and collaborative practice, students strengthen NTU graduate attributes such as building inclusivity, demonstrating care for society, collaborating effectively across disciplines, and developing a strong people orientation."
+  },
+  "CL0104": {
+    "code": "CL0104",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This year-long course integrates academic study with sustained community engagement in diverse community settings. Students apply interdisciplinary knowledge in authentic contexts, translating classroom learning into purposeful action. Each student completes a minimum of 40 hours of structured service in partnership with community organisations. Working in interdisciplinary teams, students identify community needs, design and implement a Service-Learning project, and contribute meaningfully through appropriate community-based activities.\nThrough guided reflection and collaborative practice, students strengthen NTU graduate attributes such as building inclusivity, demonstrating care for society, collaborating effectively across disciplines, and developing a strong people orientation."
+  },
+  "CL0105": {
+    "code": "CL0105",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This year-long course integrates academic study with sustained community engagement in diverse community settings. Students apply interdisciplinary knowledge in authentic contexts, translating classroom learning into purposeful action. Each student completes a minimum of 40 hours of structured service in partnership with community organisations. Working in interdisciplinary teams, students identify community needs, design and implement a Service-Learning project, and contribute meaningfully through appropriate community-based activities. Through guided reflection and collaborative practice, students strengthen NTU graduate attributes such as building inclusivity, demonstrating care for society and collaborating effectively across disciplines."
+  },
+  "CL0106": {
+    "code": "CL0106",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This year-long course integrates academic study with sustained community engagement in diverse community settings. Students apply interdisciplinary knowledge in authentic contexts, translating classroom learning into purposeful action.\nEach student completes a minimum of 40 hours of structured service in partnership with community organisations. Working in interdisciplinary teams, students identify community needs, design and implement a Service-Learning project, and contribute meaningfully through appropriate community-based activities.\nThrough guided reflection and collaborative practice, students strengthen NTU graduate attributes such as building inclusivity, demonstrating care for society, collaborating effectively across disciplines, and developing a strong people orientation."
+  },
+  "CL0107": {
+    "code": "CL0107",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This year-long course integrates academic study with sustained community engagement in diverse community settings. Students apply interdisciplinary knowledge in authentic contexts, translating classroom learning into purposeful action.\nEach student completes a minimum of 40 hours of structured service in partnership with community organisations. Working in interdisciplinary teams, students identify community needs, design and implement a Service-Learning project, and contribute meaningfully through appropriate community-based activities.\nThrough guided reflection and collaborative practice, students strengthen NTU graduate attributes such as building inclusivity, demonstrating care for society, collaborating effectively across disciplines, and developing a strong people orientation."
+  },
+  "CL0108": {
+    "code": "CL0108",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This year-long course integrates academic study with sustained community engagement in diverse community settings. Students apply interdisciplinary knowledge in authentic contexts, translating classroom learning into purposeful action.\nEach student completes a minimum of 40 hours of structured service in partnership with community organisations. Working in interdisciplinary teams, students identify community needs, design and implement a Service-Learning project, and contribute meaningfully through appropriate community-based activities.\nThrough guided reflection and collaborative practice, students strengthen NTU graduate attributes such as building inclusivity, demonstrating care for society, collaborating effectively across disciplines, and developing a strong people orientation."
+  },
+  "CL0109": {
+    "code": "CL0109",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This year-long course integrates academic study with sustained community engagement in diverse community settings. Students apply interdisciplinary knowledge in authentic contexts, translating classroom learning into purposeful action. Each student completes a minimum of 40 hours of structured service in partnership with community organisations. Working in interdisciplinary teams, students identify community needs, design and implement a Service-Learning project, and contribute meaningfully through appropriate community-based activities. Through guided re ection and collaborative practice, students strengthen NTU graduate attributes such as building inclusivity, demonstrating care for society, collaborating effectively across disciplines, and developing a strong people orientation."
+  },
+  "HW0001": {
+    "code": "HW0001",
+    "prereqs": "for students who fail QET",
+    "exclusive": "",
+    "description": "The course aims to support you in your academic writing and reading skills across a wide range of disciplines.  This course will provide opportunities for you to read current event articles widely and critically. As a result, you will learn to evaluate opinions and formulate well-substantiated arguments."
+  },
+  "HW0218": {
+    "code": "HW0218",
+    "prereqs": "CC0001 OR HW0128 OR",
+    "exclusive": "",
+    "description": ""
+  },
+  "HW0111": {
+    "code": "HW0111",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "The aim of the course is to enhance the abilities of science students to recognize and employ effective skills and strategies for written and oral communication in both academic and public settings. On the one hand, the emphasis of this course is on basic micro skills in scientific communication such as searching academic databases, critically reading scientific texts, citing from sources, composing scientific arguments, and making effective presentations. On the other hand, it introduces you to the conventions of scientific texts such as annotated bibliographies and proposals that require a combination of informative, evaluative, and persuasive writing skills. In addition, you will have an opportunity to share your ideas with your peers through group discussions, in-class presentations on current scientific topics and poster presentations of your proposals. Using a pre-determined set of evaluation criteria, you will give feedback to your peers on the course assignments, under the supervision of your tutors. The course will culminate with a poster presentation session where you will present your proposals to the wider scientific community in your schools for an authentic communication experience. Through this course, it is hoped that you will become better communicators when conveying your scientific ideas in writing and speech to your peers and an educated audience."
+  },
+  "MH1812": {
+    "code": "MH1812",
+    "prereqs": "",
+    "exclusive": "CE1001, CZ1001, MH1301",
+    "description": "This course serves as an introduction to various topics in discrete mathematics. Familiarity with formal analysis through simple problems in some basic discrete structures is a key objective rather than knowing these structures in depth. Specifically, the main aim is to learn topics from the following broad areas of discrete mathematics: number theory, logic, combinatorics, and graph theory.\nThis course aims to provide students with a solid mathematical foundation and is intended for first year computer science and computer engineering students."
+  },
+  "ML0004": {
+    "code": "ML0004",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "This course empowers students to build successful careers through a combination of self-discovery and the development and application of essential workplace skills. Students will enhance their self-awareness through comprehensive self-assessment, mastering techniques for effective resume and cover letter writing, networking, and interviewing. They will then apply these skills through practical exercises, including mock interviews and resume critiques, receiving valuable feedback to refine their approach. The culmination of this process is the creation of a well-defined and actionable career plan, setting them on a path toward achieving their professional goals."
+  },
+  "NH0003": {
+    "code": "NH0003",
+    "prereqs": "Hon College Students exclude USP, CNY, NGL, LKC Med, NIE-DMP",
+    "exclusive": "AL1301, CC0003, CY0002, HY0003, SP0002",
+    "description": "We appear to live in a time of unparalleled cultural and technological upheaval. Such conditions make it all the more important to confront the ethical and societal questions that continue to divide us. This course invites you to do just that: you will acquire the philosophical foundations to reflect on topics like the scope of human rights, the purpose of political power and the moral limits of technology, to name just a few. By the end of the course, you will have developed your ability to formulate, present and defend your positions on matters of enduring importance."
+  },
+  "NH0007": {
+    "code": "NH0007",
+    "prereqs": "Only open to Honours College Students",
+    "exclusive": "CC0007, SP0061",
+    "description": "Critical Perspectives on Technology and Society invites students to navigate the two global challenges of our time - Ageing Societies and Artificial Intelligence - by bridging the gap between scientific innovation and human-centric application.\nRather than training students to be a computer scientist or a gerontologist specifically, this course empowers students to become an informed citizen and ethical innovator capable of addressing complex global challenges through various disciplinary lenses. Students will learn about a process of agentic inquiry where students leverage advanced AI tools as thinking partners to synthesize research, resolve contradictions, and prototype solutions for real-world stakeholders. Ultimately, this course is designed to foster the critical thinking and moral discernment necessary to ensure that technological progress remains firmly anchored in human values."
+  },
+  "SC1001": {
+    "code": "SC1001",
+    "prereqs": "",
+    "exclusive": "SC1015",
+    "description": "Data is radically transforming businesses, sciences, as well as everyday life. Constructing large and complex data science pipelines to address needs in a wide variety of domains is a critical challenge in today's world. This course aims to provide an overview of data science and thinking that go behind the design of solutions to data science problems. Python will be the language of choice to introduce hands-on data science pipelines."
+  },
+  "SC1002": {
+    "code": "SC1002",
+    "prereqs": "SC1001",
+    "exclusive": "",
+    "description": "This course is a prelude to the four \"AI learnings\": Learn about AI, Learn to apply AI, Learn with AI, and Learn beyond AI. It gives CCDS students a first, honest introduction to AI -  from the ChatGPT moment and the race to AGI, through the basics of deep learning and major ML/NLP/CV milestones, to working with AI agents as teammates and coding as the new literacy -alongside the ethical grounding to use AI responsibly, including the protocol for AI use in AI-ON assessments."
+  },
+  "SC1007": {
+    "code": "SC1007",
+    "prereqs": "",
+    "exclusive": "CE2002, CT2003, CZ2002, IM1003, SC2302",
+    "description": "The object-oriented paradigm to the design of software is one major successful approach to address complexity and maintainability issues in software systems. We want students to establish an object-oriented mindset and to gain valuable insights into how software can be developed using the object-oriented approach.  This course should not be interpreted to be a pure programming language course.  Rather, the programming language serves to illustrate, via practical examples, the concepts learnt in the course.\nAs a student of this course, you will learn essential object-oriented concepts such as encapsulation, the separation of design from implementation, the use of inheritance and polymorphism. Finally, you will also learn good design principles for reuse, and to realise these principles using object-oriented programming languages such as Java and/or C++."
+  },
+  "SC1305": {
+    "code": "SC1305",
+    "prereqs": "MH1812",
+    "exclusive": "CY1602, MH1200, MH1201, MH2802, SC1004",
+    "description": "This course aims to support you in acquiring a wider range of mathematical concepts related to vector spaces and linear algebra, while also developing a strong set of mathematical skills for upper-level computer science courses. Through a mathematical approach to problem-solving, you will have the opportunity to develop thinking, reasoning, communication, and modelling skills. Additionally, the course aims to help you connect ideas within mathematics and apply mathematical principles in the context of computer science. Ultimately, this course seeks to provide an experience that fosters an appreciation for the rigour and abstraction in the discipline."
+  },
+  "SC1315": {
+    "code": "SC1315",
+    "prereqs": "SC1303",
+    "exclusive": "SC3000, SC5002",
+    "description": "Contemporary AI is a very broad field, which encompasses an enormous range of motivations, techniques, and ideas. This course aims to equip students with a rigorous knowledge of the base techniques that constitute the field today. We start by understanding what the main aims of the field are, and introduce the 'standard model' of Russell and Norvig: that AI is concerned with building AI agents that will carry out tasks on our behalf. We go on to study how AI views problem solving, and the classic algorithmic foundations of problem solving based on search. We go on to study symbolic (logic-based) AI, problems of sequential decision making, and machine learning."
+  },
+  "SP0061": {
+    "code": "SP0061",
+    "prereqs": "Only for Premier Scholars Programme students.",
+    "exclusive": "CC0007, NH0007",
+    "description": "The course aims to inspire a long-lasting mindset of awareness, critical thinking, curiosity, and collaboration across disciplines through the lens of contemporary and near-future challenges for human communities in relation to scientific and technological innovations. Students will learn to perceive and analyze the potential benefits and costs of scientific/technological innovations and applications from different perspectives and on different scales. Students will then use these skills to identify real-life challenges and to propose solutions."
+  },
+  "SC1005": {
+    "code": "SC1005",
+    "prereqs": "",
+    "exclusive": "CE1005, CE1105, CZ1005, CZ1105, EE2004, EE2104, IE2104, IM1004",
+    "description": "This course aims to develop your ability to analyse and design digital circuits. The design and behaviour of modern digital equipment (e.g. mobile phones and personal computers) are based on functions of binary variables. This course provides you the knowledge to analyse the theoretical characteristics and the skills required for practical technology driven implementations of digital circuits. \nThis course provides an introductory perspective of digital circuits design. It is relevant for anyone pursuing a career in the ICT industry - including those in digital systems, computer architecture and microprocessor based systems design."
+  },
+  "SC1006": {
+    "code": "SC1006",
+    "prereqs": "SC1005(Corequisite)",
+    "exclusive": "CE1006, CE1106, CZ1006, CZ1106",
+    "description": "This core engineering course aims to develop your understanding of the basic architectures of a computer system along with the organization and operation of common peripherals and memory sub- systems around such computing systems. It also reveals how such architectures influence the design and implementation of low-level instructions and high level programming constructs.\nUnderstanding of low level architectural aspect is important to later appreciation of more advanced topics in computer system and architecture discussed in CE2007, CE3001, CZ3001 and CE3003, which this course is a pre-requisite to."
+  },
+  "SC2001": {
+    "code": "SC2001",
+    "prereqs": "MH1812 & SC1007 OR SC1007 & SC1124",
+    "exclusive": "CE2001, CE2101, CZ2001, CZ2101, SC2301",
+    "description": "This course aims to develop your knowledge, understanding and skills about algorithm design and analysis. Upon the successful completion of this course, students shall be able to (i) apply additional analysis techniques in complexity analysis of recursive algorithms; (ii) solve problems using a number of approaches like Divide-and-conquer, Greedy and Dynamic programming. Algorithms for sorting, graphs, the longest common subsequence, Knapsack, coin change and string matching are studied as examples. Students will also learn the concepts of complexity classes P & NP and apply greedy heuristic approach to solve NP-complete problems."
+  },
+  "SC2002": {
+    "code": "SC2002",
+    "prereqs": "SC1003 OR",
+    "exclusive": "",
+    "description": ""
+  },
+  "SC2003": {
+    "code": "SC2003",
+    "prereqs": "CH2107 OR SC1003 OR SC1007 OR SC1001 OR SC1303 OR SC5001 OR BG2211 OR BS1009 OR CE1003 OR CE1103 OR CV1014 OR CZ1003 OR CZ1103 OR EE1005 OR IE1005 OR MA1008 OR MS1008 OR PS0001 OR",
+    "exclusive": "",
+    "description": ""
+  },
+  "RE1016": {
+    "code": "RE1016",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "The object-oriented paradigm to the design of software is one major successful approach to address complexity and maintainability issues in software systems. We want students to establish an object-oriented mindset and to gain valuable insights into how software can be developed using the object-oriented approach. This course should not be interpreted to be a pure programming language course. Rather, the programming language serves to illustrate, via\npractical examples, the concepts learnt in the course. As a student of this course, you will learn essential object-oriented concepts such as encapsulation, the separation of design from implementation, the use of inheritance and polymorphism. Finally, you will also learn good design principles for reuse, and to realise these principles using object-oriented programming languages such as Java."
+  },
+  "SC2005": {
+    "code": "SC2005",
+    "prereqs": "SC1006 & SC1007 OR SC1006 & SC1303",
+    "exclusive": "CE2005, CZ2005",
+    "description": "This course aims to develop your understanding of fundamental concepts and principles of modern operating systems, and to build your knowledge on the design and implementation of main operating system components."
+  },
+  "SC2006": {
+    "code": "SC2006",
+    "prereqs": "SC2002(Corequisite) OR SC2003(Corequisite) OR SC2301(Corequisite)",
+    "exclusive": "CE2006, CZ2006, IE4001",
+    "description": "This course aims to equip CCDS students with foundation knowledge on issues and techniques required for the design and implementation of quality software.\nYou will have the necessary knowledge and skills to master the advanced topics in Advanced Software Engineering (CZ3002/SC3040)"
+  },
+  "SC2008": {
+    "code": "SC2008",
+    "prereqs": "SC1305 & SC2500 OR SC1004 & SC2000 OR MH2802 & SC2000 OR AB1202 & SC1004 OR AB1202 & MH2802 OR AB1202 & SC1123 OR SC1001 & SC2000 OR MH2500 & SC1001 OR SC1003 & SC2000 OR MH2500 & SC1003",
+    "exclusive": "CE3005, CZ3006",
+    "description": "This course serves as a foundation for computer and communication networks. Emphasis is placed on concepts, protocols and technologies, which formulate various Local Area Networks (LANs), Wide area Networks (WANs), and their interconnections. Emphasis is also placed on the fundamentals of the Internet, and includes laboratory sessions on socket programming. Advanced materials, such as, cloud computing, will also be covered to prepare you well for your future career."
+  },
+  "SC2103": {
+    "code": "SC2103",
+    "prereqs": "SC1005",
+    "exclusive": "CE2003, CE2103",
+    "description": "This course aims to develop skills in digital hardware design to meet basic industry expectations. Here, the principles established in CE1005/CZ1005/SC1005-Digital Logic will be extended to encompass circuits of greater complexity.  These circuits are no longer implemented using multiple discrete logic elements, as presented in CE1005/CZ1005/SC1005, but rather use Application Specific Gate Array (ASIC) or Field Programmable Gate Array (FPGA) technologies. Both of these technologies can accommodate circuits of complexity equivalent to many millions of gates. \nThis course will focus on FPGA technology as it is gaining commercial popularity (due to the cost of ASIC Implementations). The necessary logic and connectivity for both technologies is synthesised by software tools from code written in a Hardware Description Language. As such, this course presents you with circuit design techniques for more advanced systems in a methodical manner based on modern design techniques."
+  },
+  "SC2104": {
+    "code": "SC2104",
+    "prereqs": "SC1006",
+    "exclusive": "CE3002 Not offered as Unrestricted Elective",
+    "description": "The course aims to teach the students the operation principles of some common digital sensors used in today's control systems design and implementation.  Students will also learn the interfacing techniques used to transfer data  between the sensors and controller, and how the data can be processed by using appropriate digital signal processing algorithms. Student will then learn the basic operation principles of control systems, and how digital sensors are used in such systems to implement feedback control based on digital controller."
+  },
+  "SC2107": {
+    "code": "SC2107",
+    "prereqs": "SC1006",
+    "exclusive": "CE2007, CE2107",
+    "description": "This core engineering course aims to develop your understanding of the architecture of a microprocessor system and the software development process of a microprocessor based embedded system. \nThe course will expose you to various design and application considerations involved in developing the software and hardware. This includes power management, signal chain handling, memory interfacing and finite state machine design.  All of which will be applied in the laboratory sessions using a microprocessor based robotic hardware as the platform."
+  },
+  "SC2207": {
+    "code": "SC2207",
+    "prereqs": "SC2001(Corequisite) OR MH1403 OR IE2108 OR SC2301(Corequisite)",
+    "exclusive": "BC2402, BC2412, CZ2007, EE4791, IE4791, IM4791",
+    "description": "Database management systems (DBMS) are software systems that control the creation, maintenance, and use of databases, i.e., organized collections of data. Relational DBMS (RDBMS) are incredibly ubiquitous today -- they underlie technology used by most people every day if not every hour. RDBMS reside behind a huge fraction of websites; they are a crucial component of telecommunications systems, banking systems, video games, and just about any other software system or electronic device that maintains some amount of persistent information. As a consequence, it is important that we equip you with knowledge of design of relational databases and the use of RDBMS for applications. This introductory course serves the purpose."
+  },
+  "SC3000": {
+    "code": "SC3000",
+    "prereqs": "SC1007 & SC2000 OR MH2500 & SC1007 OR AB1202 & SC1007",
+    "exclusive": "CZ3005, SC1315, SC5002 Not offered as Unrestricted Elective",
+    "description": "Computer / software engineers are involved in effective and efficient building of knowledge agent systems that satisfy the requirements of users; possibly software for intelligent embedded and intelligent information systems. General awareness of theory, knowledge, and practice in all phases of the knowledge based systems and representation techniques for problem solving are necessary for those of you who wants to get into the field artificial intelligence. These are advanced intelligent systems that are finding widespread applications in finance, banking, manufacturing industries."
+  },
+  "SC3010": {
+    "code": "SC3010",
+    "prereqs": "SC2005",
+    "exclusive": "CE4062, CZ4062",
+    "description": "This course aims to equip you with foundational knowledge on many important security issues and techniques required for cyber security.\nYou will have the knowledge of different security policies and security models, and have the ability to recognise security features and discover pitfalls in computing systems, including the operating system and software."
+  },
+  "SC3020": {
+    "code": "SC3020",
+    "prereqs": "SC2207 OR",
+    "exclusive": "",
+    "description": ""
+  },
+  "BC2402": {
+    "code": "BC2402",
+    "prereqs": "",
+    "exclusive": "CE4123, CZ4123",
+    "description": "We are in the 'Big Data' era - an extremely large amount of data is created every day. The world of data management has dramatically changed in the 'Big Data' era.  This is primarily driven by multiple factors including cheaper storage costs, increasing availability of sensors, smart devices, social software, and availability of cloud computing infrastructure, and cheaper processing cost of large volumes of data due to dramatic advances in modern hardware (e.g., solid state disk, multicore CPUs, large memory).  This seismic impact of big data has led to increasing demand in building scalable data infrastructures toward supporting real-world applications. This course aims to provide a broad understanding of big data and current technologies in managing and processing them. Key topics covered in this course include big data 5V's, memory hierarchy and its relation to big data systems, distributed storage and computation of big data, as well as NoSQL key-value stores. Upon completion of this course, you will learn to evaluate issues associated with big data management, learn how the data is stored in a distributed system and how queries and analytics run in parallel, and understand the design philosophy of real-world key-value stores."
+  },
+  "SC3021": {
+    "code": "SC3021",
+    "prereqs": "CS4313 OR SC5001 OR SC1003 OR CV1014 OR BS1009 OR MS1008 OR MA1008 OR PS0001 OR IE2108 OR RE1016 OR SC1303 OR",
+    "exclusive": "",
+    "description": ""
+  },
+  "SC3103": {
+    "code": "SC3103",
+    "prereqs": "SC2107",
+    "exclusive": "CE3003, CE3103",
+    "description": "This course aims to teach you how to develop programs for OS based embedded systems that are increasingly been used in many modern embedded systems, ranging from handphones to automotive applications. \nIn this course, you will first learn about the process of developing multitasking programs for embedded systems based on RTOS, its features and its performance metric. You will then learn the programming techniques used in Linux based systems, ranging from the use of toolchain (GCC, Makefile and Linker Script), concurrent programming techniques (IPC, multitasking and multithreading), kernel modules development and its booting process."
+  },
+  "SC4000": {
+    "code": "SC4000",
+    "prereqs": "SC1004 & SC1007 & SC2000 OR MH2500 & SC1007 OR AB1202 & SC1007 & SC1123 OR MH2802 & SC1007 & SC2000",
+    "exclusive": "CE4041, CZ4041, MH4510, SC5002",
+    "description": "This course provides an introductory but broad perspective of machine learning fundamental\nalgorithms, and is relevant for anyone pursuing a career in AI or Data Science. It aims to provide you with the essential concepts and principles of algorithms in machine learning so that you can use various machine learning techniques to solve real-world application problems."
+  },
+  "SC4001": {
+    "code": "SC4001",
+    "prereqs": "MH1403 & SC1123 OR SC1004 & SC1007 OR MH2802 & SC1007 OR MH1201 & SC1007 OR MH1403 & SC1007 OR SC1007 & SC1123 OR MH1403 & MH2802 OR IE2108 & MH1201 OR MH1201 & MH1403 OR IE2108 & SC1123",
+    "exclusive": "CE4042, CZ4042",
+    "description": "This course aims to provide students with a comprehensive foundation in neural networks and deep learning, covering the underlying principles, model architectures, learning algorithms, and practical considerations involved in designing and training deep neural networks. Students will learn both classical and modern deep learning models, including feedforward networks, convolutional neural networks, recurrent neural networks, Transformers, autoencoders, generative adversarial networks, and diffusion models. The course also introduces key concepts in model selection, generalization, representation learning, sequence modeling, attention mechanisms, and modern generative AI, preparing students to understand, implement, and apply deep learning methods to problems in artifi cial intelligence and data science."
+  },
+  "SC4003": {
+    "code": "SC4003",
+    "prereqs": "SC1007 & SC2000 OR MH2500 & SC1007",
+    "exclusive": "CE4046, CZ4046",
+    "description": "Intelligent agents are a new paradigm for developing software applications and the focus of intense interest as a sub-field of Computer Science and Artificial Intelligence. Multi-agent systems arise when these agents co-exist, interact and cooperate with each other. Agents and multi-agent systems are being used in an increasingly wide variety of applications, such as personal assistants, e-commerce, traffic control, workflow and business process management systems, etc. This course will equip you with the skills and knowledge on the design and implementation of intelligent agents and multi-agent systems to solve large-scale, complex, and dynamic real-world problems."
+  },
+  "SC4012": {
+    "code": "SC4012",
+    "prereqs": "SC2002 & SC2005 OR SC2003 & SC2005",
+    "exclusive": "CE4067, CZ4067",
+    "description": "This course aims to develop skills in software security. It focuses on security attacks launched by supplying specially crafted inputs to software components that modify the intended behaviours of those components, and the secure coding techniques (defences). The modified behaviours of the software components become security critical in a connected world where application systems are constructed from a collection of software components. Software developers who are not familiar with software security are likely to omit suitable defences out of ignorance.\nAs such, this course will equip you with the deep knowledge about software security attack and defence techniques, a skill necessary to become IT security experts or professional software developers."
+  },
+  "SC4015": {
+    "code": "SC4015",
+    "prereqs": "SC1006",
+    "exclusive": "CE4055, CZ4055",
+    "description": "Cyber physical systems are typically designed as a network of interacting elements with physical input and output, and are characterized by the interaction between the physical world (sensors, user inputs, actuators) and the cyber world (processing, decision making). Cyber physical systems are the driving force behind modern civilization, being integral part of technologies, such as additive manufacturing, smartcard-based payment, power delivery systems, drone-based operations, and smart home automation. Cyber physical systems are characterized by stringent performance requirements, such as, extremely low energy budget, small area footprint and often hard real-time constraints. Due to the pervasive nature of the cyber physical systems in our everyday lives, it also runs the risk of huge security hazards.\nIn this course, we will learn about the basics of cyber physical systems, including the design principles and methodologies. Further, there will be a detailed treatment of the security challenges for cyber physical systems, which vary in practice due to the diverse nature of the application environment of cyber physical systems. These different forms of security breaches, observed across diverse cyber physical systems, will be put in a well-characterized taxonomy, to be systematically identified as attack surfaces. The techniques to handle these attacks will be described in a generic manner, including key management and wireless/RFID communication. The attack surfaces and protection/mitigation principles will then be elaborated with practical case studies, from the representative cyber physical systems such as automotive, smart card systems and smart grid."
+  },
+  "SC4018": {
+    "code": "SC4018",
+    "prereqs": "SC2005 & SC2008 Not offered as Unrestricted Elective",
+    "exclusive": "",
+    "description": "Modern cyber defence is won or lost in the security operations centre: in the telemetry an organisation collects, the detections engineered over it, and the speed and quality of triage and response. This course aims to equip you with the end-to-end craft of security operations and detection engineering - collecting and interrogating endpoint and network telemetry, operating a SIEM, engineering and validating detection rules mapped to real adversary behaviours in the MITRE ATT&CK framework, applying statistical and machine-learning-assisted techniques to find what rules miss, and running the hunt - triage - espond loop of a working security operations centre. It is designed for Year 4 students who intend to work in security operations, detection engineering, threat hunting or incident response, and for those who want to understand how the systems they build will be monitored and defended in practice. Teaching is hands-on throughout, on free and open industry tooling and public attack datasets, and is defensively framed. The course focuses on the operational layer of cyber defence and complements the analytical perspective of SC4016 Cyber Threat Intelligence, whose products you will learn to consume and operationalise."
+  },
+  "SC4021": {
+    "code": "SC4021",
+    "prereqs": "SC2001 OR",
+    "exclusive": "",
+    "description": ""
+  },
+  "MH1403": {
+    "code": "MH1403",
+    "prereqs": "",
+    "exclusive": "CE4034, CZ4034",
+    "description": "This course aims to involve students in a technical way to understand and build information retrieval systems. They were expected to master the basic concepts and building blocks for information retrieval systems. In addition, applications in artificial intelligence were also introduced to get students acquainted with state of the arts."
+  },
+  "SC4023": {
+    "code": "SC4023",
+    "prereqs": "SC2207 OR",
+    "exclusive": "",
+    "description": ""
+  },
+  "SC4031": {
+    "code": "SC4031",
+    "prereqs": "SC2008",
+    "exclusive": "CE4171, CZ4171",
+    "description": "The objective of this course is to introduce Internet of Things (IoT) technologies with the focus on data communications and networking. The course consists of two complementary components, i.e., wireless communications and wireless networking to support IoT applications and systems. The wireless communications part includes the basics and concepts of wireless transmission technologies such as frequency, power consumption, wireless performance, mobility, wireless standards, medium access control protocols including fixed assignment and random access techniques. The wireless networking part includes the introduction and basics of wireless ad hoc routing, and cellular networks such as cellular system architecture, frequency reuse concept, hexagon geometry, co-channel interference, capacity expansion techniques. In addition to these two major components, the course will also discuss the IoT network architecture, IoT devices and IoT application use cases to provide comprehensive understandings of the entire IoT ecosystem. After attending this course, the students will be able to address the various technical challenges associated with wireless communications and networking to support IoT applications by solving such challenges using the principles learned. In addition, the students will be able to design and evaluate wireless communications and networking systems to support specific IoT applications. The concepts covered in this course are particularly important for those working in fields such as IoT network development, wireless IoT apps implementations, and mobile IoT services."
+  },
+  "SC4051": {
+    "code": "SC4051",
+    "prereqs": "SC2005 & SC2008",
+    "exclusive": "CE4013, CZ4013 Not offered as Unrestricted Elective",
+    "description": "This course introduces the concepts and design of distributed systems.\n1.\tFoundations: characteristics of distributed systems, architectural models, fundamental models, interprocess communication.\n2.\tMiddleware: remote method invocation, remote procedure call, name services, CORBA.\n3.\tSystem Infrastructure: distributed file systems, peer-to-peer systems.\n4.\tDistributed Algorithms: clock synchronization, logical and vector clocks, distributed mutual exclusion, election algorithms, consensus algorithms, replication and fault tolerance."
+  },
+  "SC4052": {
+    "code": "SC4052",
+    "prereqs": "SC1004 OR MH2802 OR",
+    "exclusive": "",
+    "description": ""
+  },
+  "SC1123": {
+    "code": "SC1123",
+    "prereqs": "",
+    "exclusive": "",
+    "description": "Cloud computing refers to both the applications delivered as services over the Internet and the modern applications powered by these services, collectively known as Software as a Service (SaaS), IaaS (Infrastructure as a Service) and PaaS (Platform as a Service).  This course introduces the students to the basic concepts and theory behind cloud computing. Techniques and algorithms in distributed computing that leverages artificial intelligence, machine learning and blockchains, topics that forms an integral part of modern cloud computing and edge/fog computing, will also be covered, along with industrial perspectives.  Upon completion, students will be able to understand cloud computing applications that use software frameworks, e.g., MapReduce/Spark, distributed computing services-including database, networking, software, analytics, and intelligence over the Internet to offer faster innovation, flexible resources, and economies of scale."
+  },
+  "SC4062": {
+    "code": "SC4062",
+    "prereqs": "SC4001 & SC4002 Not offered as Unrestricted Elective",
+    "exclusive": "",
+    "description": "The course will provide students with a comprehensive understanding of the fundamental principles of generative AI, exposure to cutting-edge research and developments in leading industry, and hands-on experience with practical skills. You will learn the fundamental concepts, techniques, and algorithms of generative AI, including Transformers, large language models like ChatGPT, scaling laws, diffusion models, multi-modality generative AI techniques, as well as cutting-edge research and developments in leading industry. You will be equipped with critical ability to formulate real-world problems into a generative AI setting, and you will develop essential skills to evaluate, select, and implement appropriate generative AI algorithms for specific problems."
+  },
+  "SC4063": {
+    "code": "SC4063",
+    "prereqs": "SC2005 & SC2008 Not offered as Unrestricted Elective",
+    "exclusive": "",
+    "description": "This course provides an exploration of modern network and cybersecurity principles, with a focus on both foundational theory and applied practice. Beginning with cryptography fundamentals and secure communication protocols, students progress through critical topics including firewalls, zero trust architectures, intrusion detection systems, and network protocol analysis.\nIn addition to technical concepts, the course emphasizes practical skills through tools like Wireshark, tcpdump, and penetration testing frameworks. By the end, students will have the fundamental knowledge and competency necessary to analyze, design, and implement robust network security architecture aligned with real-world threats and industry standards."
+  },
+  "SC4064": {
+    "code": "SC4064",
+    "prereqs": "SC2001 & SC2005 Not offered as Unrestricted Elective",
+    "exclusive": "",
+    "description": "In this course, you will learn to harness the power of GPUs to accelerate computation. You will study GPU architecture, programming, profiling, and performance optimization. You will discover how GPUs drive advancements in AI and high-performance computing (HPC). You will gain hands-on experience running state-of-the-art AI models and HPC applications on multi-GPU systems. The course prepares you to program modern computer systems efficiently and contribute to the next generation of computational breakthroughs."
+  },
+  "SC4172": {
+    "code": "SC4172",
+    "prereqs": "SC2107",
+    "exclusive": "CE4172 Not offered as Unrestricted Elective",
+    "description": "In this Tiny Machine Learning (TinyML) course, students will learn the techniques to implement machine learning on resource constrained devices that are to be deployed as smart IoT devices that form the crucial end components in Edge computing.\nTinyML enables very low power (mW range and below) IoT device (typically a microcontroller) to perform the ML inference on the device in real time, which enable on-device data analytics and improved response time as well as reduces power consumption since the data does not need to be forward to the Cloud for further processing.\nAfter attending this course, the students will know the steps required to develop deep learning based applications running TensorFlow Lite for microcontroller. Students will also learn the techniques to optimize performance parameters such as latency, energy, and code size for the implementation of smart IoT devices."
+  },
+  "SC5002": {
+    "code": "SC5002",
+    "prereqs": "SC1003 OR SC5001 OR CV1014 OR BS1009 OR MS1008 OR MA1008 OR PS0001 OR IE2108 OR RE1016 OR",
+    "exclusive": "",
+    "description": ""
+  },
+  "CS4313": {
+    "code": "CS4313",
+    "prereqs": "",
+    "exclusive": "SC1315, SC3000, SC4000",
+    "description": "Artificial intelligence is finding widespread applications in finance, banking, healthcare, manufacturing and many other industries. This course is an introduction course to artificial intelligence to students who are not from computer science or computer engineering background. It will introduce to you what artificial intelligence is about and its fundamentals and applications. \nYou will learn how software systems make intelligent search for problem solutions; how intelligent systems learn to perform their tasks. These are fundamental knowledge for intelligent systems. You will also gain basic understanding of generative AI."
+  },
+  "SC5005": {
+    "code": "SC5005",
+    "prereqs": "SC1003 & SC5002 OR SC5001 & SC5002 OR CV1014 & SC5002 OR BS1009 & SC5002 OR MS1008 & SC5002 OR MA1008 & SC5002 OR PS0001 & SC5002 OR IE2108 & SC5002 OR RE1016 & SC5002 OR CS4313 & SC5002 OR IE1005 & SC5002",
+    "exclusive": "SC4002 Not offered as Unrestricted Elective",
+    "description": "This course aims to introduce you the foundation, various tasks in natural language processing and how deep learning models can be used to solve these tasks. This course will also cover several classic NLP tasks including part of speech tagging and parsing. You will be equipped with fundamental understanding of NLP, pre-trained language models, and some practical skills to solve natural language tasks."
+  },
+  "SC5008": {
+    "code": "SC5008",
+    "prereqs": "Year 2 standing and above",
+    "exclusive": "CE5008, CZ5008",
+    "description": "This course aims to equip students with deeper industry and tech job roles awareness to boost their job-readiness and job search success. By partnering with companies and industry professionals, the course brings the real-world workplace experiences into the classroom. Through technical presentations, case studies, flash mentoring, networking opportunities and technical assessments with feedback, students gain valuable insights into various job roles, develop a deeper understanding of future-ready skills and prepare them to secure their desired tech jobs more successfully."
+  },
+  "SC5404": {
+    "code": "SC5404",
+    "prereqs": "SC1303 Not offered as Unrestricted Elective",
+    "exclusive": "",
+    "description": "This course aims to give an introduction to program synthesis, an exciting field at the intersection of programming languages, formal methods and AI. The course will explore a number of fundamental questions around the problem of how to automatically generate programs that do what the user wants. In particular, the class will explore the following questions:\n1. The intention question: how does the user convey intent and how do we increase the likelihood that the synthesizer will produce the desired program even when the specification is ambiguous or incomplete?\n2. Interplay between program search and program verification: how do we ensure that the program we synthesize will actually be deemed correct by a potentially brittle verification mechanism, and how do we use a verifier to our advantage to help synthesize programs faster?\n3. Interplay between program synthesis and deep learning: how do you reconcile the symbolic techniques traditionally used for synthesis and verification with deep learning? We will explore learning based techniques including language models based on transformers and reinforcement learning.\n4. Program synthesis beyond software engineering: the course will also discuss applications of program synthesis beyond automated programming to other domains where one has to generalize from small number of examples and produce interpretable models, as well as neurosymbolic learning techniques that combine ideas from program synthesis with ML."
+  }
+}
