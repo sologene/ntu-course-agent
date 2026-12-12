@@ -41,7 +41,7 @@ for m in schedule:                                  # only modules that have cla
              to_minutes(start), to_minutes(end), c["venue"], c["remark"]),
         )
 
-conn.commit()
+conn.commit
 
 print("modules:", cur.execute("SELECT COUNT(*) FROM modules").fetchone()[0])
 print("classes:", cur.execute("SELECT COUNT(*) FROM classes").fetchone()[0])
