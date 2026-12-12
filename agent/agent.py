@@ -1,0 +1,137 @@
+import json
+import os
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from agent import tools
+
+load_dotenv()
+client = OpenAI(api_key=os.getenv("LLM_API_KEY"), base_url=os.getenv("LLM_BASE_URL"),
+                timeout=60, max_retries=1)
+MODEL = os.getenv("LLM_MODEL")
+
+
+def tool_schema(name, description, properties, required):
+    """Build one tool schema in the format the API expects."""
+    return {
+        "type": "function",
+        "function": {
+            "name": name,
+            "description": description,
+            "parameters": {"type": "object", "properties": properties, "required": required},
+        },
+    }
+
+
+CODE = {"type": "string", "description": "NTU module code, e.g. SC1007"}
+CODE_LIST = {"type": "array", "items": {"type": "string"},
+             "description": "List of NTU module codes, e.g. ['SC1007', 'MH1812']"}
+
+TOOLS = [
+    tool_schema(
+        "search_modules",
+        "Find modules whose code or title contains a keyword. Use when the student "
+        "mentions a topic or a partial name instead of an exact module code.",
+        {"keyword": {"type": "string", "description": "e.g. 'DISCRETE', 'SC2', 'MACHINE LEARNING'"}},
+        ["keyword"],
+    ),
+    tool_schema(
+        "get_module",
+        "Get full details of one module: title, AUs, description, prerequisites and "
+        "mutually exclusive modules.",
+        {"code": CODE},
+        ["code"],
+    ),
+    tool_schema(
+        "list_indexes",
+        "List every index of a module with its class type, day, start and end time "
+        "(minutes after midnight, e.g. 510 = 08:30) and venue.",
+        {"code": CODE},
+        ["code"],
+    ),
+    tool_schema(
+        "check_prereqs",
+        "Check whether a student can take a module, given the modules they have completed. "
+        "ok=true means eligible, ok=false lists what is missing, ok=null means it could "
+        "not be confirmed and the student should check manually.",
+        {"code": CODE, "completed": CODE_LIST},
+        ["code", "completed"],
+    ),
+    tool_schema(
+        "count_aus",
+        "Add up the academic units (AUs) of a list of modules.",
+        {"codes": CODE_LIST},
+        ["codes"],
+    ),
+    tool_schema(
+        "check_clash",
+        "Check whether a set of chosen indexes have timetable clashes. Always use this "
+        "before proposing a timetable.",
+        {"indexes": {
+            "type": "array",
+            "description": "The chosen index for each module",
+            "items": {
+                "type": "object",
+                "properties": {"code": {"type": "string"}, "index": {"type": "string"}},
+                "required": ["code", "index"],
+            },
+        }},
+        ["indexes"],
+    ),
+]
+
+FUNCS = {
+    "search_modules": tools.search_modules,
+    "get_module": tools.get_module,
+    "list_indexes": tools.list_indexes,
+    "check_prereqs": tools.check_prereqs,
+    "count_aus": tools.count_aus,
+    "check_clash": tools.check_clash,
+}
+
+SYSTEM = (
+    "You help NTU students plan their modules for AY2026 Semester 2. "
+    "Always use tools for facts (module details, prerequisites, AUs, class times, clashes); never guess. "
+    "Class times from tools are minutes after midnight: convert them to HH:MM when you reply. "
+    "Before proposing a timetable, check prerequisites and run check_clash. "
+    "If a tool returns ok=null or an error, tell the student plainly instead of guessing."
+)
+
+
+def call_tool(name, args):
+    """Run one tool safely: an unknown tool or a crash becomes an error the model can read."""
+    if name not in FUNCS:
+        return {"error": f"unknown tool {name}"}
+    try:
+        return FUNCS[name](**args)
+    except Exception as e:                    # bad arguments, missing data, etc.
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def run(user_msg, messages):
+    messages.append({"role": "user", "content": user_msg})
+    for step in range(8):                     # safety cap
+        resp = client.chat.completions.create(model=MODEL, messages=messages, tools=TOOLS)
+        msg = resp.choices[0].message
+        messages.append(msg.model_dump(exclude_none=True))   # store as a plain dict
+        if not msg.tool_calls:                # no tool needed: final answer
+            return msg.content
+        for call in msg.tool_calls:
+            args = json.loads(call.function.arguments or "{}")
+            print(f"  [tool] {call.function.name}({args})")
+            result = call_tool(call.function.name, args)
+            messages.append({"role": "tool", "tool_call_id": call.id,
+                             "content": json.dumps(result)})
+    return "Stopped after 8 steps."
+
+
+if __name__ == "__main__":
+    history = [{"role": "system", "content": SYSTEM}]
+    print("NTU course agent. Type 'quit' to exit.")
+    while True:
+        user = input("You: ").strip()
+        if user.lower() in {"quit", "exit"}:
+            break
+        if user:
+            print("Agent:", run(user, history))
