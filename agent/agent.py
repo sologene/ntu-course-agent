@@ -45,9 +45,13 @@ TOOLS = [
     ),
     tool_schema(
         "list_indexes",
-        "List every index of a module with its class type, day, start and end time "
-        "(minutes after midnight, e.g. 510 = 08:30) and venue.",
-        {"code": CODE},
+        "List a module's indexes with class type, day, start and end time "
+        "(minutes after midnight, e.g. 510 = 08:30) and venue. Returns at most 20 indexes: "
+        "for modules with many indexes, use day and not_before to narrow the results.",
+        {"code": CODE,
+         "day": {"type": "string", "description": "Optional: MON, TUE, WED, THU or FRI"},
+         "not_before": {"type": "number",
+                        "description": "Optional: earliest start, minutes after midnight (600 = 10:00)"}},
         ["code"],
     ),
     tool_schema(
@@ -79,6 +83,29 @@ TOOLS = [
         }},
         ["indexes"],
     ),
+    tool_schema(
+        "submit_timetable",
+        "Submit your final proposed timetable for verification. ALWAYS call this before "
+        "presenting a timetable to the student. If accepted is false, fix every item in "
+        "'problems' and submit again. Only present the timetable once it is accepted.",
+        {
+            "indexes": {
+                "type": "array",
+                "description": "The chosen index for each module in the timetable",
+                "items": {
+                    "type": "object",
+                    "properties": {"code": {"type": "string"}, "index": {"type": "string"}},
+                    "required": ["code", "index"],
+                },
+            },
+            "explanation": {"type": "string",
+                            "description": "Short explanation for the student of why these indexes were chosen"},
+            "completed": CODE_LIST,
+            "au_min": {"type": "number", "description": "Minimum total AUs the student wants, if they said"},
+            "au_max": {"type": "number", "description": "Maximum total AUs the student wants, if they said"},
+        },
+        ["indexes", "explanation", "completed"],
+    ),
 ]
 
 FUNCS = {
@@ -88,13 +115,14 @@ FUNCS = {
     "check_prereqs": tools.check_prereqs,
     "count_aus": tools.count_aus,
     "check_clash": tools.check_clash,
+    "submit_timetable": tools.submit_timetable,
 }
 
 SYSTEM = (
     "You help NTU students plan their modules for AY2026 Semester 2. "
     "Always use tools for facts (module details, prerequisites, AUs, class times, clashes); never guess. "
     "Class times from tools are minutes after midnight: convert them to HH:MM when you reply. "
-    "Before proposing a timetable, check prerequisites and run check_clash. "
+    "When proposing a timetable, you MUST call submit_timetable and only present it once accepted. "
     "If a tool returns ok=null or an error, tell the student plainly instead of guessing."
 )
 
@@ -119,8 +147,8 @@ def run(user_msg, messages):
             return msg.content
         for call in msg.tool_calls:
             args = json.loads(call.function.arguments or "{}")
-            print(f"  [tool] {call.function.name}({args})")
             result = call_tool(call.function.name, args)
+            print(f"  [tool] {call.function.name}({args}) -> {len(json.dumps(result))} chars")
             messages.append({"role": "tool", "tool_call_id": call.id,
                              "content": json.dumps(result)})
     return "Stopped after 8 steps."
@@ -134,4 +162,7 @@ if __name__ == "__main__":
         if user.lower() in {"quit", "exit"}:
             break
         if user:
-            print("Agent:", run(user, history))
+            try:
+                print("Agent:", run(user, history))
+            except Exception as e:
+                print(f"Agent error: {type(e).__name__}: {e}")

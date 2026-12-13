@@ -22,12 +22,29 @@ def get_module(code):
     return dict(row) if row else {"error": f"{code} not found"}
 
 
-def list_indexes(code):
-    cur.execute(
-        "SELECT idx, type, day, start, end, venue FROM classes WHERE code = ?",
-        (code.upper(),),
-    )
-    return [dict(r) for r in cur.fetchall()]
+def list_indexes(code, day=None, not_before=None):
+    """List a module's indexes, optionally filtered by day and earliest start time."""
+    sql = "SELECT idx, type, day, start, end, venue FROM classes WHERE code = ?"
+    params = [code.upper()]
+
+    if day:                                  # only filter if a day was given
+        sql += " AND day = ?"
+        params.append(day.upper())           # 'mon' -> 'MON'
+
+    if not_before is not None:               # numbers: 0 is falsy, so check for None
+        sql += " AND start >= ?"
+        params.append(not_before)
+
+    cur.execute(sql, params)
+    rows = [dict(r) for r in cur.fetchall()]
+
+    idx_list = list(dict.fromkeys(r["idx"] for r in rows))   # unique indexes, in order
+    keep = set(idx_list[:20])                                # cap at 20 indexes
+    note = ""
+    if len(idx_list) > 20:
+        note = f"showing 20 of {len(idx_list)} indexes, use day/not_before to narrow"
+    return {"rows": [r for r in rows if r["idx"] in keep],
+            "total_indexes": len(idx_list), "note": note}
 
 
 def check_prereqs(code, completed):
@@ -93,7 +110,36 @@ def check_clash(indexes):
                         for x in sorted(clashes)]}
 
 
+def submit_timetable(indexes, explanation, completed, au_min=0, au_max=30):
+    """Verify a proposed timetable."""
+    problems = []
+    clash_result = check_clash(indexes)
+    for c in clash_result["clashes"]:
+        problems.append(f"{c['a']} clashes with {c['b']} on {c['day']}")
+
+    codes = [item["code"] for item in indexes]
+    for code in codes:
+        check_preq = check_prereqs(code, completed)
+        if check_preq.get("error"):
+            problems.append(check_preq["error"])
+        elif check_preq["ok"] is False:
+            problems.append(f"{code}: missing {check_preq['missing']}")
+        elif check_preq["ok"] is None:
+            problems.append(f"{code}: {check_preq['note']}")
+
+    total_au = count_aus(codes)["total_au"]
+    if total_au < au_min or total_au > au_max:
+        problems.append(f"Total AUs not within the range of {au_min} to {au_max}.")
+
+    if problems:
+        return {"accepted": False, "total_au": total_au, "problems": problems}
+    else:
+        return {"accepted": True, "total_au": total_au, "explanation": explanation}
+
+
 if __name__ == "__main__":
-    print(search_modules("DISCRETE"))
-    print(check_prereqs("SC2001", ["SC1007"]))
-    print(count_aus(["SC1007", "MH1812", "CC0001"]))
+    print(list_indexes("CC0001", day="MON", not_before=600)["note"] or "no cap needed")
+    print(len(list_indexes("CC0001")["rows"]), "rows when capped")
+    print(submit_timetable(
+        [{"code": "CC0001", "index": "82001"}, {"code": "CC0003", "index": "82501"}],
+        "test", ["SC1003"]))
