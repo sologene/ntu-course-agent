@@ -80,3 +80,4 @@ if __name__ == "__main__":
     with open("data/schedule.json", "w", encoding="utf-8") as f:
         json.dump(list(all_courses.values()), f, indent=2)
     print(len(all_courses), "modules saved")
+    

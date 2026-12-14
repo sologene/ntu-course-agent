@@ -91,13 +91,7 @@
   },
   "HW0218": {
     "code": "HW0218",
-    "prereqs": "CC0001 OR HW0128 OR",
-    "exclusive": "",
-    "description": ""
-  },
-  "HW0111": {
-    "code": "HW0111",
-    "prereqs": "",
+    "prereqs": "CC0001 OR HW0128 OR HW0111",
     "exclusive": "",
     "description": "The aim of the course is to enhance the abilities of science students to recognize and employ effective skills and strategies for written and oral communication in both academic and public settings. On the one hand, the emphasis of this course is on basic micro skills in scientific communication such as searching academic databases, critically reading scientific texts, citing from sources, composing scientific arguments, and making effective presentations. On the other hand, it introduces you to the conventions of scientific texts such as annotated bibliographies and proposals that require a combination of informative, evaluative, and persuasive writing skills. In addition, you will have an opportunity to share your ideas with your peers through group discussions, in-class presentations on current scientific topics and poster presentations of your proposals. Using a pre-determined set of evaluation criteria, you will give feedback to your peers on the course assignments, under the supervision of your tutors. The course will culminate with a poster presentation session where you will present your proposals to the wider scientific community in your schools for an authentic communication experience. Through this course, it is hoped that you will become better communicators when conveying your scientific ideas in writing and speech to your peers and an educated audience."
   },
@@ -128,8 +122,8 @@
   "SC1001": {
     "code": "SC1001",
     "prereqs": "",
-    "exclusive": "SC1015",
-    "description": "Data is radically transforming businesses, sciences, as well as everyday life. Constructing large and complex data science pipelines to address needs in a wide variety of domains is a critical challenge in today's world. This course aims to provide an overview of data science and thinking that go behind the design of solutions to data science problems. Python will be the language of choice to introduce hands-on data science pipelines."
+    "exclusive": "BG2211, BS1009, CE1003, CE1103, CH2107, CV1014, CZ1003, CZ1103, EE1005, IE1005, MA1008, MS1008, PS0001, RE1016, SC1003, SC1303, SC5001",
+    "description": "Computational thinking (CT) is the set of skills and practices for solving problems in a systematic way. Computations are complex series of calculations and symbolic manipulations which a computer follows to do jobs for us. The aim of this course is to have students master the the principles of computational thinking , which involves analysing a given problem, and then designing and expressing its solution in such a way that a computer can effectively carry it out. It includes a number of characteristics, such as breaking a complex problem into a number of smaller/simpler subproblems, as well as logically ordering calculations and symbolic manipulations to create solutions that can be effectively implemented as programs running on a computer. Student will also learn a programming language."
   },
   "SC1002": {
     "code": "SC1002",
@@ -139,9 +133,9 @@
   },
   "SC1007": {
     "code": "SC1007",
-    "prereqs": "",
-    "exclusive": "CE2002, CT2003, CZ2002, IM1003, SC2302",
-    "description": "The object-oriented paradigm to the design of software is one major successful approach to address complexity and maintainability issues in software systems. We want students to establish an object-oriented mindset and to gain valuable insights into how software can be developed using the object-oriented approach.  This course should not be interpreted to be a pure programming language course.  Rather, the programming language serves to illustrate, via practical examples, the concepts learnt in the course.\nAs a student of this course, you will learn essential object-oriented concepts such as encapsulation, the separation of design from implementation, the use of inheritance and polymorphism. Finally, you will also learn good design principles for reuse, and to realise these principles using object-oriented programming languages such as Java and/or C++."
+    "prereqs": "SC1003 OR SC1001",
+    "exclusive": "CE1007, CE1107, CT2001, CZ1007, CZ1107, SC1303",
+    "description": "This course aims to (i) introduce fundamental concepts, implementations, and applications of essential data structures such as arrays, linked lists, stacks, queues, and trees, which are critical for developing efficient algorithms;\n(ii) provide a foundational understanding of algorithm analysis, including topics like time and space complexity; and\n(iii) teach the implementation of searching algorithms such as sequential and binary search, hash tables with collision resolution methods, and string search using Tries. These skills are crucial for further studies in computer science and engineering, supporting advanced problem-solving and computational theory in future courses."
   },
   "SC1305": {
     "code": "SC1305",
@@ -181,19 +175,13 @@
   },
   "SC2002": {
     "code": "SC2002",
-    "prereqs": "SC1003 OR",
-    "exclusive": "",
-    "description": ""
+    "prereqs": "SC1003 OR SC1007",
+    "exclusive": "CE2002, CT2003, CZ2002, IM1003, SC2302",
+    "description": "The object-oriented paradigm to the design of software is one major successful approach to address complexity and maintainability issues in software systems. We want students to establish an object-oriented mindset and to gain valuable insights into how software can be developed using the object-oriented approach.  This course should not be interpreted to be a pure programming language course.  Rather, the programming language serves to illustrate, via practical examples, the concepts learnt in the course.\nAs a student of this course, you will learn essential object-oriented concepts such as encapsulation, the separation of design from implementation, the use of inheritance and polymorphism. Finally, you will also learn good design principles for reuse, and to realise these principles using object-oriented programming languages such as Java and/or C++."
   },
   "SC2003": {
     "code": "SC2003",
-    "prereqs": "CH2107 OR SC1003 OR SC1007 OR SC1001 OR SC1303 OR SC5001 OR BG2211 OR BS1009 OR CE1003 OR CE1103 OR CV1014 OR CZ1003 OR CZ1103 OR EE1005 OR IE1005 OR MA1008 OR MS1008 OR PS0001 OR",
-    "exclusive": "",
-    "description": ""
-  },
-  "RE1016": {
-    "code": "RE1016",
-    "prereqs": "",
+    "prereqs": "CH2107 OR SC1003 OR SC1007 OR SC1001 OR SC1303 OR SC5001 OR BG2211 OR BS1009 OR CE1003 OR CE1103 OR CV1014 OR CZ1003 OR CZ1103 OR EE1005 OR IE1005 OR MA1008 OR MS1008 OR PS0001 OR RE1016 Not offered as Unrestricted Elective",
     "exclusive": "",
     "description": "The object-oriented paradigm to the design of software is one major successful approach to address complexity and maintainability issues in software systems. We want students to establish an object-oriented mindset and to gain valuable insights into how software can be developed using the object-oriented approach. This course should not be interpreted to be a pure programming language course. Rather, the programming language serves to illustrate, via\npractical examples, the concepts learnt in the course. As a student of this course, you will learn essential object-oriented concepts such as encapsulation, the separation of design from implementation, the use of inheritance and polymorphism. Finally, you will also learn good design principles for reuse, and to realise these principles using object-oriented programming languages such as Java."
   },
@@ -253,21 +241,15 @@
   },
   "SC3020": {
     "code": "SC3020",
-    "prereqs": "SC2207 OR",
-    "exclusive": "",
-    "description": ""
-  },
-  "BC2402": {
-    "code": "BC2402",
-    "prereqs": "",
-    "exclusive": "CE4123, CZ4123",
-    "description": "We are in the 'Big Data' era - an extremely large amount of data is created every day. The world of data management has dramatically changed in the 'Big Data' era.  This is primarily driven by multiple factors including cheaper storage costs, increasing availability of sensors, smart devices, social software, and availability of cloud computing infrastructure, and cheaper processing cost of large volumes of data due to dramatic advances in modern hardware (e.g., solid state disk, multicore CPUs, large memory).  This seismic impact of big data has led to increasing demand in building scalable data infrastructures toward supporting real-world applications. This course aims to provide a broad understanding of big data and current technologies in managing and processing them. Key topics covered in this course include big data 5V's, memory hierarchy and its relation to big data systems, distributed storage and computation of big data, as well as NoSQL key-value stores. Upon completion of this course, you will learn to evaluate issues associated with big data management, learn how the data is stored in a distributed system and how queries and analytics run in parallel, and understand the design philosophy of real-world key-value stores."
+    "prereqs": "SC2207 OR BC2402",
+    "exclusive": "CE4031, CZ4031 Not offered as Unrestricted Elective",
+    "description": "Database management systems (DBMS) are designed to manage large and complex data sets. The fundamentals of the implementation of database management systems must be understood by all Computer Science students. This will help students to develop and design software systems utilizing databases, and equip students with the knowledge of managing data of large scale. Moreover, this should be understood by current and future business leaders so that they can offer strategic guidance based on an informed understanding of database business capabilities. This course provides the basis for achieving this goal."
   },
   "SC3021": {
     "code": "SC3021",
-    "prereqs": "CS4313 OR SC5001 OR SC1003 OR CV1014 OR BS1009 OR MS1008 OR MA1008 OR PS0001 OR IE2108 OR RE1016 OR SC1303 OR",
-    "exclusive": "",
-    "description": ""
+    "prereqs": "CS4313 OR SC5001 OR SC1003 OR CV1014 OR BS1009 OR MS1008 OR MA1008 OR PS0001 OR IE2108 OR RE1016 OR SC1303 OR SC1001",
+    "exclusive": "SC1015",
+    "description": "Data is radically transforming businesses, sciences, as well as everyday life. Constructing large and complex data science pipelines to address needs in a wide variety of domains is a critical challenge in today's world. This course aims to provide an overview of data science and thinking that go behind the design of solutions to data science problems. Python will be the language of choice to introduce hands-on data science pipelines."
   },
   "SC3103": {
     "code": "SC3103",
@@ -309,25 +291,19 @@
     "code": "SC4018",
     "prereqs": "SC2005 & SC2008 Not offered as Unrestricted Elective",
     "exclusive": "",
-    "description": "Modern cyber defence is won or lost in the security operations centre: in the telemetry an organisation collects, the detections engineered over it, and the speed and quality of triage and response. This course aims to equip you with the end-to-end craft of security operations and detection engineering - collecting and interrogating endpoint and network telemetry, operating a SIEM, engineering and validating detection rules mapped to real adversary behaviours in the MITRE ATT&CK framework, applying statistical and machine-learning-assisted techniques to find what rules miss, and running the hunt - triage - espond loop of a working security operations centre. It is designed for Year 4 students who intend to work in security operations, detection engineering, threat hunting or incident response, and for those who want to understand how the systems they build will be monitored and defended in practice. Teaching is hands-on throughout, on free and open industry tooling and public attack datasets, and is defensively framed. The course focuses on the operational layer of cyber defence and complements the analytical perspective of SC4016 Cyber Threat Intelligence, whose products you will learn to consume and operationalise."
+    "description": "Modern cyber defence is won or lost in the security operations centre: in the telemetry an organisation collects, the detections engineered over it, and the speed and quality of triage and response. This course aims to equip you with the end-to-end craft of security operations and detection engineering - collecting and interrogating endpoint and network telemetry, operating a SIEM, engineering and validating detection rules mapped to real adversary behaviours in the MITRE ATT&CK framework, applying statistical and machine-learning-assisted techniques to find what rules miss, and running the hunt - triage - respond loop of a working security operations centre. It is designed for Year 4 students who intend to work in security operations, detection engineering, threat hunting or incident response, and for those who want to understand how the systems they build will be monitored and defended in practice. Teaching is hands-on throughout, on free and open industry tooling and public attack datasets, and is defensively framed. The course focuses on the operational layer of cyber defence and complements the analytical perspective of SC4016 Cyber Threat Intelligence, whose products you will learn to consume and operationalise."
   },
   "SC4021": {
     "code": "SC4021",
-    "prereqs": "SC2001 OR",
-    "exclusive": "",
-    "description": ""
-  },
-  "MH1403": {
-    "code": "MH1403",
-    "prereqs": "",
+    "prereqs": "SC2001 OR MH1403",
     "exclusive": "CE4034, CZ4034",
     "description": "This course aims to involve students in a technical way to understand and build information retrieval systems. They were expected to master the basic concepts and building blocks for information retrieval systems. In addition, applications in artificial intelligence were also introduced to get students acquainted with state of the arts."
   },
   "SC4023": {
     "code": "SC4023",
-    "prereqs": "SC2207 OR",
-    "exclusive": "",
-    "description": ""
+    "prereqs": "SC2207 OR BC2402",
+    "exclusive": "CE4123, CZ4123",
+    "description": "We are in the 'Big Data' era - an extremely large amount of data is created every day. The world of data management has dramatically changed in the 'Big Data' era.  This is primarily driven by multiple factors including cheaper storage costs, increasing availability of sensors, smart devices, social software, and availability of cloud computing infrastructure, and cheaper processing cost of large volumes of data due to dramatic advances in modern hardware (e.g., solid state disk, multicore CPUs, large memory).  This seismic impact of big data has led to increasing demand in building scalable data infrastructures toward supporting real-world applications. This course aims to provide a broad understanding of big data and current technologies in managing and processing them. Key topics covered in this course include big data 5V's, memory hierarchy and its relation to big data systems, distributed storage and computation of big data, as well as NoSQL key-value stores. Upon completion of this course, you will learn to evaluate issues associated with big data management, learn how the data is stored in a distributed system and how queries and analytics run in parallel, and understand the design philosophy of real-world key-value stores."
   },
   "SC4031": {
     "code": "SC4031",
@@ -343,13 +319,7 @@
   },
   "SC4052": {
     "code": "SC4052",
-    "prereqs": "SC1004 OR MH2802 OR",
-    "exclusive": "",
-    "description": ""
-  },
-  "SC1123": {
-    "code": "SC1123",
-    "prereqs": "",
+    "prereqs": "SC1004 OR MH2802 OR SC1123 Not offered as Unrestricted Elective",
     "exclusive": "",
     "description": "Cloud computing refers to both the applications delivered as services over the Internet and the modern applications powered by these services, collectively known as Software as a Service (SaaS), IaaS (Infrastructure as a Service) and PaaS (Platform as a Service).  This course introduces the students to the basic concepts and theory behind cloud computing. Techniques and algorithms in distributed computing that leverages artificial intelligence, machine learning and blockchains, topics that forms an integral part of modern cloud computing and edge/fog computing, will also be covered, along with industrial perspectives.  Upon completion, students will be able to understand cloud computing applications that use software frameworks, e.g., MapReduce/Spark, distributed computing services-including database, networking, software, analytics, and intelligence over the Internet to offer faster innovation, flexible resources, and economies of scale."
   },
@@ -379,13 +349,7 @@
   },
   "SC5002": {
     "code": "SC5002",
-    "prereqs": "SC1003 OR SC5001 OR CV1014 OR BS1009 OR MS1008 OR MA1008 OR PS0001 OR IE2108 OR RE1016 OR",
-    "exclusive": "",
-    "description": ""
-  },
-  "CS4313": {
-    "code": "CS4313",
-    "prereqs": "",
+    "prereqs": "SC1003 OR SC5001 OR CV1014 OR BS1009 OR MS1008 OR MA1008 OR PS0001 OR IE2108 OR RE1016 OR CS4313",
     "exclusive": "SC1315, SC3000, SC4000",
     "description": "Artificial intelligence is finding widespread applications in finance, banking, healthcare, manufacturing and many other industries. This course is an introduction course to artificial intelligence to students who are not from computer science or computer engineering background. It will introduce to you what artificial intelligence is about and its fundamentals and applications. \nYou will learn how software systems make intelligent search for problem solutions; how intelligent systems learn to perform their tasks. These are fundamental knowledge for intelligent systems. You will also gain basic understanding of generative AI."
   },
@@ -406,5 +370,17 @@
     "prereqs": "SC1303 Not offered as Unrestricted Elective",
     "exclusive": "",
     "description": "This course aims to give an introduction to program synthesis, an exciting field at the intersection of programming languages, formal methods and AI. The course will explore a number of fundamental questions around the problem of how to automatically generate programs that do what the user wants. In particular, the class will explore the following questions:\n1. The intention question: how does the user convey intent and how do we increase the likelihood that the synthesizer will produce the desired program even when the specification is ambiguous or incomplete?\n2. Interplay between program search and program verification: how do we ensure that the program we synthesize will actually be deemed correct by a potentially brittle verification mechanism, and how do we use a verifier to our advantage to help synthesize programs faster?\n3. Interplay between program synthesis and deep learning: how do you reconcile the symbolic techniques traditionally used for synthesis and verification with deep learning? We will explore learning based techniques including language models based on transformers and reinforcement learning.\n4. Program synthesis beyond software engineering: the course will also discuss applications of program synthesis beyond automated programming to other domains where one has to generalize from small number of examples and produce interpretable models, as well as neurosymbolic learning techniques that combine ideas from program synthesis with ML."
+  },
+  "MH2510": {
+    "code": "MH2510",
+    "prereqs": "MH2500",
+    "exclusive": "",
+    "description": "You will be introduced to practically relevant statistical methods for students of all branches of science. The focus of the course explicitly is practical data analysis skills and not the theory of statistical inference."
+  },
+  "MH3500": {
+    "code": "MH3500",
+    "prereqs": "MH2500 & MH2510 OR MH1805 & MH2510(Corequisite)",
+    "exclusive": "",
+    "description": "This course aims to develop your understanding of fundamental statistical concepts related to parameter estimation and hypothesis testing from a mathematically rigorous perspective. The course is appropriate for students who are interested in understanding the mathematical aspects of statistics, and is also required for other courses in the curriculum of the statistics track."
   }
 }

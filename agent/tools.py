@@ -138,8 +138,5 @@ def submit_timetable(indexes, explanation, completed, au_min=0, au_max=30):
 
 
 if __name__ == "__main__":
-    print(list_indexes("CC0001", day="MON", not_before=600)["note"] or "no cap needed")
-    print(len(list_indexes("CC0001")["rows"]), "rows when capped")
-    print(submit_timetable(
-        [{"code": "CC0001", "index": "82001"}, {"code": "CC0003", "index": "82501"}],
-        "test", ["SC1003"]))
+    print(get_module("SC2002")["prereqs"])
+    
