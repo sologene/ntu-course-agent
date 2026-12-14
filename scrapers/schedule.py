@@ -1,12 +1,15 @@
 import json
 import os
 import re
+import time
 
 import requests
 from bs4 import BeautifulSoup
 
 FORM_URL = "https://wish.wis.ntu.edu.sg/webexe/owa/AUS_SCHEDULE.main_display1"
+START_URL = "https://wish.wis.ntu.edu.sg/webexe/owa/aus_schedule.main"
 CODE_RE = re.compile(r"^[A-Z]{2}\d{4}[A-Z]?$")   # e.g. SC1015, CC0001, MH1810
+NUM_RE = re.compile(r"\d+(\.\d+)?")              # first number in a string, e.g. '3.0'
 
 
 def fetch(course_yr="DSAI;;1;F", acadsem="2026;2"):
@@ -23,6 +26,22 @@ def fetch(course_yr="DSAI;;1;F", acadsem="2026;2"):
     resp.raise_for_status()
     resp.encoding = "windows-1252"
     return resp.text
+
+
+def get_programmes():
+    """Read every option in the programme dropdown on the starting page."""
+    resp = requests.get(START_URL, timeout=30)
+    resp.raise_for_status()
+    resp.encoding = "windows-1252"
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    select = soup.find("select", {"name": "r_course_yr"})
+    values = []
+    for opt in select.find_all("option"):
+        value = opt.get("value", "").strip()
+        if value and not value.startswith("-"):   # skip '---Select an Option---' and headings
+            values.append(value)
+    return values
 
 
 def cells(row):
@@ -42,11 +61,12 @@ def parse(html):
 
         # Module header, e.g. ['CC0001', 'INQUIRY & ...', '2.0 AU']
         if first and CODE_RE.match(first[0]):
-            au_text = next((c for c in first if "AU" in c), "0 AU")
+            au_text = next((c for c in first if "AU" in c), "")
+            match = NUM_RE.search(au_text)                      # tolerant: pull out the number
             courses.append({
                 "code": first[0],
-                "title": first[1].rstrip("*~# ").strip() if len(first) > 1 else "",  # CHANGED
-                "au": float(au_text.replace("AU", "").strip()),
+                "title": first[1].rstrip("*~# ").strip() if len(first) > 1 else "",
+                "au": float(match.group()) if match else 0.0,
                 "classes": [],
             })
 
@@ -57,7 +77,7 @@ def parse(html):
                 c = cells(row)
                 if len(c) < 7:
                     continue
-                index = c[0] or last_index
+                index = c[0] or last_index     # empty INDEX = same as the row above
                 last_index = index
                 courses[-1]["classes"].append({
                     "index": index, "type": c[1], "group": c[2],
@@ -67,17 +87,24 @@ def parse(html):
     return courses
 
 
-if __name__ == "__main__":                               
+if __name__ == "__main__":
     os.makedirs("data", exist_ok=True)
-    programmes = ["DSAI;;1;F", "GLOAD;CSC;X;F"]          
+    programmes = get_programmes()
+    print(len(programmes), "programmes to scrape")
 
     all_courses = {}
-    for p in programmes:
-        for course in parse(fetch(course_yr=p)):
-            all_courses[course["code"]] = course          
-        print(p, "->", len(all_courses), "modules so far")
+    failed = []
+    for i, p in enumerate(programmes, start=1):
+        try:
+            for course in parse(fetch(course_yr=p)):
+                all_courses[course["code"]] = course
+        except Exception as e:                     # one bad page shouldn't stop the whole run
+            failed.append(p)
+            print(f"  failed {p}: {type(e).__name__}: {e}")
+        if i % 25 == 0:                            # progress every 25 programmes
+            print(f"{i}/{len(programmes)} done, {len(all_courses)} modules so far")
+        time.sleep(1)                              # be polite to NTU's server
 
     with open("data/schedule.json", "w", encoding="utf-8") as f:
         json.dump(list(all_courses.values()), f, indent=2)
-    print(len(all_courses), "modules saved")
-    
+    print(len(all_courses), "modules saved;", len(failed), "programmes failed:", failed[:10])
