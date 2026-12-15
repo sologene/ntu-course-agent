@@ -57,8 +57,11 @@ Format for each day: **Built**, **Learned**, **Broke and fixed**, **In my own wo
 
 ### In my own words
 - Why does `index = c[0] or last_index` work?
+On NTU's timetable, extra rows for the same index (like 82001's Week 10 ONLINE row) leave the INDEX cell blank. c[0] or last_index returns c[0] when it has a value, but an empty string counts as false, so on a blank row it falls back to last_index. That way, extra rows are attached to the correct index instead of being treated as a new one. last_index = index then carries the value down to the next row.
 - What does `courses[-1]` mean, and why is it the right module to add classes to?
+  courses[-1] is the last module added to the list. On NTU's page, each module's header table comes just before its class table, so when the parser reaches a class table, the module it belongs to is always the most recent one, which is courses[-1]
 - Why does saving the JSON overwrite the file, and why is that a good thing here?
+  Opening the file with "w" replaces it completely. The scraper rebuilds the data from scratch on every run, so there are no duplicate modules, and the file always matches NTU's current timetable. The catch is that anything not in the programmes list disappears on the next run.
 
 ---
 
@@ -305,7 +308,57 @@ Format for each day: **Built**, **Learned**, **Broke and fixed**, **In my own wo
 - `missing details: []`: every timetable module has a description and prerequisites.
 - 62 real modules (the earlier 68 included 6 fake ones).
 - `check_db.py` passes, and 10 tests pass.
-- Full 683-programme scrape: in progress.
+- Full 683-programme scrape: completed on Tue 15 Dec (see Day 7).
+
+---
+
+## Day 7: Tue 15 Dec 2026, full catalogue + RAG
+
+### Built
+- **The full NTU catalogue:** 683 programmes scraped, giving **1,071 modules** and **10,643 classes** (up from 62 and 3,599).
+- `load_db.py` with tolerant time parsing: `TIME_RE` matches exactly `HHMM-HHMM`, and anything else is **skipped and counted** (19 classes with no fixed time).
+- `check_db.py` in the repo root: counts, SC2002's prerequisites, SC1007's description, the OR logic, and missing fields.
+- `agent/rag.py`: a ChromaDB index built **from `ntu.db`**, plus a `semantic_search(query, k=5)` tool.
+- `semantic_search` added to the agent (schema plus `FUNCS`), with `k` optional and typed as an integer.
+
+### Learned
+**Concepts (after the videos)**
+- **Embedding:** a list of numbers that represents the meaning of text, an image or audio. The embedding model is trained so that similar meanings get vectors pointing in similar directions, measured with cosine similarity.
+- **Vector database vs SQL `LIKE`:** `LIKE` only finds exact matching text. A vector database finds the closest **meanings** quickly, so "psychology, no coding" finds HP1000 even though its title doesn't contain those words.
+- **Top-k:** too small and relevant results get missed; too large and irrelevant results get in, all of which are sent to the LLM and waste tokens. About 5 is a reasonable start.
+
+**Building it**
+- **One source of truth:** the descriptions are in `details.json` and the titles and AUs in `schedule.json`, but `ntu.db` already merges them, so the index reads from the database.
+- The first run of Chroma **downloads its embedding model** (all-MiniLM-L6-v2, about 80 MB) to `~/.cache/chroma`. Later runs reuse it.
+- **Metadata:** `au` and `level` (the first digit of the code number, e.g. SC**2**001 gives 2) are stored with each module for filtering tomorrow.
+- **Embeddings are bad at negation.** "No coding" sits close to "coding" in vector space, so the search matched on "psychology" and largely ignored the "no". Filters, or the agent reading the descriptions, handle that part instead.
+- **Retrieval plus checking:** the agent used `semantic_search` to find candidates, then `get_module` for the real facts. The snippet isn't treated as the source of truth.
+- `build_index()` must only run inside `if __name__ == "__main__":`, otherwise the index is rebuilt every time the agent imports `rag`.
+- A schema parameter that has a default should **not** be in `required`, so the model can leave it out.
+
+### Broke and fixed
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| `FileNotFoundError: data/modules.json` | That file doesn't exist; the data is split across two JSON files | Built the index from `ntu.db` instead |
+| `KeyError: 'description'` | `schedule.json` has no descriptions | Same fix: read from `ntu.db` |
+| `Non-empty lists are required ... in add` | The `modules` table was empty because a crashed `load_db.py` never committed | Fixed `load_db.py` first, then rebuilt |
+| `ValueError: not enough values to unpack` | Some classes in the full catalogue have no `HHMM-HHMM` time | `TIME_RE` match, skipping and counting the bad ones |
+| `RecursionError` | The new class-loop code was pasted **inside** `to_minutes`, so it called itself | Replaced `load_db.py` with a clean version |
+| `python -m load_db.py` | `-m` is for modules inside packages | `python load_db.py` for plain scripts |
+| Three commands pasted at once ran on a broken database | PowerShell ran them back to back even after the first one failed | Run one command at a time |
+| The parser bug came back (SC2002 prerequisite cut off at `SC1003 OR`, SC1007 with the wrong description) | The new `details.py` was built from an older copy without the `raw[0]` fix | Restored the fix, re-ran `details.py`, and `check_db.py` confirmed it |
+
+### Lessons
+- **When you replace a file with a new version, check that your earlier fixes are still in it.** `check_db.py` caught the regression straight away, which is why it exists.
+- **Run long pipelines one step at a time,** and check each step before starting the next.
+- **Semantic search finds candidates; tools confirm the facts.**
+
+### Manual test
+| # | Prompt | Result |
+| --- | --- | --- |
+| RAG | `semantic_search("psychology, no coding")` | Returned 5 psychology modules with HP1000 first; also included level 4 labs (HP4061, HP4031) and ignored "no coding" |
+| 11 | Suggest an easy BDE about psychology | PASS: `semantic_search`, then `get_module`, then recommended HP1000 with the correct AU and no prerequisites. But it said HP1000 *is* a BDE without any data to back that up (failure #8) |
+
 ---
 
 ## Failure list (for evals on Thu 17 Dec)
@@ -316,17 +369,24 @@ Format for each day: **Built**, **Learned**, **Broke and fixed**, **In my own wo
 5. Stated "NTU registration rules" and "usually 5–7 modules" without using a tool.
 6. Timed out because `list_indexes` returned about 300 rows (fixed: filters plus the cap).
 7. A vague request ("add more modules") led to a very broad `search_modules("SC")`.
+8. Said HP1000 "is a BDE" without any data on which modules count as BDEs (an unchecked claim).
+9. Semantic search included level 4 lab modules for an "easy" request (needs a level filter).
+10. _(add)_
+
 ---
 
 ## Open items
 - [x] Fill in details for the 11 missing modules.
 - [x] Write `tests/test_tools.py`: 10 tests, all passing.
-- [ ] Finish the full 683-programme scrape, then rebuild `ntu.db`.
+- [x] Finish the full 683-programme scrape, then rebuild `ntu.db` (1,071 modules).
+- [ ] Add `level` and `au` filters to `semantic_search` (Wed 16).
+- [ ] Store which programmes list each module, so BDE claims can be checked.
+- [ ] Fill in the last 3 modules missing details: MA2006, MA4871, ET5053.
 - [ ] Rewrite `count_aus` and `check_clash` from memory.
 - [ ] Add a test for two indexes that definitely **don't** clash.
 - [ ] Add a time-of-day check (`no_start_before`) to `submit_timetable` (Sat 19).
 - [ ] Have `list_indexes` return times already formatted as HH:MM (fixes failures 2 and 3).
 
 ## Next up
-- **Tue 15 Dec:** RAG. Embed module descriptions into ChromaDB and add a `semantic_search` tool.
-- **Wed 16 Dec:** better retrieval: metadata filters, hybrid search, and a 10-query retrieval test.
+- **Wed 16 Dec:** better retrieval. Write 10 test queries with the module you expect for each, measure the hit rate in the top 3, add level/AU filters and hybrid keyword search, then measure again.
+- **Thu 17 Dec:** Ng Module 4 (evals) and a 25-case eval set, using the failure list above.
