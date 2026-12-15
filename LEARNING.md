@@ -306,7 +306,6 @@ Format for each day: **Built**, **Learned**, **Broke and fixed**, **In my own wo
 - 62 real modules (the earlier 68 included 6 fake ones).
 - `check_db.py` passes, and 10 tests pass.
 - Full 683-programme scrape: in progress.
-
 ---
 
 ## Failure list (for evals on Thu 17 Dec)
@@ -317,10 +316,6 @@ Format for each day: **Built**, **Learned**, **Broke and fixed**, **In my own wo
 5. Stated "NTU registration rules" and "usually 5–7 modules" without using a tool.
 6. Timed out because `list_indexes` returned about 300 rows (fixed: filters plus the cap).
 7. A vague request ("add more modules") led to a very broad `search_modules("SC")`.
-8. _(add from tomorrow's tests)_
-9. _(add)_
-10. _(add)_
-
 ---
 
 ## Open items

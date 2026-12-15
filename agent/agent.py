@@ -3,8 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from openai import OpenAI
-
-from agent import tools
+from agent import tools,rag
 
 load_dotenv()
 client = OpenAI(api_key=os.getenv("LLM_API_KEY"), base_url=os.getenv("LLM_BASE_URL"),
@@ -106,10 +105,19 @@ TOOLS = [
         },
         ["indexes", "explanation", "completed"],
     ),
+    tool_schema(
+        "semantic_search",
+        "Find modules by topic or meaning when the student describes what they want "
+        "instead of giving a module code, e.g. 'easy psychology BDE' or 'intro to finance'. "
+        "Returns module codes with a snippet of each description.",
+        {"query": {"type": "string", "description": "What the student wants, e.g. 'intro psychology'"},
+         "k": {"type": "integer", "description": "Optional: number of results, default 5"}},
+        ["query"],
+    ),
 ]
 
 FUNCS = {
-    "search_modules": tools.search_modules,
+    "semantic_search": rag.semantic_search,
     "get_module": tools.get_module,
     "list_indexes": tools.list_indexes,
     "check_prereqs": tools.check_prereqs,

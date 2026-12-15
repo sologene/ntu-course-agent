@@ -54,13 +54,16 @@ def parse_details(html):
     last_key = None     # the last label seen, e.g. "prereqs"
 
     for row in soup.find_all("tr"):
-        c = [x for x in cells(row) if x]        # drop empty cells
+        raw = cells(row)                        # keep empty cells for the module check
+        c = [x for x in raw if x]               # drop empty cells for everything else
         if not c:
             continue
 
-        if CODE_RE.match(c[0]):                 # new module: code, title, AU, ...
-            current = {"code": c[0], "prereqs": "", "exclusive": "", "description": ""}
-            modules[c[0]] = current
+        # A real module row: the FIRST cell is a code, and it has code/title/AU columns.
+        # A prerequisite continuation row like ['', 'SC1007'] must NOT start a module.
+        if raw and CODE_RE.match(raw[0]) and len(raw) >= 3:
+            current = {"code": raw[0], "prereqs": "", "exclusive": "", "description": ""}
+            modules[raw[0]] = current
             last_key = None
         elif current is None:
             continue                            # rows before the first module

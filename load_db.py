@@ -1,5 +1,8 @@
 import json
+import re
 import sqlite3
+
+TIME_RE = re.compile(r"^(\d{4})-(\d{4})$")       # exactly 'HHMM-HHMM'
 
 
 def to_minutes(hhmm):
@@ -26,6 +29,7 @@ CREATE TABLE classes (
 );
 """)
 
+skipped = 0
 for m in schedule:                                  # only modules that have classes
     d = details.get(m["code"], {})                  # {} if no details were found
     cur.execute(
@@ -34,19 +38,22 @@ for m in schedule:                                  # only modules that have cla
          d.get("description", ""), d.get("prereqs", ""), d.get("exclusive", "")),
     )
     for c in m["classes"]:
-        start, end = c["time"].split("-")           # '1030-1220' -> '1030', '1220'
+        match = TIME_RE.match(c["time"].strip())
+        if not match:
+            skipped += 1                            # no fixed time: can't be clash-checked
+            continue
+        start, end = match.groups()                 # ('1030', '1220')
         cur.execute(
             "INSERT INTO classes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (m["code"], c["index"], c["type"], c["group"], c["day"],
              to_minutes(start), to_minutes(end), c["venue"], c["remark"]),
         )
 
-conn.commit()
+conn.commit()                                       # brackets! saves everything
 
 print("modules:", cur.execute("SELECT COUNT(*) FROM modules").fetchone()[0])
 print("classes:", cur.execute("SELECT COUNT(*) FROM classes").fetchone()[0])
-print("missing details:", [r[0] for r in cur.execute(
-    "SELECT code FROM modules WHERE description = ''")])
-print(cur.execute("SELECT code, idx, type, day, start, end FROM classes "
-                  "WHERE code = 'SC1007' LIMIT 3").fetchall())
+print("classes skipped (no fixed time):", skipped)
+missing = [r[0] for r in cur.execute("SELECT code FROM modules WHERE description = ''")]
+print("missing details:", len(missing), missing[:20])
 conn.close()
