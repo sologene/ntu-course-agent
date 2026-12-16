@@ -109,10 +109,16 @@ TOOLS = [
         "semantic_search",
         "Find modules by topic or meaning when the student describes what they want "
         "instead of giving a module code, e.g. 'easy psychology BDE' or 'intro to finance'. "
-        "Returns module codes with a snippet of each description.",
-        {"query": {"type": "string", "description": "What the student wants, e.g. 'intro psychology'"},
-         "k": {"type": "integer", "description": "Optional: number of results, default 5"}},
-        ["query"],
+        "Rewrite the request into likely topic words first. If the student wants an easy, "
+        "introductory or Year 1 module, set max_level to 1 or 2. "
+        "Returns module codes with a snippet of each description."
+        "Only state facts about class types (labs, tutorials) after checking them with list_indexes.",
+        {"query": {"type": "string", "description": "Topic words, e.g. 'intro psychology'"},
+         "k": {"type": "integer", "description": "Optional: number of results, default 5"},
+         "max_level": {"type": "integer",
+                       "description": "Optional: highest module level, from the first digit of the "
+                                      "code number (e.g. 2 means levels 0-2, which excludes Year 3-4 modules)"}},
+        ["query"]
     ),
 ]
 
@@ -132,6 +138,7 @@ SYSTEM = (
     "Class times from tools are minutes after midnight: convert them to HH:MM when you reply. "
     "When proposing a timetable, you MUST call submit_timetable and only present it once accepted. "
     "If a tool returns ok=null or an error, tell the student plainly instead of guessing."
+    "Only state facts about class types (lectures, tutorials, labs) after checking them with list_indexes. "
 )
 
 

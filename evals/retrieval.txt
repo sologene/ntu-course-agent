@@ -1,0 +1,16 @@
+introduction to psychology for beginners -> HP1000 -> 2
+discrete mathematics logic and proofs -> MH1812
+linked lists stacks queues and trees -> SC1007
+divide and conquer and greedy algorithms -> SC2001
+classes inheritance and polymorphism in java -> SC2002
+how computers manage processes and memory -> SC2005
+storing and querying data with sql -> SC2207
+learning patterns from data to make predictions -> SC4000
+deep learning with neural networks -> SC4001
+statistics for analysing data -> MH2510
+operating systems concepts -> SC2005
+SC2005 -> SC2005
+easy intro to artificial intelligence for first years -> SC1002 -> 2
+psychology module without labs -> HP1000 -> 2
+getting ready for internships and jobs -> ML0004
+ethics in a multicultural world -> CC0003
