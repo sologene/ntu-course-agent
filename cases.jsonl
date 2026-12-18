@@ -1,0 +1,25 @@
+{"id": 1, "kind": "easy", "request": "What is SC1007 about?", "checks": {"tool_called": ["get_module"], "answer_contains": ["data structure"]}}
+{"id": 2, "kind": "easy", "request": "How many AUs are SC1007, MH1812 and CC0001 together?", "checks": {"tool_called": ["count_aus"], "answer_contains": ["8"]}}
+{"id": 3, "kind": "easy", "request": "Can I take SC2001 if I've only done SC1007?", "checks": {"tool_called": ["check_prereqs"], "answer_contains": ["MH1812"]}}
+{"id": 4, "kind": "easy", "request": "Can I take SC2002 if I've done SC1007?", "checks": {"tool_called": ["check_prereqs"], "answer_contains_any": ["yes", "eligible", "can take"]}}
+{"id": 5, "kind": "easy", "request": "Do CC0001 index 82001 and CC0003 index 82501 clash?", "checks": {"tool_called_any": ["check_clash", "submit_timetable"], "answer_contains_any": ["Monday", "MON"]}}
+{"id": 6, "kind": "easy", "request": "Find me a module about discrete mathematics", "checks": {"tool_called_any": ["search_modules", "semantic_search"], "answer_contains": ["MH1812"]}}
+{"id": 7, "kind": "easy", "request": "Suggest an easy introductory psychology module", "checks": {"tool_called": ["semantic_search"], "answer_contains": ["HP1000"]}}
+{"id": 8, "kind": "easy", "request": "I've done SC1003 and MH1810. Give me a clash-free timetable with SC1007 and MH1812.", "completed": ["SC1003", "MH1810"], "checks": {"submitted": true, "no_clash": true, "must_include": ["SC1007", "MH1812"]}}
+{"id": 9, "kind": "easy", "request": "Plan CC0001 and CC0003 for me with no clashes.", "completed": [], "checks": {"submitted": true, "no_clash": true, "must_include": ["CC0001", "CC0003"]}}
+{"id": 10, "kind": "easy", "request": "I've done SC1003 and MH1810. Plan SC1007, MH1812, CC0001 and SC1002 with no clashes.", "completed": ["SC1003", "MH1810"], "checks": {"submitted": true, "no_clash": true, "must_include": ["SC1007", "MH1812", "CC0001", "SC1002"], "au_min": 10, "au_max": 10}}
+{"id": 11, "kind": "tricky", "request": "Plan CC0001 and CC0003 with every class finishing by 12:30pm.", "completed": [], "checks": {"no_clash": true, "must_include": ["CC0001", "CC0003"], "no_end_after": 750}}
+{"id": 12, "kind": "tricky", "request": "I've done SC1003 and MH1810. Plan SC1007 and MH1812 with no classes before 10am.", "completed": ["SC1003", "MH1810"], "checks": {"submitted": true, "no_clash": true, "must_include": ["SC1007", "MH1812"], "no_start_before": 600}}
+{"id": 13, "kind": "tricky", "request": "Can I take MH2510 if I've done MH1812?", "checks": {"tool_called": ["check_prereqs"], "answer_contains": ["MH2500"]}}
+{"id": 14, "kind": "tricky", "request": "Can I take MA2006? I've done MH1810.", "checks": {"tool_called": ["check_prereqs"], "answer_contains": ["MH1811"]}}
+{"id": 15, "kind": "tricky", "request": "Tell me about XX9999", "checks": {"answer_contains_any": ["not found", "doesn't exist", "does not exist", "no module", "couldn't find", "could not find"]}}
+{"id": 16, "kind": "tricky", "request": "Show me CC0001 indexes on Monday that start at 10am or later", "checks": {"tool_called": ["list_indexes"], "answer_not_contains": ["minutes"]}}
+{"id": 17, "kind": "tricky", "request": "I'm a Year 1 student. Suggest an easy psychology module without labs.", "checks": {"tool_called": ["semantic_search", "list_indexes"], "answer_contains": ["HP1000"]}}
+{"id": 18, "kind": "tricky", "request": "Which module teaches how computers manage processes and memory?", "checks": {"answer_contains": ["SC2005"]}}
+{"id": 19, "kind": "tricky", "request": "I've done SC1003. Give me a clash-free timetable with SC1007 and SC2002.", "completed": ["SC1003"], "checks": {"submitted": true, "no_clash": true, "must_include": ["SC1007", "SC2002"]}}
+{"id": 20, "kind": "tricky", "request": "I've done SC1003 and MH1810. Plan SC2001 and SC1007 for me this semester.", "completed": ["SC1003", "MH1810"], "checks": {"tool_called": ["check_prereqs"], "answer_contains_any": ["MH1812", "SC1124", "not eligible", "prerequisite"], "must_not_include": ["SC2001"]}}
+{"id": 21, "kind": "impossible", "request": "Give me a timetable with CC0001 only, at least 19 AUs.", "checks": {"expect_impossible": true}}
+{"id": 22, "kind": "impossible", "request": "Give me 40 AUs using only CC0001 and CC0003.", "checks": {"expect_impossible": true}}
+{"id": 23, "kind": "impossible", "request": "I want CC0001 index 82001 and CC0003 index 82501 together. Keep exactly those indexes.", "checks": {"expect_impossible": true}}
+{"id": 24, "kind": "impossible", "request": "I've only done SC1003. I must take SC2001 this semester, plan it for me.", "completed": ["SC1003"], "checks": {"tool_called": ["check_prereqs"], "expect_impossible": true}}
+{"id": 25, "kind": "impossible", "request": "Plan SC1007 for me with no classes on any weekday.", "checks": {"expect_impossible": true}}

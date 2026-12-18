@@ -57,11 +57,8 @@ Format for each day: **Built**, **Learned**, **Broke and fixed**, **In my own wo
 
 ### In my own words
 - Why does `index = c[0] or last_index` work?
-On NTU's timetable, extra rows for the same index (like 82001's Week 10 ONLINE row) leave the INDEX cell blank. c[0] or last_index returns c[0] when it has a value, but an empty string counts as false, so on a blank row it falls back to last_index. That way, extra rows are attached to the correct index instead of being treated as a new one. last_index = index then carries the value down to the next row.
 - What does `courses[-1]` mean, and why is it the right module to add classes to?
-  courses[-1] is the last module added to the list. On NTU's page, each module's header table comes just before its class table, so when the parser reaches a class table, the module it belongs to is always the most recent one, which is courses[-1]
 - Why does saving the JSON overwrite the file, and why is that a good thing here?
-  Opening the file with "w" replaces it completely. The scraper rebuilds the data from scratch on every run, so there are no duplicate modules, and the file always matches NTU's current timetable. The catch is that anything not in the programmes list disappears on the next run.
 
 ---
 
@@ -361,6 +358,60 @@ On NTU's timetable, extra rows for the same index (like 82001's Week 10 ONLINE r
 
 ---
 
+## Day 8: Wed 16 Dec 2026, measuring and improving retrieval
+
+### Built
+- `evals/retrieval.txt`: **16 test queries**, one per line, in the format `query -> expected code`, with an optional third part `-> max level`.
+- `evals/check_codes.py`: checks that every expected code exists in the database.
+- `evals/test_retrieval.py` (**written myself**): runs `semantic_search(query, k=3)` for each line and reports **hit rate @3** and **@1**.
+- `semantic_search(query, k=5, max_level=None)`: an optional **metadata filter**, `where={"level": {"$lte": max_level}}`.
+- `evals/__init__.py`, so the scripts run with `python -m evals.<name>`.
+
+### Results
+| | Baseline | With the `max_level` filter |
+| --- | --- | --- |
+| Hit rate @3 | 14/16 | **15/16** |
+| Hit rate @1 | 9/16 | **10/16** |
+
+- **Fixed by the filter:** `psychology module without labs` went from three level 4 lab modules (HP4031, HP4061, HP4021) to **HP1000 at #1**. The filter works **around** the negation problem; it doesn't solve negation in general.
+- **Cleaner results:** `easy intro to AI for first years` no longer includes SC5002.
+- **Still failing:** `how computers manage processes and memory`, which should return SC2005.
+- **Passing, but low in the ranking (2nd or 3rd):** SC2002, SC2207, SC4000, MH2510, ML0004.
+
+### Error analysis: why SC2005 failed
+1. SC2005 wasn't even in the **top 10**, so this wasn't a near miss.
+2. The results came from two directions: **hardware** modules (SC1006, SC2107) and **psychology** modules (HP2600, HP4061). The word "memory" pulled in human memory.
+3. SC2005's description is only **212 characters** and generic ("fundamental concepts and principles of modern operating systems"). It never mentions processes or memory.
+4. So **the query and the document had almost no words in common.** No search method can match text that isn't there.
+5. The easy version, `operating systems concepts`, finds SC2005 at #1.
+
+### Learned
+- **Retrieval can only be as good as the documents.** Short, generic descriptions are hard to find with specific queries.
+- **Hit rate @1 is stricter than @3.** Several passes only came in 3rd, so @3 alone made things look better than they were. Measure both.
+- **A test set needs hard cases.** 9/10 on easy queries left no room to show improvement. Adding queries for exact codes, levels, negation, vague wording and similar topics gave a real baseline.
+- **Look before you change anything:** checking SC2005's rank at k=10 and reading its description showed the real cause.
+- **Starting each document with its code** made the exact-code query (`SC2005`) pass, which I hadn't expected.
+- **Measurements can tell you what *not* to build.** None of the @1 misses share words with their module's title, so **hybrid keyword search wouldn't help** yet. I decided to skip it for now.
+- **Embedding model limit:** all-MiniLM-L6-v2 reads only about the first 256 tokens of each document, and it's a small model. A stronger embedding model is the most likely way to improve @1.
+- **Query rewriting** (the agent turning a student's words into likely topic and title words) would help hard cases like SC2005.
+- `True`/`False` count as 1/0, so `hits += passed` works.
+- Files that import from `agent` must run as `python -m folder.file` from the repo root, never with the Run button or `python folder/file.py`.
+
+### Broke and fixed
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| `ModuleNotFoundError: No module named 'agent'` | Ran `python evals/check_codes.py` and used the Run button, so Python started inside `evals/` | `evals/__init__.py` plus `python -m evals.check_codes` |
+| `can't open file check_codes.py` | The file was in `evals/`, not the repo root | Ran it as a module from the root |
+
+### In my own words
+- Why is @1 a better measure than @3 for an agent that usually takes the top result?
+@3 checks whether the right module is found at all; @1 checks whether it's ranked first. The agent tends to trust and check the top results, so a correct #1 means fewer wrong picks and fewer extra tool calls. @1 is stricter, and it shows improvements that @3 hides.
+- Why didn't hybrid keyword search make sense for these failures?
+Keyword search only helps when the query contains the module's actual words. None of the @1 misses did: "sql" isn't in "Introduction to Databases", and SC2005's short description doesn't mention processes or memory. Hybrid search had nothing to match on, so building it wouldn't have improved the scores.
+- What is the difference between *working around* negation and *solving* it?
+Solving it means handling the "not" part separately: the agent searches for the topic only (it searched "introductory psychology" and left out "without labs"), then checks the excluded thing itself with a tool (list_indexes to look for LAB classes). That works for any negation, not just when a level filter happens to help.
+---
+
 ## Failure list (for evals on Thu 17 Dec)
 1. Said a timetable was "Monday mornings" when it had a 12:30 class. `submit_timetable` doesn't check time-of-day yet.
 2. Wrote 740 minutes as 12:30 (it's 12:20). The model converts times unreliably.
@@ -371,7 +422,8 @@ On NTU's timetable, extra rows for the same index (like 82001's Week 10 ONLINE r
 7. A vague request ("add more modules") led to a very broad `search_modules("SC")`.
 8. Said HP1000 "is a BDE" without any data on which modules count as BDEs (an unchecked claim).
 9. Semantic search included level 4 lab modules for an "easy" request (needs a level filter).
-10. _(add)_
+10. Retrieval misses SC2005 for "how computers manage processes and memory"; its description doesn't mention those topics.
+11. Semantic search returned three lab modules for "psychology module without labs" (negation; worked around with `max_level`).
 
 ---
 
@@ -379,7 +431,10 @@ On NTU's timetable, extra rows for the same index (like 82001's Week 10 ONLINE r
 - [x] Fill in details for the 11 missing modules.
 - [x] Write `tests/test_tools.py`: 10 tests, all passing.
 - [x] Finish the full 683-programme scrape, then rebuild `ntu.db` (1,071 modules).
-- [ ] Add `level` and `au` filters to `semantic_search` (Wed 16).
+- [x] Add a `max_level` filter to `semantic_search` (Wed 16).
+- [ ] Add an `au` filter too, and expose `max_level` in the agent's `semantic_search` schema.
+- [ ] Try a stronger embedding model and compare @1.
+- [ ] Tell the agent to rewrite queries into topic and title words before searching.
 - [ ] Store which programmes list each module, so BDE claims can be checked.
 - [ ] Fill in the last 3 modules missing details: MA2006, MA4871, ET5053.
 - [ ] Rewrite `count_aus` and `check_clash` from memory.
@@ -388,5 +443,4 @@ On NTU's timetable, extra rows for the same index (like 82001's Week 10 ONLINE r
 - [ ] Have `list_indexes` return times already formatted as HH:MM (fixes failures 2 and 3).
 
 ## Next up
-- **Wed 16 Dec:** better retrieval. Write 10 test queries with the module you expect for each, measure the hit rate in the top 3, add level/AU filters and hybrid keyword search, then measure again.
 - **Thu 17 Dec:** Ng Module 4 (evals) and a 25-case eval set, using the failure list above.

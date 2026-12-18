@@ -277,8 +277,8 @@
   },
   "AC3104": {
     "code": "AC3104",
-    "prereqs": "AC1103(Corequisite) OR AD1102(Corequisite) OR BU5101(Corequisite)",
-    "exclusive": "AC2103 Not offered as Unrestricted Elective",
+    "prereqs": "AC1103(Corequisite) OR",
+    "exclusive": "AC2103",
     "description": "To sustain value, key executives and managers in corporations today recognize the need for active engagement in setting objectives and overseeing programs associated with Enterprise Risk Management (ERM). The course starts with an overview of risks that can threaten the attainment of organizational objectives, and the ERM concepts, frameworks and techniques for identifying, assessing and managing risks. Both the internal and external auditors increasingly need to understand ERM to properly appreciate key risks, controls and governance issues of the companies they audit. \n\nThe later part of the course extends the knowledge and techniques covered ERM by examining the longer-term risks, opportunities and enterprise value creation through Enterprise Sustainability. Enterprise sustainability creates long-term value beyond financial success by making a positive impact socially as well as environmentally. As climate change and global warming pose an existential threat to humanity and affect all industry sectors, there is an urgent need for businesses to monitor and seek innovative green solutions to reduce their carbon footprints and to deliver on their targeted net-zero goals. Students will learn key concepts and apply widely-adopted methodologies of carbon management, sustainability reporting and assurance.\n\nStudents will also be exposed to hands-on data analytics and data-mining application in the areas of business and fraud risk assessments and audit analytics"
   },
   "CS0888": {
@@ -587,23 +587,11 @@
     "exclusive": "",
     "description": "In this practical course you will acquire a high standard of proficiency in creating assets and animation for a real-time game engine. You will explore character creation, cyclic animation and nonlinear animation editing for games. You will create a variety of models from humans to props and animals. You will investigate stylized body mechanics, motion capture editing and retargeting, using a range of specialist workflows, techniques and software tools. This course will prepare you for more sophisticated applications for games, VR and real time application for narrative animation and visual effects."
   },
-  "DT3011": {
-    "code": "DT3011",
-    "prereqs": "DT3002 OR DF3003 OR DT3010 OR DF3013",
-    "exclusive": "DT3003",
-    "description": "In this course you will build upon previous learning in visual effects as you engage with more advanced techniques and applications. You will engage with visual effects as part of a narrative, as you work within in a group to create a short visual effects-based film. This learning will consolidate your learning in visual effects and prepare you for advanced independent development in this field"
-  },
   "DT3012": {
     "code": "DT3012",
     "prereqs": "DT3001 OR DT2016",
     "exclusive": "DT3005",
     "description": "In this course you will learn and apply a range of animation gesture processes to create expressive animated characters. Through critical analysis of acting and dialogue, you will develop facial and full body animations that convey personality, as you place your character within a meaningful contextual narrative. The learning from this course will help you to strengthen the performance capabilities of any future character animation."
-  },
-  "DT3013": {
-    "code": "DT3013",
-    "prereqs": "DT2001",
-    "exclusive": "DT3006",
-    "description": "This course gives you the opportunity to put into practice all you have learned so far in previous animation courses. You will be guided through the creation and production process, working individually or in small teams or two or three, to complete an animated short movie. You will experience the complete animation production process, which will inform planning and decisions for future animation projects."
   },
   "DT3014": {
     "code": "DT3014",
@@ -769,7 +757,7 @@
   },
   "MA1001": {
     "code": "MA1001",
-    "prereqs": "MH1810 (Min Grade :I)  & PH1011 (Min Grade :I)  OR MH1810 (Min Grade :I)  & PH1012 (Min Grade :I)  OR EG2810 (Min Grade :I)  & PH1012 (Min Grade :I)  OR CY1308 (Min Grade :I)  & CY1601 (Min Grade :I)",
+    "prereqs": "MH1810 (Min Grade :I)  & PH1011 (Min Grade :I)  OR",
     "exclusive": "PH2104",
     "description": "Kinematics of Particles; Kinematics of Rigid Bodies; Kinetics of Particles; Kinetics of Rigid Bodies"
   },
@@ -853,9 +841,9 @@
   },
   "MA2006": {
     "code": "MA2006",
-    "prereqs": "MH1810 & MH1811 OR CY1203 OR MH2812 OR CY1602 OR MH2810 OR EG2810 Linear algebra, vector calculus, Laplace transformation.",
+    "prereqs": "MH1810 & MH1811 OR CY1203 OR MH2812 OR CY1602 OR MH2810 OR EG2810",
     "exclusive": "",
-    "description": ""
+    "description": "Linear algebra, vector calculus, Laplace transformation."
   },
   "MA2007": {
     "code": "MA2007",
@@ -877,7 +865,7 @@
   },
   "HW0288": {
     "code": "HW0288",
-    "prereqs": "HW0188 (Not Applicable to IEM) OR HW0111 (Not Applicable to IEM) OR CC0001 (Not Applicable to IEM)",
+    "prereqs": "HW0188 (Not Applicable to IEM) OR",
     "exclusive": "HW0210",
     "description": "HW0288 is an advanced course which aims to enhance the spoken and written abilities of engineering students when communicating in both academic and professional settings. In this course, the emphasis is on advanced skills in academic and professional communication. In the academic literacy and information literacy components of the course, you learn advanced skills for searching academic databases, evaluating sources and incorporating and citing them appropriately in your writing. In the professional communication component of the course, you learn written and oral workplace communication skills such as writing emails, participating at meetings, interacting with clients and projecting a professional image of yourself."
   },
@@ -957,7 +945,7 @@
     "code": "MA4871",
     "prereqs": "MA2079",
     "exclusive": "",
-    "description": ""
+    "description": "The course will introduce the Review of NDT, NDT Methods."
   },
   "MA4872": {
     "code": "MA4872",
@@ -967,7 +955,7 @@
   },
   "MA4878": {
     "code": "MA4878",
-    "prereqs": "MA2079 & MA3701 & MA3703 Not offered as Unrestricted Elective",
+    "prereqs": "MA2079 & MA3701 & MA3703",
     "exclusive": "",
     "description": "This course aims to provide the students with the knowledge needed to understand the dynamics governing Unmanned Aerial Vehicles (UAV) and imparting autonomy by designing controllers. During the course, you will learn about the different UAV subsystems, such as aerodynamics, control, sensors, and navigation. Several hands-on projects geared to the development of control strategies, sensor calibration, and noise filtering will be covered to provide you with the unique tools and ability to fully integrate and implement a flying model."
   },
@@ -1033,7 +1021,7 @@
   },
   "SC2003": {
     "code": "SC2003",
-    "prereqs": "CH2107 OR SC1003 OR SC1007 OR SC1001 OR SC1303 OR SC5001 OR BG2211 OR BS1009 OR CE1003 OR CE1103 OR CV1014 OR CZ1003 OR CZ1103 OR EE1005 OR IE1005 OR MA1008 OR MS1008 OR PS0001 OR RE1016 Not offered as Unrestricted Elective",
+    "prereqs": "CH2107 OR SC1003 OR SC1007 OR SC1001 OR SC1303 OR SC5001 OR BG2211 OR BS1009 OR CE1003 OR CE1103 OR CV1014 OR CZ1003 OR CZ1103 OR EE1005 OR IE1005 OR MA1008 OR MS1008 OR PS0001 OR RE1016",
     "exclusive": "",
     "description": "The object-oriented paradigm to the design of software is one major successful approach to address complexity and maintainability issues in software systems. We want students to establish an object-oriented mindset and to gain valuable insights into how software can be developed using the object-oriented approach. This course should not be interpreted to be a pure programming language course. Rather, the programming language serves to illustrate, via\npractical examples, the concepts learnt in the course. As a student of this course, you will learn essential object-oriented concepts such as encapsulation, the separation of design from implementation, the use of inheritance and polymorphism. Finally, you will also learn good design principles for reuse, and to realise these principles using object-oriented programming languages such as Java."
   },
@@ -1082,13 +1070,13 @@
   "SC3000": {
     "code": "SC3000",
     "prereqs": "SC1007 & SC2000 OR MH2500 & SC1007 OR AB1202 & SC1007",
-    "exclusive": "CZ3005, SC1315, SC5002 Not offered as Unrestricted Elective",
+    "exclusive": "CZ3005, SC1315, SC5002",
     "description": "Computer / software engineers are involved in effective and efficient building of knowledge agent systems that satisfy the requirements of users; possibly software for intelligent embedded and intelligent information systems. General awareness of theory, knowledge, and practice in all phases of the knowledge based systems and representation techniques for problem solving are necessary for those of you who wants to get into the field artificial intelligence. These are advanced intelligent systems that are finding widespread applications in finance, banking, manufacturing industries."
   },
   "SC3020": {
     "code": "SC3020",
     "prereqs": "SC2207 OR BC2402",
-    "exclusive": "CE4031, CZ4031 Not offered as Unrestricted Elective",
+    "exclusive": "CE4031, CZ4031",
     "description": "Database management systems (DBMS) are designed to manage large and complex data sets. The fundamentals of the implementation of database management systems must be understood by all Computer Science students. This will help students to develop and design software systems utilizing databases, and equip students with the knowledge of managing data of large scale. Moreover, this should be understood by current and future business leaders so that they can offer strategic guidance based on an informed understanding of database business capabilities. This course provides the basis for achieving this goal."
   },
   "SC4000": {
@@ -1141,7 +1129,7 @@
   },
   "SC4018": {
     "code": "SC4018",
-    "prereqs": "SC2005 & SC2008 Not offered as Unrestricted Elective",
+    "prereqs": "SC2005 & SC2008",
     "exclusive": "",
     "description": "Modern cyber defence is won or lost in the security operations centre: in the telemetry an organisation collects, the detections engineered over it, and the speed and quality of triage and response. This course aims to equip you with the end-to-end craft of security operations and detection engineering - collecting and interrogating endpoint and network telemetry, operating a SIEM, engineering and validating detection rules mapped to real adversary behaviours in the MITRE ATT&CK framework, applying statistical and machine-learning-assisted techniques to find what rules miss, and running the hunt - triage - respond loop of a working security operations centre. It is designed for Year 4 students who intend to work in security operations, detection engineering, threat hunting or incident response, and for those who want to understand how the systems they build will be monitored and defended in practice. Teaching is hands-on throughout, on free and open industry tooling and public attack datasets, and is defensively framed. The course focuses on the operational layer of cyber defence and complements the analytical perspective of SC4016 Cyber Threat Intelligence, whose products you will learn to consume and operationalise."
   },
@@ -1166,37 +1154,37 @@
   "SC4051": {
     "code": "SC4051",
     "prereqs": "SC2005 & SC2008",
-    "exclusive": "CE4013, CZ4013 Not offered as Unrestricted Elective",
+    "exclusive": "CE4013, CZ4013",
     "description": "This course introduces the concepts and design of distributed systems.\n1.\tFoundations: characteristics of distributed systems, architectural models, fundamental models, interprocess communication.\n2.\tMiddleware: remote method invocation, remote procedure call, name services, CORBA.\n3.\tSystem Infrastructure: distributed file systems, peer-to-peer systems.\n4.\tDistributed Algorithms: clock synchronization, logical and vector clocks, distributed mutual exclusion, election algorithms, consensus algorithms, replication and fault tolerance."
   },
   "SC4052": {
     "code": "SC4052",
-    "prereqs": "SC1004 OR MH2802 OR SC1123 Not offered as Unrestricted Elective",
+    "prereqs": "SC1004 OR MH2802 OR SC1123",
     "exclusive": "",
     "description": "Cloud computing refers to both the applications delivered as services over the Internet and the modern applications powered by these services, collectively known as Software as a Service (SaaS), IaaS (Infrastructure as a Service) and PaaS (Platform as a Service).  This course introduces the students to the basic concepts and theory behind cloud computing. Techniques and algorithms in distributed computing that leverages artificial intelligence, machine learning and blockchains, topics that forms an integral part of modern cloud computing and edge/fog computing, will also be covered, along with industrial perspectives.  Upon completion, students will be able to understand cloud computing applications that use software frameworks, e.g., MapReduce/Spark, distributed computing services-including database, networking, software, analytics, and intelligence over the Internet to offer faster innovation, flexible resources, and economies of scale."
   },
   "SC4062": {
     "code": "SC4062",
-    "prereqs": "SC4001 & SC4002 Not offered as Unrestricted Elective",
+    "prereqs": "SC4001 & SC4002",
     "exclusive": "",
     "description": "The course will provide students with a comprehensive understanding of the fundamental principles of generative AI, exposure to cutting-edge research and developments in leading industry, and hands-on experience with practical skills. You will learn the fundamental concepts, techniques, and algorithms of generative AI, including Transformers, large language models like ChatGPT, scaling laws, diffusion models, multi-modality generative AI techniques, as well as cutting-edge research and developments in leading industry. You will be equipped with critical ability to formulate real-world problems into a generative AI setting, and you will develop essential skills to evaluate, select, and implement appropriate generative AI algorithms for specific problems."
   },
   "SC4063": {
     "code": "SC4063",
-    "prereqs": "SC2005 & SC2008 Not offered as Unrestricted Elective",
+    "prereqs": "SC2005 & SC2008",
     "exclusive": "",
     "description": "This course provides an exploration of modern network and cybersecurity principles, with a focus on both foundational theory and applied practice. Beginning with cryptography fundamentals and secure communication protocols, students progress through critical topics including firewalls, zero trust architectures, intrusion detection systems, and network protocol analysis.\nIn addition to technical concepts, the course emphasizes practical skills through tools like Wireshark, tcpdump, and penetration testing frameworks. By the end, students will have the fundamental knowledge and competency necessary to analyze, design, and implement robust network security architecture aligned with real-world threats and industry standards."
   },
   "SC4064": {
     "code": "SC4064",
-    "prereqs": "SC2001 & SC2005 Not offered as Unrestricted Elective",
+    "prereqs": "SC2001 & SC2005",
     "exclusive": "",
     "description": "In this course, you will learn to harness the power of GPUs to accelerate computation. You will study GPU architecture, programming, profiling, and performance optimization. You will discover how GPUs drive advancements in AI and high-performance computing (HPC). You will gain hands-on experience running state-of-the-art AI models and HPC applications on multi-GPU systems. The course prepares you to program modern computer systems efficiently and contribute to the next generation of computational breakthroughs."
   },
   "SC4172": {
     "code": "SC4172",
     "prereqs": "SC2107",
-    "exclusive": "CE4172 Not offered as Unrestricted Elective",
+    "exclusive": "CE4172",
     "description": "In this Tiny Machine Learning (TinyML) course, students will learn the techniques to implement machine learning on resource constrained devices that are to be deployed as smart IoT devices that form the crucial end components in Edge computing.\nTinyML enables very low power (mW range and below) IoT device (typically a microcontroller) to perform the ML inference on the device in real time, which enable on-device data analytics and improved response time as well as reduces power consumption since the data does not need to be forward to the Cloud for further processing.\nAfter attending this course, the students will know the steps required to develop deep learning based applications running TensorFlow Lite for microcontroller. Students will also learn the techniques to optimize performance parameters such as latency, energy, and code size for the implementation of smart IoT devices."
   },
   "SC3010": {
@@ -1285,7 +1273,7 @@
   },
   "BC3412": {
     "code": "BC3412",
-    "prereqs": "AB1202 & AB3602(Corequisite) & BC2402 & BC2406 & BC2407(Corequisite) OR AB3602(Corequisite) & BC2402 & BC2406 & BC2407(Corequisite) & SC2000 OR AB1202 & AB3602(Corequisite) & BC2412 & BC2416 & BC2417(Corequisite) OR AB3602(Corequisite) & BC2412 & BC2416 & BC2417(Corequisite) & SC2000",
+    "prereqs": "AB1202 & AB3602(Corequisite) & BC2402 & BC2406 & BC2407(Corequisite) OR",
     "exclusive": "BC3406",
     "description": "This course develops competencies for a career in business analytics consulting. It is a career option that provides incumbents an opportunity for challenging work, continued self-development, and access to important professional networks. Career opportunities are available in global consulting organizations practicing in a variety of business settings and business disciplines, and in small consulting firms offering niche/boutique services. In addition, many businesses have developed internal consulting departments to provide advisory services within the organization and often in conjunction with consulting services offered by third party firms."
   },
@@ -1327,7 +1315,7 @@
   },
   "BF2221": {
     "code": "BF2221",
-    "prereqs": "BF2219 OR BU5202 (Not Applicable to ACBS ,BUS ,ACC)",
+    "prereqs": "BF2219 OR",
     "exclusive": "BF2209, BR2204, BR2210",
     "description": "This course is an introductory course on financial derivatives and derivatives-linked investments. The derivatives covered include forwards, futures, swaps, and options on different underlying assets like stocks, stock indices, commodities, and foreign exchange. Through this course, students will learn the features of various derivatives and how to price, value (calculate the Profit/Loss) and structure them for investment and risk management. Students will also learn basic and slightly more advance option strategies and how to use them for hedging and trading. They will be able to design arbitrage strategies to take advantage of mispricing in various derivatives.\nA good understanding of derivatives and its usage/abuses is a prerequisite for effective management of any company as financial risks can cause substantial damage to the P/L of an otherwise well managed firm. Graduates with solid grounding in derivative investments can take up careers as traders, derivatives specialists/advisors, derivatives sales experts, financial engineers and risk managers in treasury departments, trading floors, asset management and risk management divisions in banks and major corporates. On an individual level, understanding of derivatives will help one to appreciate the risk and rewards in the many derivatives-linked investments now increasingly made available to retail investors"
   },
@@ -1357,7 +1345,7 @@
   },
   "BF3229": {
     "code": "BF3229",
-    "prereqs": "AB1201 OR BU5201 Not offered as Unrestricted Elective",
+    "prereqs": "AB1201 OR BU5201",
     "exclusive": "",
     "description": "This course aims to equip Finance majors with the practical skills to leverage Generative AI (Gen-AI) tools within the Google ecosystem to solve real-world financial problems. Designed for students without coding backgrounds, the course focuses on integrating AI into professional financial workflows, including data processing in spreadsheets, large-scale textual analysis, and the creation of no-code applications and multimedia content. By the end of the course, students will be able to enhance their analytical efficiency and communication quality in a professional financial environment."
   },
@@ -1381,7 +1369,7 @@
   },
   "SC2006": {
     "code": "SC2006",
-    "prereqs": "SC2002(Corequisite) OR SC2003(Corequisite) OR SC2301(Corequisite)",
+    "prereqs": "SC2002(Corequisite) OR",
     "exclusive": "CE2006, CZ2006, IE4001",
     "description": "This course aims to equip CCDS students with foundation knowledge on issues and techniques required for the design and implementation of quality software.\nYou will have the necessary knowledge and skills to master the advanced topics in Advanced Software Engineering (CZ3002/SC3040)"
   },
@@ -1393,7 +1381,7 @@
   },
   "SC2207": {
     "code": "SC2207",
-    "prereqs": "SC2001(Corequisite) OR MH1403 OR IE2108 OR SC2301(Corequisite)",
+    "prereqs": "SC2001(Corequisite) OR MH1403 OR IE2108 OR",
     "exclusive": "BC2402, BC2412, CZ2007, EE4791, IE4791, IM4791",
     "description": "Database management systems (DBMS) are software systems that control the creation, maintenance, and use of databases, i.e., organized collections of data. Relational DBMS (RDBMS) are incredibly ubiquitous today -- they underlie technology used by most people every day if not every hour. RDBMS reside behind a huge fraction of websites; they are a crucial component of telecommunications systems, banking systems, video games, and just about any other software system or electronic device that maintains some amount of persistent information. As a consequence, it is important that we equip you with knowledge of design of relational databases and the use of RDBMS for applications. This introductory course serves the purpose."
   },
@@ -1447,7 +1435,7 @@
   },
   "BF3225": {
     "code": "BF3225",
-    "prereqs": "AB1201 Not offered as Unrestricted Elective",
+    "prereqs": "AB1201",
     "exclusive": "",
     "description": "This introductory course covers a wide range of aspects of mergers, acquisitions and corporate restructurings. Topics include the role of M&A advisers, M&A valuation methods, synergy analysis, due diligence, deal funding alternatives, post-merger integration issues, hostile take-overs, and basic corporate restructurings. The course will be taught using a dynamic mix of real-life M&A case studies, lectures, and hands-on analytical exercises. The course is suitable for highly motivated students who aspire to a career in M&A advisory (Investment Banking) or who expect to, at some point in their career, be actively involved in a transformative corporate transaction, be it at the strategic, deal-making, due diligence, or post-acquisition integration level."
   },
@@ -1550,7 +1538,7 @@
   "BH3607": {
     "code": "BH3607",
     "prereqs": "AB1601",
-    "exclusive": "BH3604 Not offered as Unrestricted Elective",
+    "exclusive": "BH3604",
     "description": "This course is designed to help you appreciate both the opportunities and challenges that digital technologies, such as AI, machine learning, and automation, bring to today?s business landscape. You will learn how these technologies are reshaping traditional business models and why organizations that fail to adapt risk stagnation or decline.\nIf you are interested in starting your own business or in supporting an organization?s digital transformation journey, this course is for you. You will gain insights into how successful leaders anticipate and manage change, recognize digital opportunities, and overcome common pitfalls such as resistance to change.\nWhether you're preparing for a future career in business, entrepreneurship, consulting, or planning to take advanced courses in management or technology, this course will equip you with practical tools and mindsets to lead and support meaningful change in the digital age."
   },
   "BU5545": {
@@ -1850,7 +1838,7 @@
   "BS3036": {
     "code": "BS3036",
     "prereqs": "BS2004",
-    "exclusive": "BS2007, BS3109, BS4004 Not offered as Unrestricted Elective",
+    "exclusive": "BS2007, BS3109, BS4004",
     "description": "This course aims to introduce basic concepts in immunology and engage students to work on open questions/ unresolved problems in immunology. You will learn fundamentals of the immune system including immune cells, their functions and distributions as well as molecular and cellular components of innate immunity and adaptive immunity. In order to properly understand immunological data, you will also learn how to analyze flow cytometry example data files using appropriate software. To further develop your critical thinking skills in the context of immunological research, you are expected to read and interpret original research publications and perform extensive literature search on selected topics in immunology. In addition to the 11 lectures of selected subjects, this course also requires you to present summary of assigned research topics. This course should help you to understand immunological concepts and identify open questions, then develop some of the problem solving skills required for a career in research and other types of creative jobs. As graduate students have different backgrounds and research focuses, it is necessary to first introduce basic concepts in immunology before further develop their critical thinking skills in the context of immunological research."
   },
   "BS3037": {
@@ -1909,7 +1897,7 @@
   },
   "BS3022": {
     "code": "BS3022",
-    "prereqs": "BS1007 & BS1100 & BS2004 Not offered as Unrestricted Elective",
+    "prereqs": "BS1007 & BS1100 & BS2004",
     "exclusive": "",
     "description": "This advanced course in Molecular Cell Biology provides an integrated understanding of the molecular mechanisms that organise the cell and maintain cellular homeostasis, with emphasis on protein trafficking, signaling, and communication in the endomembrane system. Topics include protein folding and quality control in the endoplasmic reticulum, membrane contact sites as specialised regions for organelle communication, intra-Golgi trafficking and endosomal sorting, the structural, signalling, and metabolic functions of membrane lipids, and emerging concepts such as biomolecular condensation in cellular organisation and signalling.\nThroughout the course, you will approach cellular mechanisms as problems to be investigated rather than facts to be memorised. Team-based learning, collaborative problem-solving and knowledge building, group discussions, and journal clubs will provide opportunities to critically interpret experimental data, evaluate competing explanations, identify knowledge gaps, formulate testable hypotheses, and design experimental strategies to test these. These activities will develop your ability to work effectively in scientific teams and communicate molecular and cellular concepts clearly and critically.\nThe course will incorporate the critical and ethical use of artificial intelligence (AI) as a tool for scientific inquiry. You will learn to use AI, where appropriate, for literature and data mining, data analysis and visualisation, hypothesis generation, experimental planning, and scientific communication. AI-generated information and analyses will be treated as starting points rather than authoritative answers, and you will be expected to evaluate AI outputs against primary literature, experimental evidence, biological principles, and quantitative reasoning. The course will therefore develop both your ability to use emerging AI tools and your independent scientific judgement in evaluating their outputs and limitations.\nBy the end of the course, you should be able to integrate molecular and cellular perspectives to explain how the endomembrane system is organised and regulated; analyse and interpret primary research data; formulate and evaluate mechanistic hypotheses; identify limitations and knowledge gaps; and propose and communicate experimental approaches to address biological questions. More broadly, the course will develop your critical thinking, problem-solving, and evidence-based scientific decision making in Molecular Cell Biology.\nThe course material is covered by Asst Prof Alexander Ludwig, Assoc Prof Guillaume Thibault, Assoc Prof Lu Lei, and Asst Prof Lianggong Ding. Attendance at lectures and tutorials is compulsory."
   },
@@ -1921,13 +1909,13 @@
   },
   "BS3028": {
     "code": "BS3028",
-    "prereqs": "BS1003 & BS1005 & BS1006 OR BS1005 & BS1006 & BS1013 OR CM2031 (Applicable to CHEM)",
+    "prereqs": "BS1003 & BS1005 & BS1006 OR BS1005 & BS1006 & BS1013 OR",
     "exclusive": "",
     "description": "The module will expose the students to fundamental concepts and frontiers in modern biochemistry and natural product biosynthesis, with the objective of equipping the students with essential analytical skills for dissecting the structure-function relationship in natural products enzymes and analyzing and annotating biosynthetic pathways. Textbooks and reading materials were chosen accordingly to foster the students? interest in the research areas of drug discovery and natural product biosynthesis."
   },
   "BS4018": {
     "code": "BS4018",
-    "prereqs": "BS2004 Not offered as Unrestricted Elective",
+    "prereqs": "BS2004",
     "exclusive": "",
     "description": "The aim of this course is to understand pathologic mechanisms underlying neurodegenerative diseases at the molecular and cellular level. The hallmark of those aging-associated diseases, like Alzheimer's and Parkinson's, is protein aggregation that occurs when protein homeostasis collapses. Cellular protein homeostasis is maintained by regulating protein synthesis, folding and degradation. Therefore, this course will address the whole life cycle of proteins and you will learn how failure of each step of the cycle is linked with neurodegenerative diseases. Various genes and pathways involved in aging are also an important topic of the course. This course will help you understand why debilitating neurodegenerative diseases are on the increase in our society and how to approach to cure them."
   },
@@ -1975,7 +1963,7 @@
   },
   "HP2300": {
     "code": "HP2300",
-    "prereqs": "HP1000 & HP1100 OR CS2008 (Applicable to PSMA) & HP1000 (Applicable to PSMA)",
+    "prereqs": "HP1000 & HP1100 OR",
     "exclusive": "",
     "description": "Human beings develop cognition, personality, social relations and emotions in fundamental ways. This course introduces students to the major milestones in the human lifespan, from infancy through childhood, adolescence, and adulthood. Special emphasis is placed on the role of socialisation and environmental factors in human development."
   },
@@ -2005,7 +1993,7 @@
   },
   "HP3002": {
     "code": "HP3002",
-    "prereqs": "HP1000 & HP1100 OR CS2008 (Applicable to PSMA) & HP1000 (Applicable to PSMA) OR HJ5001",
+    "prereqs": "HP1000 & HP1100 OR",
     "exclusive": "",
     "description": "Psychologists have long studied the human condition in its many manifestations of weaknesses, damages and maladaptive behaviors. Yet, the discipline of psychology must also understand and appreciate the character, strengths and virtues of human life, including those relevant to the concepts of happiness, hope, motivation, mindfulness, resilience, gratitude and compassion, all of which enable individuals to thrive and flourish, while contributing to the health and well-being of family and society. This course provides a review of the literature, research, methodology and experiential practice of Positive Psychology, as well as their applications toward personal growth and social betterment."
   },
@@ -2035,7 +2023,7 @@
   },
   "HP3305": {
     "code": "HP3305",
-    "prereqs": "CS2008 (Applicable to PSMA) & HP1000 & HP2300 OR HP1000 & HP1100 & HP2100 OR CS2008 (Applicable to PSMA) & HP1000 & HP2100 OR HP1000 & HP1100 & HP2200 OR HP1000 & HP1100 & HP2300 OR HP1000 & HP1100 & HP2400 OR HP1000 & HP1100 & HP2500 OR HP1000 & HP1100 & HP2600 OR HP1000 & HP1100 & HP2700 OR CS2008 (Applicable to PSMA) & HP1000 & HP2200 OR CS2008 (Applicable to PSMA) & HP1000 & HP2400 OR CS2008 (Applicable to PSMA) & HP1000 & HP2500 OR CS2008 (Applicable to PSMA) & HP1000 & HP2600 OR CS2008 (Applicable to PSMA) & HP1000 & HP2700",
+    "prereqs": "CS2008 (Applicable to PSMA) & HP1000 & HP2300 OR HP1000 & HP1100 & HP2100 OR",
     "exclusive": "",
     "description": "This course provides a comprehensive exploration of the developmental period of adolescence, focusing on the physical, cognitive, and socio-emotional changes that occur during this period. Students will learn about key developmental theories, methodological approaches, and empirical findings on the scientific study of adolescence. Topics such as physical and cognitive development, family and peer relationships, and mental health are covered. Through lectures, discussions, and hands-on projects, students will gain practical skills and knowledge to support and understand adolescents in various contexts."
   },
@@ -2053,31 +2041,31 @@
   },
   "HP3703": {
     "code": "HP3703",
-    "prereqs": "HP1000 & HP1100 OR CS2008 (Applicable to PSMA) & HP1000 (Applicable to PSMA)",
+    "prereqs": "HP1000 & HP1100 OR",
     "exclusive": "",
     "description": "Oftentimes, we are intent on avoiding illness. However, the absence of illness is not synonymous with the presence of wellness. Guided by the holistic perspective on health and wellness, this course goes beyond the interconnectivity of the mind and body to explore the interdependence of our physical health and mental health. The overarching course aim is to inspire motivation to enhance both personal and community wellness.\nThe area of health psychology intersects numerous areas of psychology, drawing upon the foundations of social psychology, social cognition, human motivation, and personality psychology. Throughout this course, you will gain insight into 1) Multi-faceted defi nitions of health, and their implications for prevention and interventions; 2) Fundamental frameworks in health psychology; 3) Empirical research on barriers to prevention, diagnoses, and adherence to health plans; and 4) Empirical research elucidating the effectiveness of behavioural interventions in both promoting both physical and mental wellness."
   },
   "HP3802": {
     "code": "HP3802",
-    "prereqs": "HP1000 & HP1100 OR CS2008 (Applicable to PSMA) & HP1000 (Applicable to PSMA)",
+    "prereqs": "HP1000 & HP1100 OR",
     "exclusive": "",
     "description": "This course exams the application of psychological principles to recruiting, job candidate assessment and selection, training, performance appraisal, and separation - the complete work cycle.  In doing so, the course builds on basic principles of psychological research methods, and individual difference testing, and learning & development theories.  The topics will be examined from individual, organizational, and cultural aspects."
   },
   "HP3805": {
     "code": "HP3805",
-    "prereqs": "HP1000 & HP1100 OR CS2008 (Applicable to PSMA) & HP1000 (Applicable to PSMA)",
+    "prereqs": "HP1000 & HP1100 OR",
     "exclusive": "",
     "description": "This course explores individual and group behavior in organizations. Using recent research to explore practical questions relevant to managing successful organizations, students will learn about individual issues including attitudes, personality, and motivation; and group factors such as teamwork, communication, leadership, and power. Equal emphasis is placed on learning the relevant concepts and theories, applying them to personal real life situations, and analytical thinking/critical analysis skills."
   },
   "HP3807": {
     "code": "HP3807",
-    "prereqs": "HP1000 & HP1100 OR CS2008 (Applicable to PSMA) & HP1000 (Applicable to PSMA)",
+    "prereqs": "HP1000 & HP1100 OR",
     "exclusive": "",
     "description": "Occupational health psychology is the application of psychology to improve the quality of work life and to protect and promote the safety, health, and well-being of workers. This course reviews fundamental theories and explores findings from cutting-edge research in industrial/organizational psychology, health psychology, and occupational health, because occupational health psychology is an interdisciplinary field of study. The objective of this course is to provide students with a thorough understanding of the various factors that affect workers? physical and psychological health and well-being and opportunities to apply the knowledge to health and safety issues in the modern workplace. This class is organized along the following themes: (1) introduction, (2) theories and models, (3) causes, (4) symptoms, and (5) treatments."
   },
   "HP4002": {
     "code": "HP4002",
-    "prereqs": "HP1000 & HP1100 OR CS2008 (Applicable to PSMA) & HP1000 (Applicable to PSMA)",
+    "prereqs": "HP1000 & HP1100 OR",
     "exclusive": "",
     "description": "This course introduces the theoretical foundations and basic techniques of qualitative methodology for psychological research, including how to conduct interviews and focus groups, grounded theory, content analysis, domain analysis, and how to write up qualitative findings. Students will be expected to complete weekly readings and weekly skill development tasks in and out of the classroom as well as to collect data, and then analyze and present findings based on the techniques covered in the course."
   },
@@ -2150,7 +2138,7 @@
   "BA3205": {
     "code": "BA3205",
     "prereqs": "AB1201 & AB1202",
-    "exclusive": "BA2205 Not offered as Unrestricted Elective",
+    "exclusive": "BA2205",
     "description": "This course is specially designed for actuarial science students who are interested in learning the software tools frequently used by actuaries in the financial industry such as Excel, VBA, SQL and R and understanding how to communicate model and model results to target audiences. The course uses various real-life examples for demonstration in order to give the students firsthand experience of how the actuaries using the software tools in solving the problems faced by them in their day-to-day works.\nThis course is also designed with the aims to meet the new syllabus offered by Institute and Faculty of Actuaries (IFoA), UK and to maintain the accreditation status with IFoA."
   },
   "BE2601": {
@@ -2245,7 +2233,7 @@
   },
   "BC3406": {
     "code": "BC3406",
-    "prereqs": "AB1202 & AB3602(Corequisite) & BC2402 & BC2406 & BC2407(Corequisite) OR AB3602(Corequisite) & BC2407(Corequisite) & SC2000",
+    "prereqs": "AB1202 & AB3602(Corequisite) & BC2402 & BC2406 & BC2407(Corequisite) OR",
     "exclusive": "BC3412",
     "description": "This course develops competencies for a career in business analytics consulting. Business analytics consulting is career option that provides incumbents an opportunity for challenging work, continued self-development, and access to important professional networks. These opportunities are available in large global organizations that practice in a variety of business settings and business disciplines, and in small firms offering niche/boutique services. In addition, many businesses have developed internal consulting organizations to provide consulting related services within the organization and often in conjunction with consulting services offered by third party firms."
   },
@@ -2491,7 +2479,7 @@
   },
   "SC1004": {
     "code": "SC1004",
-    "prereqs": "SC1003(Corequisite) OR SC1001(Corequisite)",
+    "prereqs": "SC1003(Corequisite) OR",
     "exclusive": "CE1004, CE1012, CE1104, CZ1012, CZ1104, MH1200, MH2802, SC1104, SC1305",
     "description": "This course aims to support you to learn mathematical concepts related to linear algebra and complex numbers. You will develop set of mathematical skills for applications in computer science and engineering, e.g., machine learning, computer graphics, data science etc."
   },
@@ -2528,7 +2516,7 @@
   "SC2104": {
     "code": "SC2104",
     "prereqs": "SC1006",
-    "exclusive": "CE3002 Not offered as Unrestricted Elective",
+    "exclusive": "CE3002",
     "description": "The course aims to teach the students the operation principles of some common digital sensors used in today's control systems design and implementation.  Students will also learn the interfacing techniques used to transfer data  between the sensors and controller, and how the data can be processed by using appropriate digital signal processing algorithms. Student will then learn the basic operation principles of control systems, and how digital sensors are used in such systems to implement feedback control based on digital controller."
   },
   "SC2107": {
@@ -2638,12 +2626,6 @@
     "prereqs": "By permission only for course register as GERPE(STS) and UE",
     "exclusive": "",
     "description": "Students will gain a broad understanding of the Solid Earth as part of the Earth system and it includes hands-on learning about Earth materials, maps, and the Earth."
-  },
-  "ES1007": {
-    "code": "ES1007",
-    "prereqs": "ES1001",
-    "exclusive": "CY1007, ES5007, ES8007, SP0063",
-    "description": "Students will be expected to demonstrate a clear understanding of relevant concepts drawn from the Earth sciences, chemistry, physics, engineering, economics, social and political science, and be able to explain the relevance of these concepts for our present understanding of human-caused climate change and for the viability of different proposed solutions."
   },
   "HC5010": {
     "code": "HC5010",
@@ -2773,7 +2755,7 @@
   },
   "PS0002": {
     "code": "PS0002",
-    "prereqs": "PS0001 OR CZ1003 (Applicable to MACS) OR CZ1103 (Applicable to MACS)",
+    "prereqs": "PS0001 OR",
     "exclusive": "CE1015, CE1115, CE4073, CH0494, CZ1015, CZ1016, CZ1115, CZ4073, SC1015",
     "description": "In this era of information, vast amounts of new data are produced every day from various fields including scientific research,healthcare, industry and service processes. Using data effectively and extracting meaningful insights from data can significantly improve efficiencies, cut costs and add more value to organizations. This course aims to provide you with an understanding of basic techniques for data analysis, machine learning and dimension reduction for big data, and expose you to hands-on computational tools that are fundamental for data science. Besides supervised and unsupervised learning,another fundamental technology of Artificial Intelligence - reinforcement learning will also be introduced,including Markov decision process and Q- learning.\n\nSuited for anyone from different backgrounds, this course will show you how you could apply various methods to data examples and case studies from both research and industrial sources in the Singapore context."
   },
@@ -3181,7 +3163,7 @@
   },
   "HZ5205": {
     "code": "HZ5205",
-    "prereqs": "HZ5101 OR HZ9101 OR FL8001 (Min Grade :B)  OR FL5001 (Min Grade :B)",
+    "prereqs": "HZ5101 OR HZ9101 OR",
     "exclusive": "",
     "description": "You will obtain an introduction to screenwriting craft through two short screenplays and a self-analytical essay. You will also study examples of screenplays with a view to recognizing and utilizing techniques, and generate new screenplays via exercises and assignments. Hand in hand with coming to a practitioner's understanding of the creative process will be the objective evaluation of your own writing and its impact on readers and audiences."
   },
@@ -3193,7 +3175,7 @@
   },
   "HL3003": {
     "code": "HL3003",
-    "prereqs": "HL1001 OR FL8001 (Min Grade :B)  OR FL5001 (Min Grade :B)",
+    "prereqs": "HL1001 OR",
     "exclusive": "",
     "description": "This course is about more than just literature adaptations. In what ways, we shall ask, are texts transformed from one genre to another? If turning a book into a film is perhaps the most obvious form of what we understand under adaptation and what we conceive of as the most often expected link between literature and film, how do films impact on how we read? In this module, we shall critically analyse the shifting,ambiguous, and yet creative, two-way relationship between film and literature.\nThis course investigates the shifting, ambiguous, and creative two-way relationship between film and literature. You will learn to analyze film adaptations and assess their impact on the reception of the source texts. It develops your skills in close reading, trains you in the theory and practice of adaptation, and enhances your knowledge and understanding of genre. Please refer to the planned weekly schedule for a specific list of topics."
   },
@@ -3205,7 +3187,7 @@
   },
   "HL3016": {
     "code": "HL3016",
-    "prereqs": "HL1001 OR HQ8010(Corequisite) OR HQ5010(Corequisite)",
+    "prereqs": "HL1001 OR",
     "exclusive": "",
     "description": "This course examines the intersections of gender, sexuality, place, ability, status, race, and class in the cultural construction of bodies and how we respond to bodies.  It focuses on the relationship between the normal and the abject to highlight how that relationship influences which bodies arouse our desire and move us in disgust.  We will consider both mainstream and independent filmmaking and other visual arts in order to more fully investigate the rhetorics of the wondrous, the sentimental, the exotic, the realistic, the inscrutable, and the repulsive in regard to these bodies.  More than just looking at 'images of' - and -identities,- we will concentrate on theories of the production and perpetration of the bodies we see and how we see them."
   },
@@ -3235,7 +3217,7 @@
   },
   "HL4014": {
     "code": "HL4014",
-    "prereqs": "HL1001 OR FL8001 (Min Grade :B)  OR FL5001 (Min Grade :B)",
+    "prereqs": "HL1001 OR",
     "exclusive": "",
     "description": "This course aims to introduce you to a range of challenging films and some general critical tendencies in modern Asian cinema. It also seeks to provide you with a vocabulary to describe the formal effects of cinema. By the end of the semester, you will be conversant with the films studied, with modern Asian cinema as a broad category, and with film as a particular medium with its own history, techniques, and possibilities. This will aid you in developing cultural literacy. In addition, as this is a writing-intensive course, you will also learn to develop coherent critical written arguments about the films studied"
   },
@@ -3803,12 +3785,6 @@
     "exclusive": "",
     "description": "This course equips you to understand and critically navigate how generative AI is reshaping communication, media, and public life. You will explore how synthetic text, images, audio, and video are transforming meaning-making, persuasion, credibility, authorship, cultural production, public discourse, and political communication, while examining the opportunities and risks these systems create for communication practice and society. Designed for communication students, the course moves beyond technical or tool-based understandings of AI to focus on enduring communication concepts and questions that remain relevant even as platforms and applications change. By combining foundational theory with the analysis of contemporary cases, the course enables you to build a stable foundation for analysing emerging developments in generative media as synthetic media and as systems of public communication. Through the study of key ideas and real-world cases, the course develops your critical, ethical, and analytical understanding of communication in the age of generative AI, and prepares you to engage thoughtfully with the communicative, social, and professional implications of synthetic media, including questions of evidence, authenticity, inequality, labour, governance, and regulation."
   },
-  "CS2090": {
-    "code": "CS2090",
-    "prereqs": "",
-    "exclusive": "",
-    "description": "This course is designed for aspiring entrepreneurs as well as innovation managers seeking to leverage digital media for strategic advantage. Learn how to identify relevant and meaningful digital business ideas, analyze their potential and feasibility, turn the best idea into a valuable business, and sustain it through iterative development."
-  },
   "CS2101": {
     "code": "CS2101",
     "prereqs": "",
@@ -3847,7 +3823,7 @@
   },
   "CS4022": {
     "code": "CS4022",
-    "prereqs": "CS2405 OR CZ4032 (Applicable to DSAI)",
+    "prereqs": "CS2405 OR",
     "exclusive": "",
     "description": "This course covers how to analyse unstructured data such as social media content using text mining techniques. Students will learn various text mining techniques and tools both through lectures and hands-on exercises in labs. The course will also explore various usages of text mining techniques to real world applications."
   },
@@ -3923,12 +3899,6 @@
     "exclusive": "",
     "description": "Virtual reality (VR) and its related technologies are positioned as the next consumer media. The level of immersion afforded by VR is unlike any medium in the history of mankind. It is important to think critically about the impact of these technologies on human behaviour and psychology, and on society as a whole. In this course, you will learn about the concept of VR and its effects on human behavior and psychology. You will learn about how VR works, examine current applications of VR and explore various studies that were conducted to help us understand the impact of VR."
   },
-  "CS4273": {
-    "code": "CS4273",
-    "prereqs": "CS2025 & CS2030",
-    "exclusive": "",
-    "description": "This course introduces students to the art and practice of podcasting across both audio-only and video format. Through hands-on activities, students will develop skills in audio storytelling, recording, editing, and publishing. The video component emphasizes shooting, lighting, and integrating visuals for podcast promotion and video podcasting. By the end of the course, students will launch a polished podcast episode with an accompanying video component."
-  },
   "CS4274": {
     "code": "CS4274",
     "prereqs": "",
@@ -3953,15 +3923,9 @@
     "exclusive": "",
     "description": "This course explores how various digital technologies can influence individuals' perceptions and behaviors in various communication contexts. These communication contexts include (not limited to), advertising, health promotion, education, environmental communication. The course emphasizes the theoretical approaches of understanding the persuasive effects of various types of technologies, and how they can be applied in various persuasive communication practices. This course is suitable for the students who are interested in psychological and behavioral effects of new media technologies, and who want to apply digital technologies for strategic communication practices in their future career."
   },
-  "CS4329": {
-    "code": "CS4329",
-    "prereqs": "",
-    "exclusive": "",
-    "description": "This course aims to bring the complex world of Digital Advertising to life from first principles of communication. This course starts at the beginning, reinforcing communication fundamentals and then translating them to the digital space. Beyond establishing a sound foundation, the course proceeds to explain the digital landscape and its key players, and finally bring together all the learning into practice via real life Digital Advertising Campaigns."
-  },
   "SC2203": {
     "code": "SC2203",
-    "prereqs": "SC1007 & SC2001(Corequisite) OR SC1007 & SC2301(Corequisite)",
+    "prereqs": "SC1007 & SC2001(Corequisite) OR",
     "exclusive": "",
     "description": "This course introduces the foundational theory of computation through the study of formal models such as finite automata, pushdown automata, and Turing machines, along with key ideas in computability and complexity. You will learn to reason rigorously about computational models, distinguish between decidable and undecidable problems, and classify problems based on their computational difficulty. These skills provide the theoretical basis for further studies in algorithms, programming languages, cryptography, and AI."
   },
@@ -3979,7 +3943,7 @@
   },
   "MH3500": {
     "code": "MH3500",
-    "prereqs": "MH2500 & MH2510 OR MH1805 & MH2510(Corequisite)",
+    "prereqs": "MH2500 & MH2510 OR",
     "exclusive": "",
     "description": "This course aims to develop your understanding of fundamental statistical concepts related to parameter estimation and hypothesis testing from a mathematically rigorous perspective. The course is appropriate for students who are interested in understanding the mathematical aspects of statistics, and is also required for other courses in the curriculum of the statistics track."
   },
@@ -4087,7 +4051,7 @@
   },
   "HE4041": {
     "code": "HE4041",
-    "prereqs": "HE3001 OR HE5092 Not offered as Broadening and Deepening Elective",
+    "prereqs": "HE3001 OR HE5092",
     "exclusive": "",
     "description": "Cost benefit analysis is concerned with the theory and application of criteria for public investment decision-making. The purpose of this course is to develop an understanding of the principles of cost benefit analysis and to indicate the usefulness and limitations of the method by way of project evaluations and other varied examples on its implementation.\nQuestions such as what costs and benefi ts are to be counted, what alternative investment decision criteria exist besides the popular discounted cash flow method, how do we appraise projects under conditions of uncertainty, and what could be done about distributional considerations? The problem of including non-market goods and their valuation is also highlighted and discussed in this course. Commodities such as scenic views, human life, time, environmental externalities, and recreation which are not exchanged explicitly in the market require shadow-efficiency prices for inclusion into cost benefit analysis.\nExercises and cases involving real and simulated cost benefit studies will be given where appropriate."
   },
@@ -4099,7 +4063,7 @@
   },
   "HE3035": {
     "code": "HE3035",
-    "prereqs": "HE1001 (Min Grade :B+)  OR HE5091 (Min Grade :B+)  OR AB0901 (Min Grade :B+)",
+    "prereqs": "HE1001 (Min Grade :B+)  OR",
     "exclusive": "",
     "description": "Multi-sided platforms (MSPs)-exemplified by global leaders such as Apple, Amazon, and Google; and regional leaders such as Shopee and Grab-constitute the backbone of the contemporary digital economy. This course aims to equip you with the analytical and theoretical tools to navigate the complex world of MSPs. You will explore: (i) what distinguishes these platforms from traditional linear firms; (ii) mechanisms through which platforms influence participants' behavior (iii) unique strategic challenges and economic implications that arise for these platforms. By integrating microeconomic concepts, mathematical modeling, and real-world case studies, the curriculum provides a comprehensive framework for understanding the platform ecosystem, whether you are an aspiring economist, business analyst, or policymaker.\n\nTheme 1: What are platform businesses: (i) identifying platforms and their stakeholders; (ii) network effects; (iii) strategic advantages and trade-offs; (iv) platformization strategies.\nTheme 2: Key strategic issues faced by a platform: (i) the launch/cold-start problem; (ii) pricing analysis; (iii) platform leakage; (iv) feedback and recommendation systems.\nTheme 3: Platform competition and regulation: (i) competition analysis; (ii) network defensibility analysis; (iii) regulatory and antitrust issues."
   },
@@ -4165,7 +4129,7 @@
   },
   "HE3621": {
     "code": "HE3621",
-    "prereqs": "HE2005 OR HE2004 (Min Grade :A)",
+    "prereqs": "HE2005 OR",
     "exclusive": "HE3021",
     "description": "Topics covered include misspecification analysis, maximum likelihood and instrumental variable estimation, univariate time series analysis and autoregressive distributed lag models."
   },
@@ -4411,7 +4375,7 @@
   },
   "EE3101": {
     "code": "EE3101",
-    "prereqs": "EE2007(Corequisite) & PH1011 OR IE2107(Corequisite) & PH1011 OR IM2007(Corequisite) & PH1011 OR IE2107(Corequisite) & PH1012 OR EE2007(Corequisite) & PH1012 OR IM2007(Corequisite) & PH1012 OR IE2007(Corequisite) & PH1011 OR IE2007(Corequisite) & PH1012 OR CY1602",
+    "prereqs": "EE2007(Corequisite) & PH1011 OR",
     "exclusive": "",
     "description": "This course aims to develop your understanding of the fundamental principles underlying the theory of electromagnetic fields and waves and your ability to apply this theory to the solution of engineering problems, e.g. solving fields, charges, currents and voltages in electrostatic, magnetostatic and electromagnetic problems."
   },
@@ -4525,7 +4489,7 @@
   },
   "EE6309": {
     "code": "EE6309",
-    "prereqs": "Knowledge of Digital Electronics Not offered as Unrestricted Elective",
+    "prereqs": "Knowledge of Digital Electronics",
     "exclusive": "",
     "description": "The objective of this course is to provide you with a sound knowledge of VLSI systems covering the following topics:  1. Data security, system noise considerations, and high-speed synchronization. \r2. Memory organization and performance analysis, and concepts and techniques for parallel processing and pipeline processing. \r3. VLSI system design veri cation and testability. \rThe emphasis of the course is on techniques for system design, testing, system noise and performance analysis.  It\rserves as an introductory course to other more advanced and specialized VLSI system design courses at the\rpostgraduate and undergraduate levels."
   },
@@ -4573,7 +4537,7 @@
   },
   "IE4422": {
     "code": "IE4422",
-    "prereqs": "IE0005 Not offered as Unrestricted Elective",
+    "prereqs": "IE0005",
     "exclusive": "",
     "description": "This course introduces students to multimodal large language models that involve image, video, audio, speech, and text. You will be exposed to the mathematical working principles and architectures of recently proposed models and be involved in research methodology. In line with developing authentic learning, you will not only be trained on theoretical frameworks, but also hands-on coding activities and translating models to real-life applications via a service-learning component. Students who are keen on research, wish to develop creativity through designing their own multimodal large language models, and create project proposals to pitch their proposed model should take this course. This would assist them not only on technical skills but also on soft skills such as effective communication and articulation of ideas."
   },
@@ -4613,6 +4577,12 @@
     "exclusive": "",
     "description": "This is an introductory course designed to provide you with a broad understanding of the physical environments in Singapore. You will learn about how Earth Systems have affected the physical environment of Singapore over time. The emphasis will be on the natural physical processes by which these environments form, evolve and interact dynamically in the Earth Systems as part of the lithosphere, hydrosphere, atmosphere, biosphere and anthrosphere . Since Earth Systems Science is interdisciplinary by nature, we will use multi-scientific disciplines, especially geology, chemistry, physics, biology and mathematics. Emphasis w ill be placed on examining the various environments in the field and through exploratory laboratory exercises. The material covered in this course will provide a strong basis for understanding and evaluating potential changes to Singapore's environment in the future."
   },
+  "ES1007": {
+    "code": "ES1007",
+    "prereqs": "ES1001",
+    "exclusive": "CY1007, ES5007, ES8007, SP0063",
+    "description": "Students will be expected to demonstrate a clear understanding of relevant concepts drawn from the Earth sciences, chemistry, physics, engineering, economics, social and political science, and be able to explain the relevance of these concepts for our present understanding of human-caused climate change and for the viability of different proposed solutions."
+  },
   "ES2003": {
     "code": "ES2003",
     "prereqs": "",
@@ -4621,7 +4591,7 @@
   },
   "HH3048": {
     "code": "HH3048",
-    "prereqs": "HH1001 OR ES1001 OR HV5001 Not offered as Unrestricted Elective",
+    "prereqs": "HH1001 OR ES1001 OR HV5001",
     "exclusive": "",
     "description": "This course introduces students to political geology, a new interdisciplinary subfield that bridges the humanities and physical sciences. Political geology understands how societies shape and are shaped by the lithosphere. The course takes a broadly cultural and historical perspective on the role of geology in shaping the modern world, science, politics, and environmental crises. The course will consider the cultural significance of ideas of deep time from the\n18th century onward, the contested meanings of energy, and scientists roles in industrialisation, empire, colonisation, and territorial dispossession. The course will also consider contemporary debates around the geopolitics of `critical' minerals for the energy transition, the meaning of `transition',  the rise of new planetary social thought in the humanities, and the decolonisation of the earth sciences."
   },
@@ -4664,7 +4634,7 @@
   "ES2305": {
     "code": "ES2305",
     "prereqs": "MH1802 OR MH1800 OR MH1801 OR MH1100 OR MH1101 OR CY1201 OR CY1202 OR CY1601 OR CY1602",
-    "exclusive": "BS1008, MH3511 Not offered as Unrestricted Elective",
+    "exclusive": "BS1008, MH3511",
     "description": "This course aims to equip you with (1) the foundational knowledge in statistics and statistical tools that are commonly employed in environmental sciences; (2) the ability to think numerically about data in environmental sciences and the world around you; (3) the proficiency in coding and executing statistical analyses in R. The course is a core module for ASE students specializing in ecology or society. It is designed for students of environmental science and those with little to no mathematics or statistics background. Concepts and skills taught in the module are generalizable, and especially useful in the data age we are now living in. The course will help to prepare you to conduct undergraduate research in environmental sciences (e.g., URECA, FYP), and more importantly, equip you with the ability and confidence to think and interact meaningfully with data around you in everyday life."
   },
   "ES3802": {
@@ -4717,7 +4687,7 @@
   },
   "ES4305": {
     "code": "ES4305",
-    "prereqs": "ES1007 OR CY1007 OR ES5007 OR BR3229 Not offered as Unrestricted Elective",
+    "prereqs": "ES1007 OR CY1007 OR ES5007 OR BR3229",
     "exclusive": "",
     "description": "Climate change is one of the defining challenges of the 21st century, with profound impacts on ecosystems, water resources, food security, infrastructure, economies, and human societies. Understanding how the climate system functions and how climate risks can be assessed is therefore essential for developing effective adaptation and mitigation strategies. Climate models are among the most important scientific tools used to investigate past, present, and future climate variability and change, and they underpin many international climate assessments and policy frameworks.\nThis course aims to provide a rigorous yet accessible foundation in how climate models are developed, how Earth system processes are represented in models of varying complexity, how climate models are used to project future climate change, how model outputs are downscaled to finer spatial scales, how uncertainties are characterized and quantified, and how climate risks are assessed. Students will learn the physical basis of Earth processes and interactions, how climate models are developed and evaluated, how climate projections are generated and interpreted across different spatial and temporal scales, and how their outputs are translated into assessments of climate risk for natural and human systems. The course will also introduce approaches for assessing climate-related hazards (e.g., droughts, floods, heatwaves, sea-level rise), exposure, vulnerability, and risk in both natural and human systems.\nThe course will examine key topics such as major Earth system processes, downscaling, climate model evaluation and uncertainty quantification, extreme events, climate solutions, and applications of AI in climate modeling and risk assessment. Students will gain experience in interpreting climate datasets, model outputs, and risk indicators, while critically evaluating the strengths and limitations of different modeling and assessment frameworks.\nThe course is suitable for students interested in climate science, climate change, climate risk, climate solutions, sustainability, Earth system science, geography, hydrology, ecology, policy, and risk management. It aims to equip students with both scientific understanding and practical analytical skills relevant to careers in climate resilience and sustainability."
   },
@@ -5203,7 +5173,7 @@
   },
   "MH1403": {
     "code": "MH1403",
-    "prereqs": "PS0001 OR BS1009 OR BG2211 & CB0494(Corequisite) OR CB0494(Corequisite) & CH2107 OR CV1014 OR MS1008 OR MA1008",
+    "prereqs": "PS0001 OR BS1009 OR",
     "exclusive": "",
     "description": "This course aims to give you a systematic introduction to data structures and algorithms for constructing efficient computer programs. Emphasis is on data abstraction issues in the program development process, and on the design of efficient algorithms. Simple algorithmic paradigms such as greedy algorithms, divide-and-conquer algorithms and dynamic programming will be introduced. Elementary analyses of algorithmic complexities will also be taught."
   },
@@ -5251,13 +5221,13 @@
   },
   "MS2014": {
     "code": "MS2014",
-    "prereqs": "MS1015(Corequisite) OR MS1017 & MS1018(Corequisite)",
+    "prereqs": "MS1015(Corequisite) OR",
     "exclusive": "MS2004",
     "description": "This is one of the core modules for MSE students. It aims to develop your ability to describe materials? crystal structure and defects, and to understand how they affect materials? properties and performance. This course prepares MSE students for their future courses on materials properties, processing, and characterization. The principles learnt from this course will be useful for you in designing / selecting materials in your future career."
   },
   "MS2018": {
     "code": "MS2018",
-    "prereqs": "MS1012(Corequisite) OR MS1017(Corequisite) & MS1018(Corequisite)",
+    "prereqs": "MS1012(Corequisite) OR",
     "exclusive": "MS2008",
     "description": "This is an introductory course on solid state physics for the second-year undergraduate students. The objective is to provide a theoretical framework for understanding the electrical, dielectric and magnetic properties of various materials. This course exposes the students to theories relevant to the engineering principles of various materials and devices. The materials design of an electronic or magnetic device is based on the understanding of these basic concepts."
   },
@@ -5299,7 +5269,7 @@
   },
   "MS3015": {
     "code": "MS3015",
-    "prereqs": "MS1015 & MS2013 & MS3011(Corequisite) OR MS1017 & MS1018 & MS2013 & MS2083 & MS3011(Corequisite) & MS3082(Corequisite)",
+    "prereqs": "MS1015 & MS2013 & MS3011(Corequisite) OR",
     "exclusive": "MS3005",
     "description": "This course aims to create an innovative environment that allows students to apply and integrate their theoretical knowledge and skills to solve open-ended real life problems. Students will have the opportunity to work in teams, and to learn how to apply design processes to design and create prototypes for their solutions. Students will be required to produce a short video on their project. Their work will also assessed orally by a panel of judges."
   },
@@ -5359,7 +5329,7 @@
   },
   "MS4614": {
     "code": "MS4614",
-    "prereqs": "HW0288 & MS4612(Corequisite) Not offered as Unrestricted Elective",
+    "prereqs": "HW0288 & MS4612(Corequisite)",
     "exclusive": "",
     "description": "This undergraduate elective module in Nanomedicine aims to:\nProvide students with a foundational understanding of nanotechnology-based drug delivery systems and their biomedical applications.\nDevelop practical skills in the formulation and encapsulation of therapeutic agents, such as liposomal delivery of anticancer drugs.\nIntroduce key techniques for nanoparticle characterization, including size determination, surface charge, lipid content, and encapsulation efficiency.\nEquip students with the ability to design and perform in vitro and in vivo assays for evaluating nanoparticle performance, including cellular uptake, cytotoxicity, biodistribution, imaging, and pharmacokinetics.\nBridge theoretical concepts with experimental practice through small-group, hands-on laboratory sessions.\nCultivate critical thinking, problem-solving, and teamwork skills applicable to translational nanomedicine research."
   },
@@ -5575,7 +5545,7 @@
   },
   "HS2019": {
     "code": "HS2019",
-    "prereqs": "HS1001 OR ST9001(Corequisite)",
+    "prereqs": "HS1001 OR",
     "exclusive": "",
     "description": "Rapid advancement in science and technology presents individuals and societies with a unprecedented array of challenges. This course explores the social, ethical and policy issues associated with scientific and technological advancement by posing questions such as the following: What is science? How is scientific knowledge created, disseminated and adopted? How are discoveries and inventions made and accepted? What is the nature of scientific and technological progress? How is it influenced by social, political, economic and cultural factors? What are the roles of universities, research institutes and industrial or business partners? In examining the social implications and consequences of the new scientific ideas and technological applications, the course scrutinizes developments in multiple fields, including the life sciences, medicine, engineering and digital media."
   },
@@ -5881,7 +5851,7 @@
   },
   "HS3014": {
     "code": "HS3014",
-    "prereqs": "HS1001 & HS2003 & HS2005 OR HS1001 & HS2004 & HS2005 OR HS1001 & HS2001 & HS2002 OR HS1001 & HS2001 & HS2005 OR HS1001 & HS2002 & HS2005 OR HS1001 & HS2001 & HS2003 OR HS1001 & HS2001 & HS2004 OR HS1001 & HS2002 & HS2003 OR HS1001 & HS2003 & HS2004 OR HS1001 & HS2002 & HS2004 OR HS1001 & HS1004 & HS2005 OR HS1001 & HS1004 & HS2003 OR HS1001 & HS1004 & HS2004 OR ST9001(Corequisite) OR HJ5001",
+    "prereqs": "HS1001 & HS2003 & HS2005 OR HS1001 & HS2004 & HS2005 OR HS1001 & HS2001 & HS2002 OR HS1001 & HS2001 & HS2005 OR HS1001 & HS2002 & HS2005 OR HS1001 & HS2001 & HS2003 OR HS1001 & HS2001 & HS2004 OR HS1001 & HS2002 & HS2003 OR HS1001 & HS2003 & HS2004 OR HS1001 & HS2002 & HS2004 OR HS1001 & HS1004 & HS2005 OR HS1001 & HS1004 & HS2003 OR HS1001 & HS1004 & HS2004 OR",
     "exclusive": "",
     "description": "Illness is a primary component of suffering, and human beings have developed different methods of dealing with it. However, notions of 'sickness' often connote physiological dysfunctions, which in turn require biomedical remedies. What then does it mean to be healthy? What are the social conditions for physical well-being? How can 'genuine' and 'pseudo' medicine be distinguished? How is medicine organized as a profession, institution and industry? In drawing on theories and case studies, this subject considers how social relations and cultural constructs influence the definition of health, the provision of medicine, and the effects of therapy. Topics include medical ethics, medical technology, and the political economy of healthcare."
   },
@@ -5936,7 +5906,7 @@
   "SC5005": {
     "code": "SC5005",
     "prereqs": "SC1003 & SC5002 OR SC5001 & SC5002 OR CV1014 & SC5002 OR BS1009 & SC5002 OR MS1008 & SC5002 OR MA1008 & SC5002 OR PS0001 & SC5002 OR IE2108 & SC5002 OR RE1016 & SC5002 OR CS4313 & SC5002 OR IE1005 & SC5002",
-    "exclusive": "SC4002 Not offered as Unrestricted Elective",
+    "exclusive": "SC4002",
     "description": "This course aims to introduce you the foundation, various tasks in natural language processing and how deep learning models can be used to solve these tasks. This course will also cover several classic NLP tasks including part of speech tagging and parsing. You will be equipped with fundamental understanding of NLP, pre-trained language models, and some practical skills to solve natural language tasks."
   },
   "HC5100": {
@@ -5972,19 +5942,19 @@
   "NH5001": {
     "code": "NH5001",
     "prereqs": "For Honours College only",
-    "exclusive": "ET5101, ET5135 Not offered as Unrestricted Elective",
+    "exclusive": "ET5101, ET5135",
     "description": "This course offers an immersive, hands-on experience in entrepreneurship through impact-oriented and problem driven projects that highlight the practical relevance of innovation and venture creation beyond the classroom.\nGuided by faculty in entrepreneurship and mentored by experienced start-up founders, business owners or industry professionals, students will explore the fundamentals of entrepreneurship, innovation, and the new venture creation process. Throughout the course, students will engage with NTU's innovation and entrepreneurial ecosystem and broader support from local and international networks, gaining insights into real world startup environments. Students will learn how to generate ideas, identify market opportunities, understand customer needs, design products or services, and develop prototypes and sustainable business models. This experiential learning journey will foster both the entrepreneurial mindset and practical skills essential for future entrepreneurial endeavours. Project work may be conducted in a variety of innovation spaces. Students will also be introduced to experimental and iterative approaches to entrepreneurship, while developing critical competencies in time and resource management. Emphasis will be placed on applying your knowledge and skills to create value not just for business, but for society at large."
   },
   "ET5003": {
     "code": "ET5003",
     "prereqs": "",
-    "exclusive": "ET5133, ET5213 Not offered as Unrestricted Elective",
+    "exclusive": "ET5133, ET5213",
     "description": "As a business venture grows and evolves, it demands strategic leadership and entrepreneurial management. This course aims to build the knowledge, skills, and attitudes required to succeed as an entrepreneurial leader-manager. In this course, you will learn about managing high-growth, early-stage ventures, especially those with technology-intensive products and services. You will understand the process from starting a new venture to the growth and development of the venture, as well as concepts such as decision-making when assessing risks, growth and overseas expansion strategies, raising funds for startups, managing organizational culture and incentives, harnessing venture success and coping with failure. You will also work in teams to develop skills and approaches necessary to becoming an effective entrepreneurial leader and manager."
   },
   "ET5053": {
     "code": "ET5053",
     "prereqs": "",
-    "exclusive": "ET5134 Not offered as Unrestricted Elective",
+    "exclusive": "ET5134",
     "description": ""
   },
   "ET5054": {
@@ -6451,15 +6421,27 @@
   },
   "CE6121": {
     "code": "CE6121",
-    "prereqs": "By selection only.Restricted to UG Programmes in CCDS Not offered as Unrestricted Elective",
+    "prereqs": "By selection only.Restricted to UG Programmes in CCDS",
     "exclusive": "",
     "description": "This course introduces you to the principles and practices of designing interactive digital systems that are user-friendly, accessible, and aligned with user needs. You will learn foundational theories in human-computer interaction, including cognitive models and interaction paradigms, and apply them through hands-on projects involving task analysis, interface prototyping, and usability evaluation. The course aims to equip you with both conceptual understanding and practical skills for creating effective and meaningful user experiences. It is suitable for students interested in computing, design, or product development, and serves as a strong foundation for careers in user experience (UX) design, interface development, or further studies in human-centred computing and interaction design."
   },
   "CE6127": {
     "code": "CE6127",
-    "prereqs": "By selection only.Restricted to UG Programmes in CCDS Not offered as Unrestricted Elective",
+    "prereqs": "By selection only.Restricted to UG Programmes in CCDS",
     "exclusive": "",
     "description": "The objectives of this course are to introduce concepts and techniques related to artificial intelligence in game design."
+  },
+  "CS2071": {
+    "code": "CS2071",
+    "prereqs": "CS2021(Corequisite)",
+    "exclusive": "CS2061",
+    "description": "Students will get first-hand experience creating and developing news in a multimedia, multi-platform newsroom. By empowering them to take charge of the news production process from start to finish, this news practicum course will equip students with the skills that will help them thrive in an actual newsroom in the real world. Students will have a chance to elevate their journalism skills in story pitching, interviewing, research, and writing; more experienced students can take on additional responsibilities as editors to manage and mentor their teams of reporters. Students may also apply their design and marketing skills to package the news in ways that can reach across print and digital platforms. The Nanyang Chronicle is published once every three weeks - students will be responsible for producing five issues. All students will be assigned to a desk of their choice: News, Lifestyle, Opinions, Sports, Chinese, Photo, Graphics, Online, and Sub-editing. The team may make decisions to add new sections to the paper. Each desk will be responsible for producing content for their respective pages."
+  },
+  "CS4091": {
+    "code": "CS4091",
+    "prereqs": "CS2021(Corequisite)",
+    "exclusive": "CS4081",
+    "description": "Students will get first-hand experience creating and developing news in a multimedia, multi-platform newsroom. By empowering them to take charge of the news production process from start to finish, this news practicum course will equip students with the skills that will help them thrive in an actual newsroom in the real world. Students will have a chance to elevate their journalism skills in story pitching, interviewing, research, and writing; more experienced students can take on additional responsibilities as editors to manage and mentor their teams of reporters. Students may also apply their design and marketing skills to package the news in ways that can reach across print and digital platforms. The Nanyang Chronicle is published once every three weeks - students will be responsible for producing five issues. All students will be assigned to a desk of their choice: News, Lifestyle, Opinions, Sports, Chinese, Photo, Graphics, Online, and Sub-editing. The team may make decisions to add new sections to the paper. Each desk will be responsible for producing content for their respective pages."
   },
   "SC5008": {
     "code": "SC5008",
@@ -6469,7 +6451,7 @@
   },
   "SC5404": {
     "code": "SC5404",
-    "prereqs": "SC1303 Not offered as Unrestricted Elective",
+    "prereqs": "SC1303",
     "exclusive": "",
     "description": "This course aims to give an introduction to program synthesis, an exciting field at the intersection of programming languages, formal methods and AI. The course will explore a number of fundamental questions around the problem of how to automatically generate programs that do what the user wants. In particular, the class will explore the following questions:\n1. The intention question: how does the user convey intent and how do we increase the likelihood that the synthesizer will produce the desired program even when the specification is ambiguous or incomplete?\n2. Interplay between program search and program verification: how do we ensure that the program we synthesize will actually be deemed correct by a potentially brittle verification mechanism, and how do we use a verifier to our advantage to help synthesize programs faster?\n3. Interplay between program synthesis and deep learning: how do you reconcile the symbolic techniques traditionally used for synthesis and verification with deep learning? We will explore learning based techniques including language models based on transformers and reinforcement learning.\n4. Program synthesis beyond software engineering: the course will also discuss applications of program synthesis beyond automated programming to other domains where one has to generalize from small number of examples and produce interpretable models, as well as neurosymbolic learning techniques that combine ideas from program synthesis with ML."
   },
@@ -6478,6 +6460,12 @@
     "prereqs": "Students with Second Major in Sustainability",
     "exclusive": "",
     "description": "This is a pass/fail course. This course aims to provide you an opportunity to work in small groups and derive solutions for a real-world sustainability challenge. This course is only available to Second Majors in Sustainability. You will learn to work in an interdisciplinary team and be mentored by a research faculty to work through the process of finding solutions for a real-world sustainability challenge. Such an experience would benefit you either as a postgraduate or in industry. This is a compulsory course for all Second Major in Sustainability students.\n\nOver a period of 1 semester, you will conduct research with your team and present your results in a written report and in a recorded oral presentation. You are expected to conduct primary research into a sustainability issue and go through the process of data collection, analysis and interpretation.\n\nAt the end of the project, you are encouraged to participate in a sustainability initiative or competition."
+  },
+  "ES5101": {
+    "code": "ES5101",
+    "prereqs": "CC0006",
+    "exclusive": "",
+    "description": "This pass/fail, credit-bearing course aims to immerse students in an experiential, intercultural journey where students tackle real-world sustainability challenges through the lens of the SDGs.\nStudents will work in small, diverse teams, engage in community-based fieldwork, and use design thinking to co-create social innovation prototypes with guidance from academic and practitioner mentors. \nStudents should take this course if they are pursuing the Second Major in Sustainability or are deeply interested in sustainability, global citizenship, and working across disciplines and cultures to address complex social problems. \nBy completing this course, students will strengthen their research, teamwork, and stakeholder engagement skills; build a portfolio-ready project; and gain experience that is highly relevant for future postgraduate study and careers in sustainability-related roles in industry, government, NGOs, and international organisations."
   },
   "MS7120": {
     "code": "MS7120",

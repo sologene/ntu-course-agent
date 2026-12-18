@@ -1,13 +1,17 @@
 import json
 import re
+import sys
 import time
 
 import requests
 from bs4 import BeautifulSoup
 
 SUBJ_URL = "https://wis.ntu.edu.sg/webexe/owa/AUS_SUBJ_CONT.main_display1"
-CODE_RE = re.compile(r"^[A-Z]{2}\d{4}[A-Z]?$")
 START_URL = "https://wish.wis.ntu.edu.sg/webexe/owa/aus_schedule.main"
+
+CODE_RE = re.compile(r"^[A-Z]{2}\d{4}[A-Z]?$")         # the whole cell is a module code
+CONT_RE = re.compile(r"^(?:(?:OR|AND|&|,|[A-Z]{2}\d{4}[A-Z]?)\s*)+$")   # ONLY codes and OR/AND/&/
+LABEL_RE = re.compile(r"^(Not |Offered |Grade |Also )") # short label rows, not descriptions
 
 
 def fetch_details(course_yr="", subj_code="Enter Keywords or Course Code", boption="CLoad"):
@@ -58,6 +62,7 @@ def parse_details(html):
         c = [x for x in raw if x]               # drop empty cells for everything else
         if not c:
             continue
+        text = " ".join(c)
 
         # A real module row: the FIRST cell is a code, and it has code/title/AU columns.
         # A prerequisite continuation row like ['', 'SC1007'] must NOT start a module.
@@ -75,16 +80,29 @@ def parse_details(html):
             current["exclusive"] = " ".join(c[1:])
         elif c[0].endswith(":"):
             last_key = None                     # another label we don't need yet
-        elif len(c) == 1 and len(c[0]) > 80:    # one long cell = the description
+        elif last_key and CONT_RE.match(text):  # continuation: STARTS with a code, OR or &
+            current[last_key] += " " + text
+        elif len(c) == 1 and not LABEL_RE.match(c[0]):   # a single cell that isn't a label
             current["description"] = c[0]
             last_key = None
-        elif last_key:                          # extra line of a prereq, e.g. "OR SC1003"
-            current[last_key] += " " + " ".join(c)
 
     return modules
 
 
+def test():
+    """Quick check on two known pages before a full scrape: python scrapers/details.py test"""
+    for code in ["MA2006", "SC2002", "CC0007"]:
+        m = parse_details(fetch_details(subj_code=code, boption="Search")).get(code, {})
+        print(code)
+        print("  prereqs:    ", m.get("prereqs"))
+        print("  description:", (m.get("description") or "")[:80])
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "test":
+        test()
+        sys.exit()
+
     # 1. Load every programme
     programmes = get_programmes()
     print(len(programmes), "programmes to load")
@@ -95,7 +113,7 @@ if __name__ == "__main__":
             details.update(parse_details(fetch_details(p)))
         except Exception as e:                     # one bad page shouldn't stop the whole run
             failed.append(p)
-            print(f"  failed {p}: {type(e).__name__}")
+            print(f"  failed {p}: {type(e).__name__}: {e}")
         if i % 25 == 0:                            # progress every 25 programmes
             print(f"{i}/{len(programmes)} done, {len(details)} modules so far")
         time.sleep(1)                              # be polite to NTU's server
@@ -113,7 +131,7 @@ if __name__ == "__main__":
         try:
             details.update(parse_details(fetch_details(subj_code=code, boption="Search")))
         except Exception as e:
-            print(f"  search failed {code}: {type(e).__name__}")
+            print(f"  search failed {code}: {type(e).__name__}: {e}")
         if not details.get(code, {}).get("description"):
             not_found.append(code)
         time.sleep(1)                              # pause between requests
@@ -122,4 +140,5 @@ if __name__ == "__main__":
     # 4. Save after both loops
     with open("data/details.json", "w", encoding="utf-8") as f:
         json.dump(details, f, indent=2)
-    print(len(details), "modules saved to data/details.json")
+    print(len(details), "modules saved " \
+    "to data/details.json")
