@@ -1,4 +1,4 @@
-from agent.tools import check_clash, count_aus, check_prereqs, get_module, submit_timetable, list_indexes
+from agent.tools import check_clash, count_aus, check_prereqs, get_module, submit_timetable, list_indexes, to_minutes
 
 
 # --- Original 6 tests ---
@@ -60,3 +60,21 @@ def test_list_indexes_capped():
 def test_list_indexes_day_filter():
     result = list_indexes("CC0001", day="mon")
     assert all(r["day"] == "MON" for r in result["rows"])
+
+def test_submit_rejects_late_class():
+    result = submit_timetable([{"code": "CC0001", "index": "37551"}],
+                                    "test", [], no_end_after="12:30")
+    assert result["accepted"] is False
+    assert any("20:50" in p for p in result["problems"])   
+
+def test_list_indexes_not_before_removes_whole_index():
+    result = list_indexes("SC1007", not_before="10:00")
+    assert all(r["start"] >= "10:00" for r in result["rows"])
+
+def test_to_minutes_formats():
+    for t in ["10:00", "10am", "1000", 1000, "10:00 AM"]:
+        assert to_minutes(t) == 600
+    assert to_minutes("2:30pm") == 870
+
+def test_list_indexes_full_day_name():
+    assert list_indexes("CC0001", day="Monday")["total_indexes"] > 0

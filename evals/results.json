@@ -1,0 +1,15 @@
+[
+  {
+    "id": 16,
+    "category": null,
+    "request": "Show me CC0001 indexes on Monday that start at 10am or later",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "list_indexes"
+    ],
+    "timetable": null,
+    "answer": "Here are CC0001 tutorial indexes on Monday that start at 10:00 or later:\n\n* **Index 82001**: 10:30 – 12:20 (Venue: LHN-TR+22 / ONLINE)\n* **Index 82002**: 10:30 – 12:20 (Venue: LHN-TR+23 / ONLINE)\n* **Index 82003**: 10:30 – 12:20 (Venue: LHN-TR+24 / ONLINE)\n* **Index 82004**: 10:30 – 12:20 (Venue: LHN-TR+25 / ONLINE)\n* **Index 82005**: 10:30 – 12:20 (Venue: LHN-TR+26 / ONLINE)\n* **Index 82006**: 10:30 – 12:20 (Venue: LHN-TR+27 / ONLINE)\n* **Index 82007**: 10:30 – 12:20 (Venue: LHN-TR+13 / ONLINE)\n* **Index 82008**: 10:30 – 12:20 (Venue: LHN-TR+32 / ONLINE)\n* **Index 82009**: 12:30 – 14:20 (Venue: LHN-TR+22 / ONLINE)\n* **Index 82010**: 12:30 – 14:20 (Venue: LHN-TR+23 / ONLINE)\n* **Index 82011**: 12:30 – 14:20 (Venue: LHN-TR+24 / ONLINE)\n* **Index 82012**: 12:30 – 14:20 (Venue: LHN-TR+25 / ONLINE)\n* **Index 82013**: 12:30 – 14:20 (Venue: LHN-TR+26 / ONLINE)\n* **Index 82014**: 12:30 – 14:20 (Venue: LHN-TR+27 / ONLINE)\n* **Index 82015**: 12:30 – 14:20 (Venue: LHN-TR+28 / ONLINE)\n* **Index 82016**: 12:30 – 14:20 (Venue: LHN-TR+29 / ONLINE)\n* **Index 82017**: 12:30 – 14:20 (Venue: LHN-TR+32 / ONLINE)\n* **Index 82018**: 12:30 – 14:20 (Venue: LHN-TR+13 / ONLINE)\n* **Index 82019**: 14:30 – 16:20 (Venue: LHN-TR+22 / ONLINE)\n* **Index 82020**: 14:30 – 16:20 (Venue: LHN-TR+23 / ONLINE)\n\n*(Note: There are 12 more indexes starting at 14:30 or later on Monday not shown in this preview.)*",
+    "seconds": 22.2
+  }
+]

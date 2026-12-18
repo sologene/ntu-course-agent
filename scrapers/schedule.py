@@ -97,7 +97,14 @@ if __name__ == "__main__":
     for i, p in enumerate(programmes, start=1):
         try:
             for course in parse(fetch(course_yr=p)):
-                all_courses[course["code"]] = course
+                code = course["code"]
+                if code in all_courses:
+                    old = all_courses[code]["classes"]
+                    for c in course["classes"]:
+                        if c not in old:              # skip exact duplicates
+                            old.append(c)
+                else:
+                    all_courses[code] = course
         except Exception as e:                     # one bad page shouldn't stop the whole run
             failed.append(p)
             print(f"  failed {p}: {type(e).__name__}: {e}")

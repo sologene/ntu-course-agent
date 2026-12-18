@@ -5,6 +5,33 @@ conn = sqlite3.connect("data/ntu.db")
 conn.row_factory = sqlite3.Row
 cur = conn.cursor()
 
+def hhmm(m):
+    """750 -> '12:30'"""
+    return f"{m // 60:02d}:{m % 60:02d}"
+
+
+def to_minutes(t):
+    """'10:00', '10am', '2:30pm', '1000' or 1000 -> minutes after midnight.
+    A number is read as HHMM (like NTU's '1030-1220'), not as minutes."""
+    s = str(t).strip().lower().replace(" ", "")
+    pm, am = s.endswith("pm"), s.endswith("am")
+    s = s.rstrip("apm")
+    if ":" in s:
+        h, m = s.split(":")
+    elif len(s) in (3, 4):          # '1000' or '930' = HHMM
+        h, m = s[:-2], s[-2:]
+    else:                           # '10' (from '10am')
+        h, m = s, "0"
+    h, m = int(h), int(m)
+    if pm and h != 12:
+        h += 12
+    if am and h == 12:
+        h = 0
+    if not (0 <= h < 24 and 0 <= m < 60):
+        raise ValueError(f"Can't read time '{t}'. Use HH:MM, e.g. '10:00'.")
+    return h * 60 + m
+
+
 CODE_RE = re.compile(r"[A-Z]{2}\d{4}[A-Z]?")
 
 
@@ -22,18 +49,24 @@ def get_module(code):
     return dict(row) if row else {"error": f"{code} not found"}
 
 
-def list_indexes(code, day=None, not_before=None):
-    """List a module's indexes, optionally filtered by day and earliest start time."""
+def list_indexes(code, day=None, not_before=None, end_by=None):
+    """List a module's indexes. Time filters remove WHOLE indexes:
+    an index only appears if every one of its classes fits."""
+    code = code.upper()
     sql = "SELECT idx, type, day, start, end, venue FROM classes WHERE code = ?"
-    params = [code.upper()]
+    params = [code]
 
-    if day:                                  # only filter if a day was given
+    if day:                                   # indexes with a class on that day
         sql += " AND day = ?"
-        params.append(day.upper())           # 'mon' -> 'MON'
+        params.append(day.upper()[:3])       # 'Monday' / 'mon' -> 'MON'
 
-    if not_before is not None:               # numbers: 0 is falsy, so check for None
-        sql += " AND start >= ?"
-        params.append(not_before)
+    if not_before is not None:                # drop indexes with ANY class starting earlier
+        sql += " AND idx NOT IN (SELECT idx FROM classes WHERE code = ? AND start < ?)"
+        params += [code, to_minutes(not_before)]
+
+    if end_by is not None:                    # drop indexes with ANY class ending later
+        sql += " AND idx NOT IN (SELECT idx FROM classes WHERE code = ? AND end > ?)"
+        params += [code, to_minutes(end_by)]
 
     cur.execute(sql, params)
     rows = [dict(r) for r in cur.fetchall()]
@@ -42,7 +75,13 @@ def list_indexes(code, day=None, not_before=None):
     keep = set(idx_list[:20])                                # cap at 20 indexes
     note = ""
     if len(idx_list) > 20:
-        note = f"showing 20 of {len(idx_list)} indexes, use day/not_before to narrow"
+        note = (f"Showing 20 of {len(idx_list)} matching indexes. This list is INCOMPLETE. "
+                "Add filters (day, not_before, end_by) to narrow it before concluding that no index fits.")
+
+    for row in rows:
+        row["start"] = hhmm(row["start"])
+        row["end"] = hhmm(row["end"])
+
     return {"rows": [r for r in rows if r["idx"] in keep],
             "total_indexes": len(idx_list), "note": note}
 
@@ -110,12 +149,29 @@ def check_clash(indexes):
                         for x in sorted(clashes)]}
 
 
-def submit_timetable(indexes, explanation, completed, au_min=0, au_max=30):
+def submit_timetable(indexes, explanation, completed, au_min=0, au_max=30,
+                     no_start_before=None, no_end_after=None):
     """Verify a proposed timetable."""
     problems = []
     clash_result = check_clash(indexes)
     for c in clash_result["clashes"]:
         problems.append(f"{c['a']} clashes with {c['b']} on {c['day']}")
+
+    start_limit = to_minutes(no_start_before) if no_start_before else None
+    end_limit = to_minutes(no_end_after) if no_end_after else None
+    if start_limit is not None or end_limit is not None:
+        for item in indexes:
+            code, idx = item["code"].upper(), str(item["index"])
+            rows = cur.execute(
+                "SELECT DISTINCT type, day, start, end FROM classes WHERE code = ? AND idx = ?",
+                (code, idx)).fetchall()
+            for r in rows:
+                if start_limit is not None and r["start"] < start_limit:
+                    problems.append(f"{code} {idx} {r['type']} {r['day']} starts "
+                                    f"{hhmm(r['start'])}, before {hhmm(start_limit)}")
+                if end_limit is not None and r["end"] > end_limit:
+                    problems.append(f"{code} {idx} {r['type']} {r['day']} ends "
+                                    f"{hhmm(r['end'])}, after {hhmm(end_limit)}")
 
     codes = [item["code"] for item in indexes]
     for code in codes:
@@ -139,4 +195,3 @@ def submit_timetable(indexes, explanation, completed, au_min=0, au_max=30):
 
 if __name__ == "__main__":
     print(get_module("SC2002")["prereqs"])
-    

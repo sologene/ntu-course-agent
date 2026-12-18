@@ -49,8 +49,9 @@ TOOLS = [
         "for modules with many indexes, use day and not_before to narrow the results.",
         {"code": CODE,
          "day": {"type": "string", "description": "Optional: MON, TUE, WED, THU or FRI"},
-         "not_before": {"type": "number",
-                        "description": "Optional: earliest start, minutes after midnight (600 = 10:00)"}},
+        "not_before": {"type": "string", "description": "Only indexes where EVERY class starts at or after this time, 24-hour HH:MM, e.g. '10:00'."},
+        "end_by":     {"type": "string", "description": "Only indexes where EVERY class ends by this time, 24-hour HH:MM, e.g. '12:30'."},
+        },
         ["code"],
     ),
     tool_schema(
@@ -102,6 +103,16 @@ TOOLS = [
             "completed": CODE_LIST,
             "au_min": {"type": "number", "description": "Minimum total AUs the student wants, if they said"},
             "au_max": {"type": "number", "description": "Maximum total AUs the student wants, if they said"},
+            
+            "no_start_before": {
+                "type": "string",
+                 "description": "Earliest allowed class start, 24-hour HH:MM, e.g. '10:00'. "
+                   "Set this whenever the student gives a start-time rule."},
+
+            "no_end_after": {
+                    "type": "string",
+                     "description": "Latest allowed class end, 24-hour HH:MM, e.g. '12:30'. "
+                   "Set this whenever the student gives an end-time rule."},
         },
         ["indexes", "explanation", "completed"],
     ),
@@ -139,6 +150,7 @@ SYSTEM = (
     "When proposing a timetable, you MUST call submit_timetable and only present it once accepted. "
     "If a tool returns ok=null or an error, tell the student plainly instead of guessing."
     "Only state facts about class types (lectures, tutorials, labs) after checking them with list_indexes. "
+    "Check AU requirements with count_aus before searching. If the AU target can't be reached with the requested modules, say so immediately. If only some requested modules can be taken, plan those and explain the rest."
 )
 
 
@@ -152,22 +164,29 @@ def call_tool(name, args):
         return {"error": f"{type(e).__name__}: {e}"}
 
 
-def run(user_msg, messages):
+def run(user_msg, messages, return_trace=False):
+    trace = []                                        # every tool call in this run
     messages.append({"role": "user", "content": user_msg})
-    for step in range(8):                     # safety cap
+    for step in range(8):
         resp = client.chat.completions.create(model=MODEL, messages=messages, tools=TOOLS)
         msg = resp.choices[0].message
-        messages.append(msg.model_dump(exclude_none=True))   # store as a plain dict
-        if not msg.tool_calls:                # no tool needed: final answer
-            return msg.content
+        messages.append(msg.model_dump(exclude_none=True))
+        if not msg.tool_calls:
+            return (msg.content, trace) if return_trace else msg.content
         for call in msg.tool_calls:
             args = json.loads(call.function.arguments or "{}")
             result = call_tool(call.function.name, args)
+            trace.append({"name": call.function.name, "args": args, "result": result})  
             print(f"  [tool] {call.function.name}({args}) -> {len(json.dumps(result))} chars")
             messages.append({"role": "tool", "tool_call_id": call.id,
                              "content": json.dumps(result)})
-    return "Stopped after 8 steps."
-
+        # Out of steps: force a final answer from what it already found
+    messages.append({"role": "user", "content":
+        "Step limit reached. Using only what you have found so far, give your final "
+        "answer now. If the request can't be done, say so and explain why."})
+    final = client.chat.completions.create(model=MODEL, messages=messages, timeout=60)
+    text = final.choices[0].message.content
+    return (text, trace) if return_trace else text
 
 if __name__ == "__main__":
     history = [{"role": "system", "content": SYSTEM}]
