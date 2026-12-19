@@ -152,7 +152,13 @@ def check_clash(indexes):
 def submit_timetable(indexes, explanation, completed, au_min=0, au_max=30,
                      no_start_before=None, no_end_after=None):
     """Verify a proposed timetable."""
-    problems = []
+    problems = []    
+    for item in indexes:
+        code, idx = item["code"].upper(), str(item["index"])
+        found = cur.execute("SELECT 1 FROM classes WHERE code = ? AND idx = ?",
+                            (code, idx)).fetchone()
+        if not found:
+            problems.append(f"{code} has no index {idx}. Use list_indexes to pick a real one.")
     clash_result = check_clash(indexes)
     for c in clash_result["clashes"]:
         problems.append(f"{c['a']} clashes with {c['b']} on {c['day']}")

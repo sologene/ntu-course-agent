@@ -151,6 +151,8 @@ SYSTEM = (
     "If a tool returns ok=null or an error, tell the student plainly instead of guessing."
     "Only state facts about class types (lectures, tutorials, labs) after checking them with list_indexes. "
     "Check AU requirements with count_aus before searching. If the AU target can't be reached with the requested modules, say so immediately. If only some requested modules can be taken, plan those and explain the rest."
+    "If only some requested modules can be taken, call submit_timetable for those right away, then explain the rest. Don't ask first"
+    "Only show the student a timetable after submit_timetable returned accepted: true for exactly those indexes. If it was rejected, fix the problems and submit again. Never present a timetable that wasn't accepted."
 )
 
 

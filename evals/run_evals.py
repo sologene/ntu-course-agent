@@ -180,11 +180,18 @@ def score(case, answer, trace):
 def run_case(case):
     messages = [{"role": "system", "content": agent.SYSTEM}]   # fresh history
     start = time.time()
-    try:
-        answer, trace = agent.run(case["request"], messages, return_trace=True)
-    except Exception as e:
-        return {"id": case.get("id"), "request": case["request"],
-                "status": "ERROR", "error": repr(e), "failed": []}
+    for attempt in range(2):
+        try:
+            answer, trace = agent.run(case["request"], messages, return_trace=True)
+            break
+        except Exception as e:
+            if "429" in repr(e) and attempt == 0:
+                print("  rate limited, waiting 60s...")
+                time.sleep(60)
+                messages = [{"role": "system", "content": agent.SYSTEM}]
+                continue
+            return {"id": case.get("id"), "request": case["request"],
+                    "status": "ERROR", "error": repr(e), "failed": []}
 
     failed, indexes, called = score(case, answer, trace)
     return {

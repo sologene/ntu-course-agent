@@ -78,3 +78,10 @@ def test_to_minutes_formats():
 
 def test_list_indexes_full_day_name():
     assert list_indexes("CC0001", day="Monday")["total_indexes"] > 0
+
+def test_submit_rejects_fake_index():
+    # 10088 is an SC1007 index, not SC1002's
+    result = submit_timetable([{"code": "SC1002", "index": "10088"}],
+                                    "test", ["SC1001"])
+    assert result["accepted"] is False
+    assert any("has no index" in p for p in result["problems"])
