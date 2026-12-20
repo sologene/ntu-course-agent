@@ -150,7 +150,7 @@ def check_clash(indexes):
 
 
 def submit_timetable(indexes, explanation, completed, au_min=0, au_max=30,
-                     no_start_before=None, no_end_after=None):
+                     no_start_before=None, no_end_after=None, free_days=None):
     """Verify a proposed timetable."""
     problems = []    
     for item in indexes:
@@ -178,6 +178,14 @@ def submit_timetable(indexes, explanation, completed, au_min=0, au_max=30,
                 if end_limit is not None and r["end"] > end_limit:
                     problems.append(f"{code} {idx} {r['type']} {r['day']} ends "
                                     f"{hhmm(r['end'])}, after {hhmm(end_limit)}")
+    free = {d.upper()[:3] for d in (free_days or [])}
+    if free:
+        for item in indexes:
+            code, idx = item["code"].upper(), str(item["index"])
+            for r in cur.execute("SELECT DISTINCT type, day FROM classes WHERE code = ? AND idx = ?",
+                                 (code, idx)).fetchall():
+                if r["day"] in free:
+                    problems.append(f"{code} {idx} {r['type']} is on {r['day']}, which should be free")
 
     codes = [item["code"] for item in indexes]
     for code in codes:

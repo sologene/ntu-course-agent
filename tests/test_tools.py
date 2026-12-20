@@ -1,3 +1,4 @@
+from agent.agent import FUNCS, TOOLS
 from agent.tools import check_clash, count_aus, check_prereqs, get_module, submit_timetable, list_indexes, to_minutes
 
 
@@ -85,3 +86,12 @@ def test_submit_rejects_fake_index():
                                     "test", ["SC1001"])
     assert result["accepted"] is False
     assert any("has no index" in p for p in result["problems"])
+def test_submit_rejects_free_day():
+    # CC0001 82001 is a Monday tutorial
+    result = submit_timetable([{"code": "CC0001", "index": "82001"}],
+                                    "test", [], free_days=["MON"])
+    assert result["accepted"] is False
+
+def test_every_schema_has_a_function():
+    schema_names = {t["function"]["name"] for t in TOOLS}
+    assert schema_names == set(FUNCS), schema_names ^ set(FUNCS)

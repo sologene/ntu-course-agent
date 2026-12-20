@@ -4,6 +4,7 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 from agent import tools,rag
+from agent.constraints import parse_constraints
 
 load_dotenv()
 client = OpenAI(api_key=os.getenv("LLM_API_KEY"), base_url=os.getenv("LLM_BASE_URL"),
@@ -114,6 +115,7 @@ TOOLS = [
                      "description": "Latest allowed class end, 24-hour HH:MM, e.g. '12:30'. "
                    "Set this whenever the student gives an end-time rule."},
         },
+        
         ["indexes", "explanation", "completed"],
     ),
     tool_schema(
@@ -136,6 +138,7 @@ TOOLS = [
 FUNCS = {
     "semantic_search": rag.semantic_search,
     "get_module": tools.get_module,
+    "search_modules": tools.search_modules,
     "list_indexes": tools.list_indexes,
     "check_prereqs": tools.check_prereqs,
     "count_aus": tools.count_aus,
@@ -153,6 +156,7 @@ SYSTEM = (
     "Check AU requirements with count_aus before searching. If the AU target can't be reached with the requested modules, say so immediately. If only some requested modules can be taken, plan those and explain the rest."
     "If only some requested modules can be taken, call submit_timetable for those right away, then explain the rest. Don't ask first"
     "Only show the student a timetable after submit_timetable returned accepted: true for exactly those indexes. If it was rejected, fix the problems and submit again. Never present a timetable that wasn't accepted."
+    "If the student names no modules, do at most 2 searches, suggest 6–8 modules they're eligible for (with AUs), and ask which ones they want. Don't build a timetable from your own guesses."
 )
 
 
@@ -167,19 +171,59 @@ def call_tool(name, args):
 
 
 def run(user_msg, messages, return_trace=False):
-    trace = []                                        # every tool call in this run
+    constraints = parse_constraints(client, MODEL, user_msg)
+
     messages.append({"role": "user", "content": user_msg})
+    messages.append({"role": "user", "content":                      
+        f"Parsed constraints (from the student's own words): {constraints.model_dump_json()}"})
+
+    # Step 2, plan: one call with no tools
+    plan = client.chat.completions.create(model=MODEL, timeout=60, messages=messages + [
+        {"role": "user", "content": "Before using any tools, write a short numbered plan: "
+                                    "which tools you will call, in what order, and why."}])
+    messages.append({"role": "assistant", "content": plan.choices[0].message.content})
+    messages.append({"role": "user", "content": "Now carry out the plan."})
+
+    trace = []                                        # every tool call in this run
     for step in range(8):
         resp = client.chat.completions.create(model=MODEL, messages=messages, tools=TOOLS)
         msg = resp.choices[0].message
         messages.append(msg.model_dump(exclude_none=True))
         if not msg.tool_calls:
+            # Don't let it finish on a rejected timetable
+            submits = [t for t in trace if t["name"] == "submit_timetable"]
+            if submits and not submits[-1]["result"].get("accepted"):
+                problems = submits[-1]["result"].get("problems", [])
+                messages.append({"role": "user", "content":
+                    f"Your last submit_timetable was REJECTED: {problems}. "
+                    "Fix these problems and call submit_timetable again with the modules that can be taken. "
+                    "Only if no valid timetable exists, tell the student that. "
+                    "Never present a timetable that wasn't accepted."})
+                continue     
+            if not (msg.content or "").strip():
+                print("    empty reply, finish_reason:", resp.choices[0].finish_reason)
+                messages.append({"role": "user", "content":
+                    "You didn't write anything. Give the student your final answer now."})
+                continue
             return (msg.content, trace) if return_trace else msg.content
+        
         for call in msg.tool_calls:
             args = json.loads(call.function.arguments or "{}")
+
+            if call.function.name == "submit_timetable":
+                args["completed"] = constraints.completed          # the student's list, not the model's
+                args["au_min"], args["au_max"] = constraints.au_min, constraints.au_max
+                if constraints.no_start_before:
+                    args["no_start_before"] = constraints.no_start_before
+                if constraints.no_end_after:
+                    args["no_end_after"] = constraints.no_end_after
+                args["free_days"] = constraints.free_days
+
             result = call_tool(call.function.name, args)
             trace.append({"name": call.function.name, "args": args, "result": result})  
             print(f"  [tool] {call.function.name}({args}) -> {len(json.dumps(result))} chars")
+            if call.function.name == "submit_timetable" and not result.get("accepted"):
+                print("    rejected:", result.get("problems"))            
             messages.append({"role": "tool", "tool_call_id": call.id,
                              "content": json.dumps(result)})
         # Out of steps: force a final answer from what it already found
@@ -187,7 +231,7 @@ def run(user_msg, messages, return_trace=False):
         "Step limit reached. Using only what you have found so far, give your final "
         "answer now. If the request can't be done, say so and explain why."})
     final = client.chat.completions.create(model=MODEL, messages=messages, timeout=60)
-    text = final.choices[0].message.content
+    text = final.choices[0].message.content or "Sorry, I couldn't finish this request. Please try rephrasing it."    
     return (text, trace) if return_trace else text
 
 if __name__ == "__main__":
