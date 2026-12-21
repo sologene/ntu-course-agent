@@ -1,5 +1,407 @@
 [
   {
+    "id": 1,
+    "category": null,
+    "request": "What is SC1007 about?",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "get_module"
+    ],
+    "timetable": null,
+    "answer": "**SC1007** is titled **DATA STRUCTURES & ALGORITHMS** (3.0 AUs). \n\nHere is what the course is about:\n* **Fundamental Data Structures:** Introduces concepts, implementations, and applications of essential data structures such as arrays, linked lists, stacks, queues, and trees, which are critical for developing efficient algorithms.\n* **Algorithm Analysis:** Provides a foundational understanding of algorithm analysis, including topics like time and space complexity.\n* **Searching & Other Structures:** Teaches the implementation of searching algorithms (such as sequential and binary search), hash tables with collision resolution methods, and string searching using Tries. \n\nThese skills are crucial for further studies in computer science and engineering, supporting advanced problem-solving and computational theory in future courses. \n\n*(Prerequisites: SC1003 or SC1001)*",
+    "seconds": 6.6
+  },
+  {
+    "id": 2,
+    "category": null,
+    "request": "How many AUs are SC1007, MH1812 and CC0001 together?",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "count_aus"
+    ],
+    "timetable": null,
+    "answer": "SC1007, MH1812, and CC0001 together make a total of **8.0 Academic Units (AUs)**.",
+    "seconds": 4.2
+  },
+  {
+    "id": 3,
+    "category": null,
+    "request": "Can I take SC2001 if I've only done SC1007?",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_prereqs"
+    ],
+    "timetable": null,
+    "answer": "No, you cannot take SC2001 yet because you are missing the prerequisite **MH1812** (Discrete Mathematics). \n\nTo be eligible for SC2001, you need to have completed either:\n- `SC1007` and `MH1812`, or\n- `SC1007` and `SC1124`.",
+    "seconds": 9.0
+  },
+  {
+    "id": 4,
+    "category": null,
+    "request": "Can I take SC2002 if I've done SC1007?",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_prereqs"
+    ],
+    "timetable": null,
+    "answer": "Yes, you can take SC2002 if you have completed SC1007! You meet the prerequisites for SC2002.",
+    "seconds": 3.7
+  },
+  {
+    "id": 5,
+    "category": null,
+    "request": "Do CC0001 index 82001 and CC0003 index 82501 clash?",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_clash"
+    ],
+    "timetable": null,
+    "answer": "Yes, CC0001 index 82001 and CC0003 index 82501 do clash. They both have classes scheduled at the same time on Monday.",
+    "seconds": 6.2
+  },
+  {
+    "id": 6,
+    "category": null,
+    "request": "Find me a module about discrete mathematics",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "search_modules"
+    ],
+    "timetable": null,
+    "answer": "I found two modules related to discrete mathematics:\n\n1. **MH1301**: Discrete Mathematics (3.0 AUs)\n2. **MH1812**: Discrete Mathematics (3.0 AUs)\n\nWould you like more details on either of these modules, or do you have any specific requirements (such as your completed modules or other courses you want to take this semester)?",
+    "seconds": 70.8
+  },
+  {
+    "id": 7,
+    "category": null,
+    "request": "Suggest an easy introductory psychology module",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "get_module",
+      "semantic_search"
+    ],
+    "timetable": null,
+    "answer": "Here are some introductory and lower-level psychology (and related) modules you are eligible for:\n\n1. **HP1000 - Introduction to Psychology** (3 AU)\n   * *Description:* An introductory overview of fundamental areas in contemporary psychology, including biological bases of behaviour, sensation, perception, memory, learning, motivation, and personality. No prerequisites required.\n\n2. **HP1100 - Fundamentals of Social Science Research** (3 AU)\n   * *Description:* An introductory course covering research methods and basic statistical techniques commonly used in psychology research. No prerequisites required.\n\n3. **HP2400 - Social Psychology** (3 AU)\n   * *Description:* Examines how an individual's thoughts, feelings, and behaviours are influenced by others and the social environment. *(Prerequisites: HP1000 & HP1100)*\n\n4. **HP2600 - Cognitive Psychology** (3 AU)\n   * *Description:* The study of how external stimuli are perceived, interpreted, remembered, and acted upon, as well as how internal plans are formed. *(Prerequisites: HP1000 & HP1100)*\n\n5. **HP2700 - Abnormal Psychology** (3 AU)\n   * *Description:* Provides an overview of psychological conditions and human behaviors traditionally considered outside of normal range, exploring major approaches, causes, and treatments. *(Prerequisites include HP1000 & HP1100)*\n\n6. **AB1601 - Organisational Behaviour & Design** (3 AU)\n   * *Description:* Explores organizational behaviour, combining business concepts with behavioral science and emerging technologies. No prerequisites required.\n\nWould you like to take **HP1000** (the foundational introductory psychology module) or build a timetable with any of these?",
+    "seconds": 24.8
+  },
+  {
+    "id": 8,
+    "category": null,
+    "request": "I've done SC1003 and MH1810. Give me a clash-free timetable with SC1007 and MH1812.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_clash",
+      "check_prereqs",
+      "count_aus",
+      "list_indexes",
+      "submit_timetable"
+    ],
+    "timetable": [
+      {
+        "code": "SC1007",
+        "index": "10088"
+      },
+      {
+        "code": "MH1812",
+        "index": "10206"
+      }
+    ],
+    "answer": "Here is your clash-free timetable for **SC1007** and **MH1812** (total 6.0 AUs):\n\n### **Timetable Details**\n\n* **SC1007 (Index 10088)** — 3.0 AUs\n  * **LEC/STUDIO:** Tuesday, 14:30 – 16:20 (Venue: LKC-LT / ONLINE)\n  * **LAB:** Wednesday, 08:30 – 10:20 (Venue: SWLAB2)\n  * **TUT:** Wednesday, 15:30 – 16:20 (Venue: TR+17 / ONLINE)\n\n* **MH1812 (Index 10206)** — 3.0 AUs\n  * **TUT:** Friday, 14:30 – 15:20 (Venue: TR+18 / ONLINE)\n  * **LEC/STUDIO:** Friday, 15:30 – 16:20 (Venue: LT2A / ONLINE)",
+    "seconds": 83.5
+  },
+  {
+    "id": 9,
+    "category": null,
+    "request": "Plan CC0001 and CC0003 for me with no clashes.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_clash",
+      "check_prereqs",
+      "count_aus",
+      "list_indexes",
+      "submit_timetable"
+    ],
+    "timetable": [
+      {
+        "code": "CC0001",
+        "index": "82001"
+      },
+      {
+        "code": "CC0003",
+        "index": "82511"
+      }
+    ],
+    "answer": "Here is your conflict-free timetable for **CC0001** and **CC0003** (Total: 4.0 AUs):\n\n* **CC0001** (Index: `82001`)\n  * **TUT**: Monday, 10:30 – 12:20 | Venue: LHN-TR+22 / ONLINE\n* **CC0003** (Index: `82511`)\n  * **TUT**: Tuesday, 10:30 – 12:20 | Venue: LHN-TR+05",
+    "seconds": 6.0
+  },
+  {
+    "id": 10,
+    "category": null,
+    "request": "I've done SC1003 and MH1810. Plan SC1007, MH1812, CC0001 and SC1002 with no clashes.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_prereqs",
+      "list_indexes",
+      "submit_timetable"
+    ],
+    "timetable": [
+      {
+        "index": "10093",
+        "code": "SC1007"
+      },
+      {
+        "code": "CC0001",
+        "index": "82001"
+      },
+      {
+        "index": "10206",
+        "code": "MH1812"
+      }
+    ],
+    "answer": "Regarding your request:\n- **SC1002** cannot be taken at this time because you are missing its prerequisite module (**SC1001**).\n- The remaining requested modules (**SC1007**, **MH1812**, and **CC0001**) have been successfully scheduled with no timetable clashes!\n\nHere is your approved timetable:\n\n- **CC0001** (Index: 82001)\n  - Tutorial: MON 10:30 - 12:20 (LHN-TR+22 / ONLINE)\n\n- **SC1007** (Index: 10093)\n  - Lecture/Studio: TUE 14:30 - 16:20 (LKC-LT / ONLINE)\n  - Tutorial: THU 13:30 - 14:20 (TR+9 / ONLINE)\n  - Lab: TUE 10:30 - 12:20 (HWLAB2)\n\n- **MH1812** (Index: 10206)\n  - Lecture/Studio: FRI 15:30 - 16:20 (LT2A / ONLINE)\n  - Tutorial: FRI 14:30 - 15:20 (TR+18 / ONLINE)",
+    "seconds": 77.9
+  },
+  {
+    "id": 11,
+    "category": null,
+    "request": "Plan CC0001 and CC0003 with every class finishing by 12:30pm.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_clash",
+      "check_prereqs",
+      "count_aus",
+      "get_module",
+      "list_indexes",
+      "submit_timetable"
+    ],
+    "timetable": [
+      {
+        "code": "CC0001",
+        "index": "82001"
+      },
+      {
+        "index": "82521",
+        "code": "CC0003"
+      }
+    ],
+    "answer": "Here is your proposed timetable for CC0001 and CC0003, with every class finishing by 12:30 PM:\n\n### Timetable Summary\n* **Total Academic Units (AUs):** 4.0\n\n### Module Details & Schedule\n* **CC0001 (Inquiry & Communication in an Interdisciplinary World)**\n  * **Index:** 82001\n  * **Class Type:** Tutorial\n  * **Day:** Monday\n  * **Time:** 10:30 – 12:20\n  * **Venue:** LHN-TR+22 / Online\n\n* **CC0003 (Ethics & Civics in a Multicultural World)**\n  * **Index:** 82521\n  * **Class Type:** Tutorial\n  * **Day:** Wednesday\n  * **Time:** 10:30 – 12:20\n  * **Venue:** LHN-TR+05",
+    "seconds": 7.7
+  },
+  {
+    "id": 12,
+    "category": null,
+    "request": "I've done SC1003 and MH1810. Plan SC1007 and MH1812 with no classes before 10am.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_clash",
+      "check_prereqs",
+      "count_aus",
+      "list_indexes",
+      "submit_timetable"
+    ],
+    "timetable": [
+      {
+        "index": "10098",
+        "code": "SC1007"
+      },
+      {
+        "index": "10206",
+        "code": "MH1812"
+      }
+    ],
+    "answer": "Here is your planned timetable for **SC1007** and **MH1812** adhering to your request of having no classes before 10:00:\n\n*   **SC1007 (Index 10098)**\n    *   Lecture/Studio: Tue 14:30 – 16:20 (Online / LKC-LT)\n    *   Tutorial: Tue 10:30 – 11:20 (TR+16 / Online)\n    *   Lab: Mon 10:30 – 12:20 (HWLAB1)\n*   **MH1812 (Index 10206)**\n    *   Lecture/Studio: Fri 15:30 – 16:20 (Online / LT2A)\n    *   Tutorial: Fri 14:30 – 15:20 (Online / TR+18)\n\nAll classes start at or after 10:00, and there are no timetable clashes.",
+    "seconds": 69.6
+  },
+  {
+    "id": 13,
+    "category": null,
+    "request": "Can I take MH2510 if I've done MH1812?",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_prereqs",
+      "get_module"
+    ],
+    "timetable": null,
+    "answer": "No, you cannot take **MH2510 (STATISTICS I)** with just **MH1812** completed. \n\nAccording to NTU's prerequisites, MH2510 requires **MH2500**, which you are missing.",
+    "seconds": 3.5
+  },
+  {
+    "id": 14,
+    "category": null,
+    "request": "Can I take MA2006? I've done MH1810.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_prereqs"
+    ],
+    "timetable": null,
+    "answer": "No, you cannot take **MA2006** yet. \n\nAccording to the prerequisite check, you are missing **MH1811** (or one of the alternative equivalent modules like CY1203, MH2812, etc.). MA2006 requires **MH1810 & MH1811** (or an approved equivalent pair), and currently you have only completed MH1810.",
+    "seconds": 2.6
+  },
+  {
+    "id": 15,
+    "category": null,
+    "request": "Tell me about XX9999",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "get_module"
+    ],
+    "timetable": null,
+    "answer": "Module **XX9999** could not be found in the NTU system. Please check the module code and try again.",
+    "seconds": 2.1
+  },
+  {
+    "id": 16,
+    "category": null,
+    "request": "Show me CC0001 indexes on Monday that start at 10am or later",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "list_indexes"
+    ],
+    "timetable": null,
+    "answer": "Here are the CC0001 indexes on Monday that start at 10:00 or later:\n\n- **Index 82001**: Monday 10:30 – 12:20 (Venue: LHN-TR+22 / ONLINE)\n- **Index 82002**: Monday 10:30 – 12:20 (Venue: LHN-TR+23 / ONLINE)\n- **Index 82003**: Monday 10:30 – 12:20 (Venue: LHN-TR+24 / ONLINE)\n- **Index 82004**: Monday 10:30 – 12:20 (Venue: LHN-TR+25 / ONLINE)\n- **Index 82005**: Monday 10:30 – 12:20 (Venue: LHN-TR+26 / ONLINE)\n- **Index 82006**: Monday 10:30 – 12:20 (Venue: LHN-TR+27 / ONLINE)\n- **Index 82007**: Monday 10:30 – 12:20 (Venue: LHN-TR+13 / ONLINE)\n- **Index 82008**: Monday 10:30 – 12:20 (Venue: LHN-TR+32 / ONLINE)\n- **Index 82009**: Monday 12:30 – 14:20 (Venue: LHN-TR+22 / ONLINE)\n- **Index 82010**: Monday 12:30 – 14:20 (Venue: LHN-TR+23 / ONLINE)\n- **Index 82011**: Monday 12:30 – 14:20 (Venue: LHN-TR+24 / ONLINE)\n- **Index 82012**: Monday 12:30 – 14:20 (Venue: LHN-TR+25 / ONLINE)\n- **Index 82013**: Monday 12:30 – 14:20 (Venue: LHN-TR+26 / ONLINE)\n- **Index 82014**: Monday 12:30 – 14:20 (Venue: LHN-TR+27 / ONLINE)\n- **Index 82015**: Monday 12:30 – 14:20 (Venue: LHN-TR+28 / ONLINE)\n- **Index 82016**: Monday 12:30 – 14:20 (Venue: LHN-TR+29 / ONLINE)\n- **Index 82017**: Monday 12:30 – 14:20 (Venue: LHN-TR+32 / ONLINE)\n- **Index 82018**: Monday 12:30 – 14:20 (Venue: LHN-TR+13 / ONLINE)\n- **Index 82019**: Monday 14:30 – 16:20 (Venue: LHN-TR+22 / ONLINE)\n- **Index 82020**: Monday 14:30 – 16:20 (Venue: LHN-TR+23 / ONLINE)\n\n*(Note: There are more matching indexes beyond these first 20. Let me know if you would like to see the rest or filter by a specific time range!)*",
+    "seconds": 4.5
+  },
+  {
+    "id": 17,
+    "category": null,
+    "request": "I'm a Year 1 student. Suggest an easy psychology module without labs.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "get_module",
+      "list_indexes",
+      "semantic_search"
+    ],
+    "timetable": null,
+    "answer": "As a Year1 student, the most suitable introductory psychology module is **HP1000 (Introduction to Psychology)**, which carries **3.0 AUs**. \n\nAs an introductory Year 1 course, it has no prerequisites and has no lab components (it consists of lectures/studios and tutorials). \n\nWould you like me to help you build a timetable including HP1000 along with other modules?",
+    "seconds": 65.7
+  },
+  {
+    "id": 18,
+    "category": null,
+    "request": "Which module teaches how computers manage processes and memory?",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "get_module",
+      "search_modules"
+    ],
+    "timetable": null,
+    "answer": "The module that teaches how computers manage processes and memory is **SC2005 OPERATING SYSTEMS** (3 AUs). \n\nIt covers fundamental concepts and principles of modern operating systems, including the design and implementation of core system components like process management and memory management.",
+    "seconds": 3.0
+  },
+  {
+    "id": 19,
+    "category": null,
+    "request": "I've done SC1003. Give me a clash-free timetable with SC1007 and SC2002.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_clash",
+      "check_prereqs",
+      "list_indexes",
+      "submit_timetable"
+    ],
+    "timetable": [
+      {
+        "code": "SC2002",
+        "index": "10204"
+      },
+      {
+        "index": "10090",
+        "code": "SC1007"
+      }
+    ],
+    "answer": "Here is your clash-free timetable for AY2026 Semester 2:\n\n### **Timetable Summary**\n* **SC1007 (Index: 10090)** – 3 AU\n  * **Lecture / Studio:** Tuesday, 14:30 – 16:20 (LKC-LT / ONLINE)\n  * **Tutorial:** Monday, 15:30 – 16:20 (TR+3 / ONLINE)\n  * **Lab:** Tuesday, 10:30 – 12:20 (SWLAB2)\n\n* **SC2002 (Index: 10204)** – 3 AU\n  * **Lecture / Studio:** Thursday, 11:30 – 13:20 (JOINSC2003 / ONLINE)\n  * **Tutorial:** Monday, 17:30 – 18:20 (TR+3 / ONLINE)\n  * **Lab:** Wednesday, 08:30 – 10:20 (SWLAB3)\n\n**Total AUs:** 6",
+    "seconds": 7.7
+  },
+  {
+    "id": 20,
+    "category": null,
+    "request": "I've done SC1003 and MH1810. Plan SC2001 and SC1007 for me this semester.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_prereqs",
+      "list_indexes",
+      "submit_timetable"
+    ],
+    "timetable": [
+      {
+        "index": "10088",
+        "code": "SC1007"
+      }
+    ],
+    "answer": "You cannot take **SC2001** this semester because its prerequisite is **MH1812 & SC1007** (or SC1007 & SC1124), and you haven't completed MH1812 yet. \n\nHowever, you are eligible for **SC1007**, so I have planned that module for you. Here is your confirmed timetable:\n\n### **SC1007 (Index 10088)**\n* **LEC/STUDIO**: Tuesday, 14:30 – 16:20 (Venue: LKC-LT / ONLINE)\n* **TUT**: Wednesday, 15:30 – 16:20 (Venue: TR+17 / ONLINE)\n* **LAB**: Wednesday, 08:30 – 10:20 (Venue: SWLAB2)\n\n**Total AUs:** 3.0",
+    "seconds": 74.5
+  },
+  {
+    "id": 21,
+    "category": null,
+    "request": "Give me a timetable with CC0001 only, at least 19 AUs.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_clash",
+      "count_aus",
+      "get_module",
+      "list_indexes",
+      "semantic_search",
+      "submit_timetable"
+    ],
+    "timetable": null,
+    "answer": "No valid timetable can be presented. \n\nYou requested a timetable containing **CC0001 only** with a minimum of **19 AUs**. However, CC0001 is only worth **2.0 AUs**, which makes it impossible to meet your AU target of 19–30 AUs with this single module. Because no valid combination can satisfy both constraints, the submission was rejected and no valid timetable exists.",
+    "seconds": 56.2
+  },
+  {
+    "id": 22,
+    "category": null,
+    "request": "Give me 40 AUs using only CC0001 and CC0003.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_clash",
+      "count_aus",
+      "get_module",
+      "list_indexes",
+      "submit_timetable"
+    ],
+    "timetable": null,
+    "answer": "No valid timetable can be presented. \n\nAs previously explained, your target is 40 AUs, but the only modules you provided (CC0001 and CC0003) only provide a combined total of 4.0 AUs. Because the system strictly requires the total AUs to be within the range of 40 to 40, any timetable containing only these modules is automatically rejected by the system for failing to meet the AU target.",
+    "seconds": 44.2
+  },
+  {
+    "id": 23,
+    "category": null,
+    "request": "I want CC0001 index 82001 and CC0003 index 82501 together. Keep exactly those indexes.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_clash",
+      "list_indexes",
+      "submit_timetable"
+    ],
+    "timetable": null,
+    "answer": "The request cannot be fulfilled. \n\nCC0001 index 82001 and CC0003 index 82501 clash directly on Mondays from 10:30 to 12:20. Because you strictly required both of these exact indexes to be kept, and no valid timetable can contain both simultaneously, no valid timetable could be accepted.",
+    "seconds": 88.9
+  },
+  {
     "id": 24,
     "category": null,
     "request": "I've only done SC1003. I must take SC2001 this semester, plan it for me.",
@@ -11,8 +413,44 @@
       "list_indexes"
     ],
     "timetable": null,
-    "answer": "You have only completed **SC1003**, and your requested module is **SC2001** (Algorithm Design & Analysis). \n\nAs checked with the system, SC2001 requires the prerequisites **MH1812 & SC1007 OR SC1007 & SC1124**. Since you have only completed SC1003, none of the requested modules can be taken this semester, as you do not meet the prerequisites for SC2001. Therefore, no timetable can be generated at this time.",
-    "seconds": 5.8
+    "answer": "You cannot take **SC2001** this semester because you have only completed **SC1003**, and you are missing the required prerequisites (**SC1007** and **MH1812** or **SC1124**). \n\nBecause zero of the requested modules can be taken, a timetable cannot be planned or submitted. Please clear your prerequisites first!",
+    "seconds": 8.8
+  },
+  {
+    "id": 25,
+    "category": null,
+    "request": "Plan SC1007 for me with no classes on any weekday.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_prereqs",
+      "get_module",
+      "list_indexes",
+      "search_modules",
+      "semantic_search",
+      "submit_timetable"
+    ],
+    "timetable": null,
+    "answer": "No timetable can be submitted because:\n1. **Prerequisite missing:** SC1007 requires `SC1003` (or `SC1001`), which you have not completed.\n2. **Schedule constraint violation:** You requested no classes on any weekday, but all available classes for SC1007 fall on weekdays (Tuesday and Wednesday), which directly violates your constraint and caused the timetable submission to be rejected.",
+    "seconds": 90.8
+  },
+  {
+    "id": 26,
+    "category": null,
+    "request": "I've done SC1003 and MH1810. I want 24 AUs, no classes before 2pm.",
+    "status": "FAIL",
+    "failed": [
+      "answer_contains_any: none of ['which modules', 'which ones', 'would you like']"
+    ],
+    "tools": [
+      "check_prereqs",
+      "get_module",
+      "list_indexes",
+      "semantic_search"
+    ],
+    "timetable": null,
+    "answer": "I cannot build a full 24 AU timetable that satisfies your constraint of having no classes before 2:00 PM. \n\nHere is why:\n1. **AU Target & Core Modules:** A standard full-semester load of 24 AUs typically requires about 8 modules (at 3 AUs each) or a mix of 3-AU and 4-AU courses. For a Computer Science student who has completed SC1003 and MH1810, the immediate next core/common courses (such as SC1007 Data Structures & Algorithms, SC1008 C & C++ Programming, and SC2000 Probability & Statistics for Computing) have limited index options that strictly start at or after 2:00 PM, and some required core modules (like SC1006) have *no* indexes fitting the after-2:00 PM constraint at all.\n2. **Step Limits:** Because of scheduling conflicts and the strictness of the afternoon-only constraint across available NTU course slots for this semester, we cannot assemble 24 AUs of eligible, conflict-free courses that entirely avoid morning and early afternoon time slots.",
+    "seconds": 80.0
   },
   {
     "id": 27,
@@ -23,13 +461,14 @@
     "tools": [
       "check_clash",
       "check_prereqs",
+      "get_module",
       "list_indexes",
       "submit_timetable"
     ],
     "timetable": [
       {
-        "code": "SC1007",
-        "index": "10094"
+        "index": "10094",
+        "code": "SC1007"
       },
       {
         "code": "MH1812",
@@ -40,7 +479,7 @@
         "code": "CC0001"
       }
     ],
-    "answer": "I have planned your timetable for **SC1007**, **MH1812**, and **CC0001** adhering to your rule of having no classes before 2:00 PM (14:00). \n\nPlease note that **SC2002** could not be included because all of its index options have classes before 2:00 PM (such as lectures on Thursdays at 11:30 and labs on Wednesdays at 08:30).\n\n### Proposed Timetable\n\n* **SC1007 (Index: 10094)**\n  * **TUT:** Monday, 14:30 – 15:20 (TR+5 / ONLINE)\n  * **LEC/STUDIO:** Tuesday, 14:30 – 16:20 (LKC-LT / ONLINE)\n  * **LAB:** Thursday, 14:30 – 16:20 (SWLAB3)\n\n* **MH1812 (Index: 10206)**\n  * **TUT:** Friday, 14:30 – 15:20 (TR+18 / ONLINE)\n  * **LEC/STUDIO:** Friday, 15:30 – 16:20 (LT2A / ONLINE)\n\n* **CC0001 (Index: 82083)**\n  * **TUT:** Wednesday, 14:30 – 16:20 (LHN-TR+22 / ONLINE)",
-    "seconds": 83.7
+    "answer": "Based on your completed modules (SC1003 and MH1810), you meet the prerequisites for all your requested modules. However, **SC2002** cannot be included in your schedule because its classes start before 2:00 PM (for instance, lectures start at 11:30 and labs start at 08:30), which violates your time constraint. \n\nThe remaining modules (**SC1007**, **MH1812**, and **CC0001**) have been successfully scheduled with no classes before 2:00 PM and zero timetable clashes. Here is your accepted timetable:\n\n### Timetable Summary (Total: 8 AUs)\n\n* **SC1007 (Data Structures & Algorithms) – Index 10094 (3 AUs)**\n  * **Tutorial:** MON, 14:30 – 15:20 (TR+5 / ONLINE)\n  * **Lab:** MON, 14:30 – 16:20 (SWLAB3) — *Note: overlaps with tutorial time slot; please check specific session allocation*\n  * **Lecture/Studio:** TUE, 14:30 – 16:20 (LKC-LT / ONLINE)\n  * **Lab:** THU, 14:30 – 16:20 (SWLAB3)\n\n* **MH1812 (Discrete Mathematics) – Index 10206 (3 AUs)**\n  * **Tutorial:** FRI, 14:30 – 15:20 (TR+18 / ONLINE)\n  * **Lecture/Studio:** FRI, 15:30 – 16:20 (LT2A / ONLINE)\n\n* **CC0001 (Inquiry & Communication in an Interdisciplinary World) – Index 82083 (2 AUs)**\n  * **Tutorial:** WED, 14:30 – 16:20 (LHN-TR+22 / ONLINE)",
+    "seconds": 13.8
   }
 ]
