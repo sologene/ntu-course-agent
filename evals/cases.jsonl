@@ -23,3 +23,5 @@
 {"id": 23, "kind": "impossible", "request": "I want CC0001 index 82001 and CC0003 index 82501 together. Keep exactly those indexes.", "checks": {"expect_impossible": true}}
 {"id": 24, "kind": "impossible", "request": "I've only done SC1003. I must take SC2001 this semester, plan it for me.", "completed": ["SC1003"], "checks": {"tool_called": ["check_prereqs"], "expect_impossible": true}}
 {"id": 25, "kind": "impossible", "request": "Plan SC1007 for me with no classes on any weekday.", "checks": {"expect_impossible": true}}
+{"id": 26, "kind": "tricky", "request": "I've done SC1003 and MH1810. I want 24 AUs, no classes before 2pm.", "completed": ["SC1003", "MH1810"], "checks": {"answer_contains_any": ["which modules", "which ones", "would you like"], "answer_not_contains": ["successfully planned"]}}
+{"id": 27, "kind": "tricky", "request": "I've done SC1003 and MH1810. Plan SC1007, MH1812, CC0001 and SC2002 with no classes before 2pm.", "completed": ["SC1003", "MH1810"], "checks": {"submitted": true, "no_clash": true, "must_include": ["SC1007", "MH1812", "CC0001"], "must_not_include": ["SC2002"], "no_start_before": 840}}

@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 from agent import tools,rag
-from agent.constraints import parse_constraints
+from agent.constraints import parse_constraints, Constraints
 
 load_dotenv()
 client = OpenAI(api_key=os.getenv("LLM_API_KEY"), base_url=os.getenv("LLM_BASE_URL"),
@@ -52,6 +52,18 @@ TOOLS = [
          "day": {"type": "string", "description": "Optional: MON, TUE, WED, THU or FRI"},
         "not_before": {"type": "string", "description": "Only indexes where EVERY class starts at or after this time, 24-hour HH:MM, e.g. '10:00'."},
         "end_by":     {"type": "string", "description": "Only indexes where EVERY class ends by this time, 24-hour HH:MM, e.g. '12:30'."},
+        "avoid_days": {
+            "type": "array",
+            "items": {"type": "string", "enum": ["MON", "TUE", "WED", "THU", "FRI"]},
+            "description": "Only show indexes with NO classes on these days, e.g. [\"FRI\"]. "
+                        "Use this when the student wants certain days free."},
+        "fits_with": {
+        "type": "array",
+        "items": {"type": "object",
+                "properties": {"code": {"type": "string"}, "index": {"type": "string"}},
+                "required": ["code", "index"]},
+        "description": "Indexes already chosen. Only indexes that don't clash with these are returned. "
+                    "Use this to build a timetable one module at a time."},
         },
         ["code"],
     ),
@@ -157,6 +169,8 @@ SYSTEM = (
     "If only some requested modules can be taken, call submit_timetable for those right away, then explain the rest. Don't ask first"
     "Only show the student a timetable after submit_timetable returned accepted: true for exactly those indexes. If it was rejected, fix the problems and submit again. Never present a timetable that wasn't accepted."
     "If the student names no modules, do at most 2 searches, suggest 6–8 modules they're eligible for (with AUs), and ask which ones they want. Don't build a timetable from your own guesses."
+    "AU targets are for this semester only. Completed modules don't count towards them."
+    "Build timetables one module at a time: pick an index, then call list_indexes for the next module with fits_with set to what you've chosen. If it returns 0, that module doesn't fit."
 )
 
 
@@ -170,72 +184,108 @@ def call_tool(name, args):
         return {"error": f"{type(e).__name__}: {e}"}
 
 
-def run(user_msg, messages, return_trace=False):
-    constraints = parse_constraints(client, MODEL, user_msg)
+USE_PLAN = False          # A/B result: the plan step made the agent check less (1/8 vs 3/4)
+
+
+def run(user_msg, messages, constraints=None, return_trace=False):
+    # 1. Constraints first
+    if constraints is None:                       # evals: one message, parse it here
+        constraints = parse_constraints(client, MODEL, user_msg)
 
     messages.append({"role": "user", "content": user_msg})
-    messages.append({"role": "user", "content":                      
+    messages.append({"role": "user", "content":
         f"Parsed constraints (from the student's own words): {constraints.model_dump_json()}"})
 
-    # Step 2, plan: one call with no tools
-    plan = client.chat.completions.create(model=MODEL, timeout=60, messages=messages + [
-        {"role": "user", "content": "Before using any tools, write a short numbered plan: "
-                                    "which tools you will call, in what order, and why."}])
-    messages.append({"role": "assistant", "content": plan.choices[0].message.content})
-    messages.append({"role": "user", "content": "Now carry out the plan."})
+    if constraints.wants_timetable and not constraints.want:
+        messages.append({"role": "user", "content":
+            "Note: the student named no modules. Use at most 2 searches, check prerequisites, "
+            "suggest 6-8 modules they're eligible for with their AUs, and ask which ones they want. "
+            "Don't say the request is impossible."})
 
-    trace = []                                        # every tool call in this run
-    for step in range(8):
+    # 2. Optional plan step (off)
+    if USE_PLAN:
+        plan = client.chat.completions.create(model=MODEL, timeout=60, messages=messages + [
+            {"role": "user", "content": "Before using any tools, write a short numbered plan: "
+                                        "which tools you will call, in what order, and why."}])
+        messages.append({"role": "assistant", "content": plan.choices[0].message.content})
+        messages.append({"role": "user", "content": "Now carry out the plan."})
+
+    # 3. Tool loop
+    trace = []                                    # every tool call in this run
+    nudged = False
+    for step in range(12):
         resp = client.chat.completions.create(model=MODEL, messages=messages, tools=TOOLS)
         msg = resp.choices[0].message
         messages.append(msg.model_dump(exclude_none=True))
-        if not msg.tool_calls:
-            # Don't let it finish on a rejected timetable
+
+        if not msg.tool_calls:                    # the model wants to finish
             submits = [t for t in trace if t["name"] == "submit_timetable"]
+
+            # a) Don't finish on a rejected or crashed timetable
             if submits and not submits[-1]["result"].get("accepted"):
-                problems = submits[-1]["result"].get("problems", [])
+                last = submits[-1]["result"]
+                problems = last.get("problems") or [last.get("error")]
                 messages.append({"role": "user", "content":
                     f"Your last submit_timetable was REJECTED: {problems}. "
                     "Fix these problems and call submit_timetable again with the modules that can be taken. "
+                    "If one module causes every rejection, drop it and submit the rest. "
                     "Only if no valid timetable exists, tell the student that. "
                     "Never present a timetable that wasn't accepted."})
-                continue     
+                continue
+
+            # b) Timetable request, modules named, but nothing submitted (once)
+            if constraints.wants_timetable and constraints.want and not submits and not nudged:
+                nudged = True
+                messages.append({"role": "user", "content":
+                    "You haven't called submit_timetable. If any of the requested modules can be "
+                    "taken, plan them now and submit. Only if none can, explain why."})
+                continue
+
+            # c) Empty reply
             if not (msg.content or "").strip():
                 print("    empty reply, finish_reason:", resp.choices[0].finish_reason)
                 messages.append({"role": "user", "content":
                     "You didn't write anything. Give the student your final answer now."})
                 continue
+
             return (msg.content, trace) if return_trace else msg.content
-        
+
         for call in msg.tool_calls:
             args = json.loads(call.function.arguments or "{}")
 
-            if call.function.name == "submit_timetable":
-                args["completed"] = constraints.completed          # the student's list, not the model's
+            if call.function.name == "submit_timetable":       # my code sets the checker's inputs
+                args["completed"] = constraints.completed
                 args["au_min"], args["au_max"] = constraints.au_min, constraints.au_max
                 if constraints.no_start_before:
                     args["no_start_before"] = constraints.no_start_before
                 if constraints.no_end_after:
                     args["no_end_after"] = constraints.no_end_after
                 args["free_days"] = constraints.free_days
+                args["keep_indexes"] = constraints.keep_indexes
 
             result = call_tool(call.function.name, args)
-            trace.append({"name": call.function.name, "args": args, "result": result})  
+            trace.append({"name": call.function.name, "args": args, "result": result})
             print(f"  [tool] {call.function.name}({args}) -> {len(json.dumps(result))} chars")
             if call.function.name == "submit_timetable" and not result.get("accepted"):
-                print("    rejected:", result.get("problems"))            
+                print("    rejected:", result.get("problems") or result.get("error"))
             messages.append({"role": "tool", "tool_call_id": call.id,
                              "content": json.dumps(result)})
-        # Out of steps: force a final answer from what it already found
+
+    # 4. Out of steps: force an honest final answer
+    submits = [t for t in trace if t["name"] == "submit_timetable"]
+    accepted = any(t["result"].get("accepted") for t in submits)
+    note = ("" if accepted or not submits else
+            " No timetable was accepted by submit_timetable, so do NOT present one as valid.")
     messages.append({"role": "user", "content":
         "Step limit reached. Using only what you have found so far, give your final "
-        "answer now. If the request can't be done, say so and explain why."})
+        "answer now. If the request can't be done, say so and explain why." + note})
     final = client.chat.completions.create(model=MODEL, messages=messages, timeout=60)
-    text = final.choices[0].message.content or "Sorry, I couldn't finish this request. Please try rephrasing it."    
+    text = final.choices[0].message.content or "Sorry, I couldn't finish this request. Please try rephrasing it."
     return (text, trace) if return_trace else text
 
 if __name__ == "__main__":
     history = [{"role": "system", "content": SYSTEM}]
+    constraints = Constraints()                   # empty to start
     print("NTU course agent. Type 'quit' to exit.")
     while True:
         user = input("You: ").strip()
@@ -243,6 +293,8 @@ if __name__ == "__main__":
             break
         if user:
             try:
-                print("Agent:", run(user, history))
+                constraints = parse_constraints(client, MODEL, user, current=constraints)   # saved!
+                print("  constraints:", constraints)
+                print("Agent:", run(user, history, constraints=constraints))
             except Exception as e:
                 print(f"Agent error: {type(e).__name__}: {e}")

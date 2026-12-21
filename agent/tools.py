@@ -49,13 +49,14 @@ def get_module(code):
     return dict(row) if row else {"error": f"{code} not found"}
 
 
-def list_indexes(code, day=None, not_before=None, end_by=None):
-    """List a module's indexes. Time filters remove WHOLE indexes:
+def list_indexes(code, day=None, not_before=None, end_by=None, avoid_days=None, fits_with=None):
+    """List a module's indexes. Filters remove WHOLE indexes:
     an index only appears if every one of its classes fits."""
     code = code.upper()
     sql = "SELECT idx, type, day, start, end, venue FROM classes WHERE code = ?"
     params = [code]
 
+    # 1. SQL filters
     if day:                                   # indexes with a class on that day
         sql += " AND day = ?"
         params.append(day.upper()[:3])       # 'Monday' / 'mon' -> 'MON'
@@ -68,16 +69,31 @@ def list_indexes(code, day=None, not_before=None, end_by=None):
         sql += " AND idx NOT IN (SELECT idx FROM classes WHERE code = ? AND end > ?)"
         params += [code, to_minutes(end_by)]
 
+    if avoid_days:                            # drop indexes with ANY class on these days
+        days = [d.upper()[:3] for d in avoid_days]
+        sql += f" AND idx NOT IN (SELECT idx FROM classes WHERE code = ? AND day IN ({','.join('?' * len(days))}))"
+        params += [code] + days
+
+    # 2. One query, with every filter
     cur.execute(sql, params)
     rows = [dict(r) for r in cur.fetchall()]
-
     idx_list = list(dict.fromkeys(r["idx"] for r in rows))   # unique indexes, in order
-    keep = set(idx_list[:20])                                # cap at 20 indexes
+
+    # 3. Drop indexes that clash with what's already chosen
+    if fits_with:
+        idx_list = [i for i in idx_list
+                    if not check_clash(fits_with + [{"code": code, "index": i}])["clash"]]
+        rows = [r for r in rows if r["idx"] in idx_list]
+
+    # 4. Cap at 20 indexes
+    keep = set(idx_list[:20])
     note = ""
     if len(idx_list) > 20:
         note = (f"Showing 20 of {len(idx_list)} matching indexes. This list is INCOMPLETE. "
-                "Add filters (day, not_before, end_by) to narrow it before concluding that no index fits.")
+                "Add filters (day, not_before, end_by, avoid_days, fits_with) to narrow it "
+                "before concluding that no index fits.")
 
+    # 5. Format times last
     for row in rows:
         row["start"] = hhmm(row["start"])
         row["end"] = hhmm(row["end"])
@@ -150,9 +166,17 @@ def check_clash(indexes):
 
 
 def submit_timetable(indexes, explanation, completed, au_min=0, au_max=30,
-                     no_start_before=None, no_end_after=None, free_days=None):
+                     no_start_before=None, no_end_after=None, free_days=None, keep_indexes = None):
     """Verify a proposed timetable."""
-    problems = []    
+    problems = []
+    if not indexes:
+        problems.append("The timetable is empty. Only submit when at least one module can be taken.")
+    
+    for code, idx in (keep_indexes or {}).items():
+        chosen = {i["code"].upper(): str(i["index"]) for i in indexes}
+        if chosen.get(code.upper()) != str(idx):
+            problems.append(f"The student requires {code} index {idx}; you used {chosen.get(code.upper())}.")
+
     for item in indexes:
         code, idx = item["code"].upper(), str(item["index"])
         found = cur.execute("SELECT 1 FROM classes WHERE code = ? AND idx = ?",

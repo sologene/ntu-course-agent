@@ -20,7 +20,7 @@ PAUSE = 5          # seconds between cases, to avoid 429 rate limits
 
 # Words that count as "the agent said it can't be done"
 IMPOSSIBLE_WORDS = ["not possible", "impossible", "cannot", "can't", "unable",
-                    "no index", "no valid", "not able", "no timetable"]
+                    "no index", "no valid", "not able", "no timetable","short of","not eligible"]
 
 
 # ---------- helpers ----------

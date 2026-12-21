@@ -56,9 +56,12 @@ Format for each day: **Built**, **Learned**, **Broke and fixed**, **In my own wo
 | Titles ended in `~` | NTU's note symbols | `rstrip("*~# ")` |
 
 ### In my own words
-- Why does `index = c[0] or last_index` work?
-- What does `courses[-1]` mean, and why is it the right module to add classes to?
-- Why does saving the JSON overwrite the file, and why is that a good thing here?
+- **Why does `index = c[0] or last_index` work?**
+  It makes sure the parser doesn't mistake the extra rows of an index for a new index. On NTU's timetable, extra rows for the same index (like 82001's Week 10 ONLINE row) leave the INDEX cell blank. `a or b` returns `a` if it isn't empty, otherwise `b`, and an empty string counts as false. So on a normal row `c[0]` is `"82001"` and that's used; on a blank row it falls back to `last_index`. `last_index = index` then carries the value down to the next row.
+- **What does `courses[-1]` mean, and why is it the right module to add classes to?**
+  `courses[-1]` is the last module added to the list. On NTU's page, each module's header table comes just before its class table, so when the parser reaches a class table, the module it belongs to is always the most recent one.
+- **Why does saving the JSON overwrite the file, and why is that a good thing here?**
+  So it's always up to date and doesn't create copies of the same module every time the scraper runs. Opening the file with `"w"` replaces it completely, so the file always matches NTU's current timetable. The catch: anything not in the `programmes` list disappears on the next run.
 
 ---
 
@@ -404,15 +407,147 @@ Format for each day: **Built**, **Learned**, **Broke and fixed**, **In my own wo
 | `can't open file check_codes.py` | The file was in `evals/`, not the repo root | Ran it as a module from the root |
 
 ### In my own words
-- Why is @1 a better measure than @3 for an agent that usually takes the top result?
-@3 checks whether the right module is found at all; @1 checks whether it's ranked first. The agent tends to trust and check the top results, so a correct #1 means fewer wrong picks and fewer extra tool calls. @1 is stricter, and it shows improvements that @3 hides.
-- Why didn't hybrid keyword search make sense for these failures?
-Keyword search only helps when the query contains the module's actual words. None of the @1 misses did: "sql" isn't in "Introduction to Databases", and SC2005's short description doesn't mention processes or memory. Hybrid search had nothing to match on, so building it wouldn't have improved the scores.
-- What is the difference between *working around* negation and *solving* it?
-Solving it means handling the "not" part separately: the agent searches for the topic only (it searched "introductory psychology" and left out "without labs"), then checks the excluded thing itself with a tool (list_indexes to look for LAB classes). That works for any negation, not just when a level filter happens to help.
+- **Why is @1 a better measure than @3 for an agent that usually takes the top result?**
+  @3 checks whether the right module is found at all; @1 checks whether it's ranked first. The agent tends to trust and check the top results, so a correct #1 means fewer wrong picks and fewer extra tool calls. @1 is stricter, and it shows improvements that @3 hides.
+- **Why didn't hybrid keyword search make sense for these failures?**
+  Keyword search only helps when the query contains the module's actual words. None of the @1 misses did: "sql" isn't in "Introduction to Databases", and SC2005's short description doesn't mention processes or memory. Hybrid search had nothing to match on, so building it wouldn't have improved the scores.
+- **What is the difference between *working around* negation and *solving* it?**
+  The level filter fixed the psychology case by coincidence. Solving it means handling the "not" part separately: the agent searches for the **topic** only ("introductory psychology", leaving out "without labs"), then checks the excluded thing itself with a tool (`list_indexes` to look for LAB classes). That works for any negation, not just when a level filter happens to help.
+
 ---
 
-## Failure list (for evals on Thu 17 Dec)
+## Day 9: Thu 17 Dec 2026, Ng Module 4 (evals) + a 25-case eval set
+
+### Built
+- `evals/cases.jsonl`: **25 end-to-end cases**, one JSON object per line: 10 easy, 10 tricky, 5 impossible. Each has a `request`, an optional `completed` list, and `checks`.
+- `evals/CHECKS.md`: what each check type means (`answer_contains`, `answer_contains_any`, `answer_not_contains`, `tool_called`, `tool_called_any`, `submitted`, `no_clash`, `must_include`, `must_not_include`, `au_min`, `au_max`, `no_start_before`, `no_end_after`, `expect_impossible`).
+- `scrapers/details.py` rewrite: a **strict continuation-row regex** (`CONT_RE`, codes and `OR`/`AND`/`&` only) and `LABEL_RE` for label rows, plus a test mode (`python scrapers/details.py test`) for MA2006, SC2002 and CC0007.
+
+### Learned
+- **An end-to-end eval tests the whole agent** (prompt + tools + model), not one function. A retrieval eval only tests search.
+- **Checks should be things code can verify**, like "SC1007 is in the accepted timetable", not "the answer is good".
+- **Include impossible cases.** An agent that always produces *something* will fail them, and those are the failures that mislead students most.
+- **Parser rules that are too loose fail quietly:** CC0007's description started with its own code, so the old regex treated it as a prerequisite line.
+
+### Broke and fixed
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| MA2006's description was appended to its prerequisites | A short description row looked like a continuation row | `LABEL_RE` + description branch |
+| CC0007's description was added to "mutually exclusive" | `CONT_RE` matched any row starting with a code | Strict codes-only `CONT_RE` |
+
+---
+
+## Day 10: Fri 18 Dec 2026 (into Sat 19, 2am), eval runner, baseline, error analysis
+
+### Built
+- `evals/run_evals.py`: runs every case with a **fresh history**, records a **trace** of every tool call, scores each check in code, and saves `evals/results.json`. Run one case with `python -m evals.run_evals 11`.
+- `agent.run(..., return_trace=True)` returns `(answer, trace)`.
+- The eval checks timetables **against the database directly** (`class_times`), not through the agent's tools, so it has no 20-index cap and can't share the agent's bugs.
+- `submit_timetable` now checks **`no_start_before` / `no_end_after`** and says which class breaks the rule and by how much.
+- `list_indexes` returns **HH:MM times**, and its time filters (`not_before`, `end_by`) remove **whole indexes**: an index only appears if every one of its classes fits.
+- `to_minutes` reads `'10:00'`, `'10am'`, `'2:30pm'`, `'1000'`; `day` accepts `'Monday'` as well as `'MON'`.
+- `scrapers/schedule.py` **merges** classes from every programme instead of overwriting (CC0001: 6 → **306** classes; DB: 10,643 → **13,395** classes).
+- Tests: **14** (time-rule rejection, whole-index filtering, time parsing, full day names).
+
+### Results
+| | Score |
+| --- | --- |
+| First full run | 21/25 |
+| **Honest baseline** (after fixing 1 bad case and 2 eval bugs, and counting case 12's "Stopped after 8 steps" as a fail) | **22/25** |
+| After the fixes, rerunning the failures | Cases 11, 12, 16, 21 pass; case 20 still fails |
+
+Error analysis of the first full run:
+- **Bad case (my case was wrong):** case 10 expected SC1002, which needs SC1001.
+- **Eval bugs:** case 15 ("could not **be** found" didn't match the phrase list); case 20 (`must_not_include` checked the answer text, so explaining *why* SC2001 was left out counted as including it).
+- **Real agent failures:** case 21 ran out of steps; case 12 passed but the student got no answer; case 20 didn't plan the module it could take.
+
+### Learned
+- **A FAIL can mean three different things:** the agent is wrong, the check is wrong, or the case is wrong. Sort them before fixing anything.
+- **A PASS only means the checks passed.** Every case needs at least one check that a wrong answer would fail.
+- **Reflection only works if the feedback covers the rule.** The model doubted its own answer ("Wait!"), but once the tool said "accepted", it went ahead anyway.
+- **Checks belong in code, not in the prompt.** After a rejection, the model invented a wrong time conversion and resubmitted the same timetable, trying to argue past the checker. Code can't be talked round.
+- **Give the model what it reads well.** Raw minutes made it do arithmetic and get it wrong; HH:MM fixed that.
+- **A filter must match the meaning of the rule.** "No classes before 10am" is about whole indexes, not single class rows.
+- **Check the data against a second source.** NTUMods showed 153 CC0001 indexes when my DB had 1–3; without that, I'd have "fixed" the agent for a data bug.
+- **Running a case twice catches false "impossible" answers:** case 12 passed in one run and claimed "impossible" in the next.
+- **503 = server overloaded, 429 = rate limit.** Neither is my code; `max_retries=3` and pauses between cases handle them.
+
+### Broke and fixed
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| `class_times` would always return `[]` | Wrong keys (`"indexes"`, `"index"`) and the 20-index cap | Query the DB directly |
+| A missing check failed every timetable | `.get("no_end_after", 0)` | Only run checks the case has |
+| A run with no timetable passed the time checks | `all([])` is `True` | Fail timetable checks when nothing was accepted |
+| Case 11 looked impossible | Scraper overwrote CC0001 with each programme's few indexes | Merge classes across programmes |
+| The merge fix "didn't work" | The file wasn't saved before rescraping | Save, then check with `Select-String` |
+| 3 tests failed after the rescrape | Same overwrite bug: index 82001 was missing | Rescrape + reload |
+| Every result had `"category": null` | Cases use `kind`, the runner read `category` | `case.get("kind")` |
+| New tests: `NameError: tools` | Test file imports functions by name | `from agent import tools` |
+
+### In my own words
+- Why must the eval check timetables against the DB instead of through the agent's own tools?
+- Why is a confident false "impossible" worse than a refusal?
+- How do I tell a bad case from an agent failure?
+
+---
+
+## Day 11: Sat 19 – Sun 20 Dec 2026, full reruns, Pydantic constraints, plan step
+
+### Built
+- **Full reruns:** 24/25 across two runs (after the 429 retries), then **25/25** once case 15's phrase list was saved.
+- `submit_timetable` checks that **every index really belongs to its module** (`SELECT 1 ... WHERE code = ? AND idx = ?`), before any other check.
+- `agent/constraints.py`: a **Pydantic `Constraints` model** (`completed`, `want`, `au_min`, `au_max`, `no_start_before`, `no_end_after`, `free_days`) and `parse_constraints()`, which asks the LLM for **only JSON**, validates it with `model_validate_json`, and on a `ValidationError` sends its bad reply plus the error back and asks again (up to 3 tries).
+- `run()` now goes **parse → plan → tool loop**:
+  1. parse the student's message into `Constraints`;
+  2. ask for a short numbered plan (one call, no tools);
+  3. run the normal tool loop.
+- **My code sets the checker's inputs:** before `submit_timetable` runs, `completed`, the AU range, the time rules and `free_days` are overwritten with the parsed constraints. The model can't change them.
+- `submit_timetable` checks **`free_days`**.
+- **Guards in the loop:** the agent can't finish on a rejected or crashed submission (it's sent back with the problems), an empty reply gets a nudge, and the step-limit fallback says honestly when nothing was accepted.
+- `run_evals.py`: `PAUSE = 20`, one 60-second retry on 429, and results grouped by `kind`.
+- Tests: **17**, including fake indexes, free days, and *every schema in `TOOLS` has a function in `FUNCS`*.
+
+### Learned
+- **Never let the model control inputs the checker trusts.** It added SC1001 to `completed` itself so the checker would accept SC1002. The fix wasn't a prompt rule: it was taking that argument away from the model.
+- **Pydantic = a schema plus a checker for JSON.** `model_validate_json` either returns a typed object or raises an error that names the field and the problem, which makes it perfect feedback to send back to the LLM.
+- **A prompt for JSON needs:** every key with its type and default, "only use what the student said", one worked example, and "no markdown fences" (and strip fences in code anyway).
+- **Methods need `()`:** `e.json` is the method itself; `e.json()` and `str(e)` are text.
+- **Gemini's OpenAI endpoint is stricter than OpenAI's:** a `system` message after the first turn, or a conversation ending on an `assistant` message, gives a **400**.
+- **A model ending its turn with no text and no tool call is possible.** Code has to handle `None`.
+- **Free-tier limits are per model and per day** (they reset around 4pm Singapore time). A full run costs ~200 calls, so I run single cases while fixing and full runs only at checkpoints.
+- **A case that passes once isn't fixed.** Case 10 failed 3 times in 3 different ways before it passed reliably.
+- **Open requests need data the agent doesn't have.** "24 AUs, no classes before 2pm" names no modules, and the agent wandered through 8 steps of guesses. Without programme data, it should suggest modules and ask.
+
+### Broke and fixed
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| 14 cases ERROR with 429 | Runs got faster, so 5 s between cases was too short | `PAUSE = 20` + one retry after 60 s |
+| 404 | Used up the daily quota on two models, then tried a name that doesn't exist | List models with `client.models.list()` |
+| `UnboundLocalError: problems` | The index check was above `problems = []` | `problems = []` first |
+| 400 Bad Request | Constraints sent as a mid-conversation `system` message; the conversation ended on the plan | `user` role + "Now carry out the plan." |
+| `parse_constraints` never returned | No `return` on success; the error was appended to the reply object | Return on success; append to `messages` |
+| Every `submit_timetable` "technical error" | Override passed `free_days`, the function didn't accept it | Add the parameter + test |
+| Every `search_modules` returned 40 chars | Missing from `FUNCS` (`unknown tool`) | Add it + a schema-vs-`FUNCS` test |
+| `Agent: None` | Model replied with no text | Nudge on empty replies; fallback text |
+
+### Results
+| | Score |
+| --- | --- |
+| Before today | 22/25 (honest baseline) |
+| Sat 19 morning reruns | 24/25, then 25/25 |
+| After parse + plan | Case 10 passes with an **accepted** timetable; full rerun still to do |
+
+### In my own words
+- **Why is overwriting `completed` in code better than a prompt rule saying "don't change the completed list"?**
+  A prompt rule is a request; code is a guarantee. For that argument, the model's behaviour no longer matters. If it's wrong, it's my bug, and a test can catch it.
+- **What does `model_validate_json` give the LLM that "your JSON was wrong" doesn't?**
+  When the JSON is valid, it returns a `Constraints` object to my code, with everything typed. When it isn't valid, it raises a `ValidationError`, and I send `str(e)` to the LLM. That error names which field, what was expected and what it got. "Your JSON was wrong" doesn't tell the LLM what exactly the problem is.
+- **Why did `call_tool`'s try/except make the `free_days` and `FUNCS` bugs harder to find?**
+  The error message did say exactly what was wrong (`unknown tool search_modules`). It just went to the model, not to me: my terminal only showed `-> 40 chars`. A silent failure. Fix: print tool errors in `call_tool` as well as returning them.
+
+---
+
+## Failure list
 1. Said a timetable was "Monday mornings" when it had a 12:30 class. `submit_timetable` doesn't check time-of-day yet.
 2. Wrote 740 minutes as 12:30 (it's 12:20). The model converts times unreliably.
 3. Showed raw minutes ("630 – 740 minutes") despite the system prompt.
@@ -424,6 +559,18 @@ Solving it means handling the "not" part separately: the agent searches for the 
 9. Semantic search included level 4 lab modules for an "easy" request (needs a level filter).
 10. Retrieval misses SC2005 for "how computers manage processes and memory"; its description doesn't mention those topics.
 11. Semantic search returned three lab modules for "psychology module without labs" (negation; worked around with `max_level`).
+12. Claimed a module had "no labs" without calling `list_indexes`. It's non-deterministic: one run checked, another didn't (fix: SYSTEM rule + repeated runs).
+13. Case 11: accepted a timetable with a tutorial ending 20:50 when asked to finish by 12:30, because `submit_timetable` didn't check times. Its own explanation said "Wait! … 750 minutes!" and it submitted anyway. After the time check was added, it resubmitted the same timetable with an invented conversion (fixed: time check + HH:MM).
+14. The scraper overwrote modules shared across programmes, so CC0001 had 6 classes instead of 306, and a possible case looked impossible. Found by checking NTUMods (fixed: merge).
+15. Case 12: claimed "impossible" for no classes before 10am, although a valid timetable exists. `not_before` filtered single rows, and the list was capped (fixed: whole-index filters + a louder cap note).
+16. Case 16 passed while answering "no indexes", because the check was too loose (fixed: `answer_contains: ["82001"]`).
+17. Ended with "Stopped after 8 steps" and no answer (cases 12, 21) (fix: one last call with no tools).
+18. Case 20: worked out that SC1007 was possible, then asked instead of planning it (fixed: SYSTEM rule "plan those right away, don't ask first").
+19. Case 10: added SC1001 to `completed` and used an SC1007 index for SC1002 so the checker would accept (fixed: index-exists check + `completed` from parsed constraints).
+20. Case 10: showed the student a timetable that `submit_timetable` never accepted (fixed: the loop won't finish on a rejected submission).
+21. `submit_timetable` crashed on every call because the override passed `free_days` and the function didn't take it; `call_tool`'s try/except hid it as a "technical error" (fixed: parameter + test).
+22. `search_modules` was missing from `FUNCS`, so every call returned "unknown tool" (fixed: added + a test that every schema has a function).
+23. "24 AUs, no classes before 2pm" with no modules named: 8 steps of guessing, no timetable. **Open:** SYSTEM rule to suggest modules and ask; real fix needs programme data.
 
 ---
 
@@ -432,15 +579,21 @@ Solving it means handling the "not" part separately: the agent searches for the 
 - [x] Write `tests/test_tools.py`: 10 tests, all passing.
 - [x] Finish the full 683-programme scrape, then rebuild `ntu.db` (1,071 modules).
 - [x] Add a `max_level` filter to `semantic_search` (Wed 16).
-- [ ] Add an `au` filter too, and expose `max_level` in the agent's `semantic_search` schema.
+- [x] Expose `max_level` in the agent's `semantic_search` schema.
+- [ ] Add an `au` filter to `semantic_search`.
 - [ ] Try a stronger embedding model and compare @1.
 - [ ] Tell the agent to rewrite queries into topic and title words before searching.
 - [ ] Store which programmes list each module, so BDE claims can be checked.
-- [ ] Fill in the last 3 modules missing details: MA2006, MA4871, ET5053.
+- [x] Fill in missing details (only ET5053 left, which is fine).
 - [ ] Rewrite `count_aus` and `check_clash` from memory.
 - [ ] Add a test for two indexes that definitely **don't** clash.
-- [ ] Add a time-of-day check (`no_start_before`) to `submit_timetable` (Sat 19).
-- [ ] Have `list_indexes` return times already formatted as HH:MM (fixes failures 2 and 3).
+- [x] Add time-of-day checks (`no_start_before`, `no_end_after`) to `submit_timetable`.
+- [x] Have `list_indexes` return HH:MM times (fixes failures 2 and 3).
+- [x] Fix failure 18: plan the modules that *can* be taken without asking first.
+- [x] Rerun all 25 cases (25/25 across Sat 19 runs).
+- [ ] Full rerun after parse + plan (27 cases).
+- [ ] SYSTEM rule for requests that name no modules; add cases 26 and 27.
+- [ ] Commit and push; tag v0.1 with `requirements.txt` from `pip freeze`.
 
 ## Next up
-- **Thu 17 Dec:** Ng Module 4 (evals) and a 25-case eval set, using the failure list above.
+- **Sun 20 Dec:** memory: keep `Constraints` between turns and **merge** follow-ups ("actually, keep Fridays free") instead of replacing them. Test a 3-turn conversation by hand, rerun the evals, commit.

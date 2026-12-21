@@ -95,3 +95,17 @@ def test_submit_rejects_free_day():
 def test_every_schema_has_a_function():
     schema_names = {t["function"]["name"] for t in TOOLS}
     assert schema_names == set(FUNCS), schema_names ^ set(FUNCS)
+
+def test_list_indexes_avoid_days():
+    assert list_indexes("MH1812", avoid_days=["FRI"])["total_indexes"] == 0
+    assert list_indexes("CC0001", avoid_days=["FRI"])["total_indexes"] > 0
+
+def test_list_indexes_fits_with():
+    chosen = [{"code": "SC1007", "index": "10094"}]
+    result = list_indexes("CC0001", not_before="14:00", fits_with=chosen)
+    assert result["total_indexes"] > 0
+    for idx in {r["idx"] for r in result["rows"]}:
+        assert not check_clash(chosen + [{"code": "CC0001", "index": idx}])["clash"]
+
+def test_submit_rejects_empty():
+    assert submit_timetable([], "test", [])["accepted"] is False

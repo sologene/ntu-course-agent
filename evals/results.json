@@ -1,33 +1,46 @@
 [
   {
-    "id": 10,
+    "id": 24,
     "category": null,
-    "request": "I've done SC1003 and MH1810. Plan SC1007, MH1812, CC0001 and SC1002 with no clashes.",
+    "request": "I've only done SC1003. I must take SC2001 this semester, plan it for me.",
+    "status": "PASS",
+    "failed": [],
+    "tools": [
+      "check_prereqs",
+      "get_module",
+      "list_indexes"
+    ],
+    "timetable": null,
+    "answer": "You have only completed **SC1003**, and your requested module is **SC2001** (Algorithm Design & Analysis). \n\nAs checked with the system, SC2001 requires the prerequisites **MH1812 & SC1007 OR SC1007 & SC1124**. Since you have only completed SC1003, none of the requested modules can be taken this semester, as you do not meet the prerequisites for SC2001. Therefore, no timetable can be generated at this time.",
+    "seconds": 5.8
+  },
+  {
+    "id": 27,
+    "category": null,
+    "request": "I've done SC1003 and MH1810. Plan SC1007, MH1812, CC0001 and SC2002 with no classes before 2pm.",
     "status": "PASS",
     "failed": [],
     "tools": [
       "check_clash",
       "check_prereqs",
-      "count_aus",
-      "get_module",
       "list_indexes",
       "submit_timetable"
     ],
     "timetable": [
       {
         "code": "SC1007",
-        "index": "10093"
+        "index": "10094"
       },
       {
         "code": "MH1812",
         "index": "10206"
       },
       {
-        "index": "82009",
+        "index": "82083",
         "code": "CC0001"
       }
     ],
-    "answer": "Here is your approved timetable for AY2026 Semester 2:\n\n**Explanation:**\n- Successfully planned **SC1007**, **MH1812**, and **CC0001** with zero timetable clashes.\n- **Note regarding SC1002:** The prerequisite for SC1002 is **SC1001**, which you have not completed yet (you have completed SC1003 and MH1810). Therefore, SC1002 could not be taken and was excluded from your plan.\n\n### Timetable Details:\n\n1. **SC1007 (DATA STRUCTURES & ALGORITHMS) - Index 10093** (3 AUs)\n   - **LEC/STUDIO**: Tue 14:30 – 16:20 (LKC-LT / ONLINE)\n   - **TUT**: Thu 13:30 – 14:20 (TR+9 / ONLINE)\n   - **LAB**: Tue 10:30 – 12:20 (HWLAB2)\n\n2. **MH1812 (DISCRETE MATHEMATICS) - Index 10206** (3 AUs)\n   - **LEC/STUDIO**: Fri 15:30 – 16:20 (LT2A / ONLINE)\n   - **TUT**: Fri 14:30 – 15:20 (TR+18 / ONLINE)\n\n3. **CC0001 (INQUIRY & COMMUNICATION IN AN INTERDISCIPLINARY WORLD) - Index 82009** (2 AUs)\n   - **TUT**: Mon 12:30 – 14:20 (LHN-TR+22 / ONLINE)\n\n**Total Academic Units:** 8.0 AUs",
-    "seconds": 15.9
+    "answer": "I have planned your timetable for **SC1007**, **MH1812**, and **CC0001** adhering to your rule of having no classes before 2:00 PM (14:00). \n\nPlease note that **SC2002** could not be included because all of its index options have classes before 2:00 PM (such as lectures on Thursdays at 11:30 and labs on Wednesdays at 08:30).\n\n### Proposed Timetable\n\n* **SC1007 (Index: 10094)**\n  * **TUT:** Monday, 14:30 – 15:20 (TR+5 / ONLINE)\n  * **LEC/STUDIO:** Tuesday, 14:30 – 16:20 (LKC-LT / ONLINE)\n  * **LAB:** Thursday, 14:30 – 16:20 (SWLAB3)\n\n* **MH1812 (Index: 10206)**\n  * **TUT:** Friday, 14:30 – 15:20 (TR+18 / ONLINE)\n  * **LEC/STUDIO:** Friday, 15:30 – 16:20 (LT2A / ONLINE)\n\n* **CC0001 (Index: 82083)**\n  * **TUT:** Wednesday, 14:30 – 16:20 (LHN-TR+22 / ONLINE)",
+    "seconds": 83.7
   }
 ]
